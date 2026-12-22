@@ -1,0 +1,1217 @@
+gh repo edit axiomlab-dev/fc.devStudio --visibility public
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Return Letterhead — Stamp Production Picker</title>
+  <style>
+    :root {
+      /* fluidCymatics palette */
+      --bright-white: #fcfcfc;
+      --footer-dot-bg: #f5f5f5;
+      --link-silver: #d9d9d9;
+      --silver: #acacac;
+      --grey-vlink: #5a5a5a;
+      --teal: #4a7b7c;
+      --cahier: #b7a07c;
+      --brown-hz: #1f1f1d;
+      --alt-bg: #171717;
+      --canvas-black: #080808;
+
+      /* Letterhead & interactive tokens */
+      --bg: var(--canvas-black);
+      --surface: var(--alt-bg);
+      --paper-tint: var(--footer-dot-bg);
+      --border: var(--brown-hz);
+      --border-strong: #5a5a5a;
+      --border-hover: var(--cahier);
+      --text: var(--link-silver);
+      --text-dark: var(--bright-white);
+      --text-muted: var(--silver);
+      --orange: #e38328;
+      --orange-hover: #c96f1b;
+      --teal-hover: #3b6465;
+      --teal-soft: #5b8d8e;
+      --pill-bg: #1f1f1d;
+      --pill-border: var(--cahier);
+      --star-muted: var(--grey-vlink);
+      --card-used-bg: #121211;
+      --overlay-bg: var(--canvas-black);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: Georgia, 'Times New Roman', serif;
+      line-height: 1.5;
+    }
+
+    .sheet {
+      max-width: 1120px;
+      margin: 0 auto;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 0 28px 36px;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin: 0 -28px 20px;
+      padding: 20px 28px 18px;
+      background-color: #ffffff;
+      border-bottom: 1px solid var(--cahier);
+      color: #1f1f1d;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .header-watermark {
+      width: 52px;
+      height: auto;
+      background-color: #ffffff;
+      border: 0;
+      padding: 0;
+      display: block;
+    }
+
+    .header-badge {
+      width: 60px;
+      height: 60px;
+      background-color: #ffffff;
+      border: 0;
+      padding: 0;
+      object-fit: contain;
+      display: block;
+    }
+
+    .title-block .kicker {
+      font-size: 11px;
+      letter-spacing: 0.4px;
+      color: var(--teal);
+      margin-bottom: 4px;
+    }
+
+    .title-block h1 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: normal;
+      color: #5a5a5a;
+    }
+
+    .title-block h1 span { color: var(--orange); }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .header .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #d7e3e3;
+      margin-right: 36px;
+      padding: 4px 10px;
+      font-size: 11px;
+      color: var(--teal-soft);
+    }
+
+    .header .pill .star { color: #999999; font-size: 9px; }
+    .header .pill .orange { color: var(--orange); }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      padding: 12px 14px;
+      background: var(--brown-hz);
+      border: 1px solid var(--grey-vlink);
+    }
+
+    .search-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      flex: 1;
+    }
+
+    input[type="text"] {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 13px;
+      padding: 7px 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--canvas-black);
+      color: var(--bright-white);
+      width: 260px;
+      max-width: 100%;
+    }
+
+    input[type="text"]::placeholder {
+      color: var(--grey-vlink);
+    }
+
+    input[type="text"]:focus {
+      outline: none;
+      border-color: var(--cahier);
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: Georgia, 'Times New Roman', serif;
+      font-size: 12px;
+      padding: 6px 11px;
+      border: 1px solid var(--border-strong);
+      background: var(--alt-bg);
+      color: var(--link-silver);
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .btn:hover {
+      border-color: var(--cahier);
+      color: var(--bright-white);
+    }
+
+    .btn.active {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: var(--bright-white);
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      border-color: var(--orange);
+      color: var(--bright-white);
+    }
+
+    .btn-primary:hover {
+      background: var(--orange-hover);
+      border-color: var(--orange-hover);
+      color: var(--bright-white);
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      border-color: var(--teal);
+      color: var(--bright-white);
+    }
+
+    .btn-teal:hover {
+      background: var(--teal-hover);
+      border-color: var(--teal-hover);
+      color: var(--bright-white);
+    }
+
+    .stats {
+      font-size: 12px;
+      color: var(--silver);
+    }
+
+    .section-label {
+      font-size: 13px;
+      letter-spacing: 0.4px;
+      color: var(--cahier);
+      border-bottom: 1px solid var(--grey-vlink);
+      padding-bottom: 6px;
+      margin: 28px 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .section-label:first-of-type { margin-top: 0; }
+
+    .section-sub {
+      color: var(--silver);
+      font-size: 11px;
+    }
+
+    .section-note {
+      font-size: 12px;
+      color: var(--link-silver);
+      background: var(--brown-hz);
+      border: 1px solid var(--grey-vlink);
+      border-left: 3px solid var(--cahier);
+      padding: 8px 12px;
+      margin: -6px 0 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      border: 1px solid var(--grey-vlink);
+      background: var(--alt-bg);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: var(--cahier);
+    }
+
+    .card.is-used { background: var(--card-used-bg); }
+    .card.is-used .thumb-box img { opacity: 0.5; }
+
+    .card-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--brown-hz);
+      background: var(--canvas-black);
+      font-size: 11px;
+      color: var(--silver);
+      gap: 6px;
+    }
+
+    .badge-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .num-badge {
+      color: var(--cahier);
+      font-weight: bold;
+    }
+
+    .cancel-tag {
+      font-size: 10px;
+      color: var(--bright-white);
+      background: var(--teal);
+      border: 1px solid var(--teal-soft);
+      padding: 1px 5px;
+    }
+
+    .used-toggle {
+      cursor: pointer;
+      user-select: none;
+      font-size: 11px;
+      color: var(--silver);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .used-toggle input {
+      accent-color: var(--teal);
+      cursor: pointer;
+      margin: 0;
+    }
+
+    .thumb-box {
+      height: 195px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: repeating-conic-gradient(#f5f5f5 0% 25%, #fcfcfc 0% 50%) 50% / 16px 16px;
+      cursor: zoom-in;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .thumb-box img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .thumb-box:hover img { transform: scale(1.03); }
+
+    .zoom-hint {
+      position: absolute;
+      bottom: 6px;
+      right: 8px;
+      font-size: 10px;
+      background: var(--canvas-black);
+      border: 1px solid var(--cahier);
+      padding: 2px 6px;
+      color: var(--cahier);
+      opacity: 0;
+      transition: opacity 0.15s ease;
+    }
+
+    .thumb-box:hover .zoom-hint { opacity: 1; }
+
+    .card-body {
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+      border-top: 1px solid var(--brown-hz);
+    }
+
+    .filename {
+      font-size: 13px;
+      color: var(--bright-white);
+      word-break: break-all;
+      font-weight: normal;
+      margin: 0;
+    }
+
+    .url-preview {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 10px;
+      color: var(--silver);
+      background: var(--canvas-black);
+      border: 1px solid var(--brown-hz);
+      padding: 4px 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+    }
+
+    .url-preview:hover {
+      border-color: var(--cahier);
+      color: var(--bright-white);
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .actions .full-width { grid-column: 1 / -1; }
+
+    .actions .btn {
+      justify-content: center;
+      font-size: 11px;
+      padding: 5px 8px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      font-size: 12px;
+      color: var(--silver);
+      border: 1px dashed var(--grey-vlink);
+      background: var(--brown-hz);
+      padding: 16px;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--canvas-black);
+      color: var(--bright-white);
+      border: 1px solid var(--grey-vlink);
+      border-left: 4px solid var(--cahier);
+      padding: 12px 18px;
+      font-size: 13px;
+      transform: translateY(120%);
+      opacity: 0;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+      z-index: 2000;
+      max-width: 360px;
+    }
+
+    .toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: var(--overlay-bg);
+      opacity: 0.98;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1500;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lb-dialog {
+      background: var(--alt-bg);
+      border: 1px solid var(--cahier);
+      max-width: 780px;
+      width: 100%;
+      max-height: 92vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .lb-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--brown-hz);
+      background: var(--canvas-black);
+    }
+
+    .lb-title {
+      font-size: 15px;
+      color: var(--bright-white);
+      margin: 0;
+    }
+
+    .lb-title span { color: var(--cahier); }
+
+    .lb-close {
+      background: none;
+      border: 1px solid var(--grey-vlink);
+      font-size: 16px;
+      line-height: 1;
+      padding: 4px 9px;
+      cursor: pointer;
+      color: var(--link-silver);
+    }
+
+    .lb-close:hover {
+      border-color: var(--cahier);
+      color: var(--cahier);
+    }
+
+    .lb-stage {
+      flex: 1;
+      min-height: 300px;
+      max-height: 54vh;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      background: repeating-conic-gradient(#f5f5f5 0% 25%, #fcfcfc 0% 50%) 50% / 20px 20px;
+    }
+
+    .lb-stage img {
+      max-width: 100%;
+      max-height: 46vh;
+      object-fit: contain;
+    }
+
+    .lb-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--canvas-black);
+      border: 1px solid var(--cahier);
+      padding: 10px 13px;
+      cursor: pointer;
+      font-size: 16px;
+      color: var(--cahier);
+    }
+
+    .lb-nav:hover {
+      border-color: var(--teal);
+      background: var(--teal);
+      color: var(--bright-white);
+    }
+
+    .lb-prev { left: 12px; }
+    .lb-next { right: 12px; }
+
+    .lb-footer {
+      padding: 14px 18px;
+      border-top: 1px solid var(--brown-hz);
+      background: var(--alt-bg);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lb-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--silver);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .lb-url-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      padding: 7px 10px;
+      background: var(--canvas-black);
+      border: 1px solid var(--grey-vlink);
+      color: var(--link-silver);
+      width: 100%;
+    }
+
+    .lb-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    @media (max-width: 600px) {
+      .sheet { padding: 0 14px 28px; }
+      .header { margin: 0 -14px 16px; padding: 14px; }
+      .header-badge { width: 48px; height: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="sheet">
+    <div class="header">
+      <div class="brand-lockup">
+        <img
+          class="header-watermark"
+          src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/a2-cypher.jpg"
+          alt="Cypher watermark"
+          referrerpolicy="no-referrer"
+        >
+        <div class="title-block">
+          <div class="kicker">✦ fluidCymatics / assets-email</div>
+          <h1>Theme Btx<span>&mdash;</span>Stamp Picker<span>&mdash;</span>ₑ𝓽⋑ </h1>
+        </div>
+      </div>
+      <div class="header-right">
+        <div class="pill">
+          <span class="star">✦</span>
+            <span class="orange" style="opacity: 0.60;">Mr. Truelson&rsquo;s Wardrobe Furnished by Botany 500</span>          <span class="star">✦</span>
+        </div>
+        <img
+          class="header-badge"
+          src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/a3-just-this-badge.png"
+          alt="Id Ipsum — Just This badge"
+          referrerpolicy="no-referrer"
+        >
+      </div>
+    </div>
+
+    <div class="controls">
+      <div class="search-wrap">
+        <input type="text" id="searchInput" placeholder="Filter by number or name (e.g. music, 16, otter)..." oninput="render()">
+        <div class="filter-group">
+          <button class="btn active" onclick="setFilter('all', this)">All Stamps (30)</button>
+          <button class="btn" onclick="setFilter('group2', this)">Group 2: Cancelled (2)</button>
+          <button class="btn" onclick="setFilter('unused', this)">Unused Only</button>
+          <button class="btn" onclick="setFilter('used', this)">Used</button>
+        </div>
+      </div>
+      <div class="stats" id="statsText">Showing 30 of 30 stamps</div>
+    </div>
+
+    <div class="section-label">
+      <span>✦ Group 1 &mdash; Standard Correspondence Stamps (01&ndash;30)</span>
+      <span class="section-sub">Click any thumbnail to inspect in lightbox &bull; Use &larr; / &rarr; keys to browse</span>
+    </div>
+    <div class="grid" id="stampGrid"></div>
+
+    <div class="section-label">
+      <span>✦ Group 2 &mdash; Stamps with Cancellation Marks</span>
+      <span class="section-sub">Includes #01 and #16 now &bull; Add future cancelled stamps after #30</span>
+    </div>
+    <div class="section-note">
+      Group 2 tracks stamps carrying postmark cancellation lines. #01 and #16 are already included; add upcoming cancelled filenames (31+) to <code>CANCELLED_EXTRA</code> in this file.
+    </div>
+    <div class="grid" id="cancelledGrid"></div>
+
+    <div class="section-label">
+      <span>✦ Footer Watermark &amp; Badge Assets</span>
+      <span class="section-sub">Automatically linked in &ldquo;Copy Full Letterhead HTML&rdquo;</span>
+    </div>
+    <div class="grid" id="footerGrid"></div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" onclick="if(event.target === this) closeLightbox()">
+    <div class="lb-dialog">
+      <div class="lb-header">
+        <h2 class="lb-title" id="lbTitle">Stamp Preview</h2>
+        <button class="lb-close" onclick="closeLightbox()" title="Close (Esc)">&times;</button>
+      </div>
+      <div class="lb-stage">
+        <button class="lb-nav lb-prev" onclick="stepLightbox(-1)" title="Previous (&larr;)">&larr;</button>
+        <img id="lbImg" src="" alt="">
+        <button class="lb-nav lb-next" onclick="stepLightbox(1)" title="Next (&rarr;)">&rarr;</button>
+      </div>
+      <div class="lb-footer">
+        <div class="lb-meta">
+          <span id="lbDimensions">Loading dimensions...</span>
+          <label class="used-toggle" id="lbUsedWrap">
+            <input type="checkbox" id="lbUsedCheck" onchange="toggleUsedFromLightbox()"> Mark as used
+          </label>
+        </div>
+        <input type="text" class="lb-url-box" id="lbUrlInput" readonly onclick="this.select()">
+        <div class="lb-buttons" id="lbButtons"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">Copied to clipboard!</div>
+
+  <script>
+    const BASE_RAW = "https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/";
+    const WATERMARK_FILE = "a2-cypher.jpg";
+    const BADGE_FILE = "a3-just-this-badge.png";
+
+    const GROUP1_FILES = [
+      "01all-things-flow.png",
+      "02awareness.png",
+      "03be-like-water.png",
+      "04be-ungovernable.png",
+      "05become-nobody.png",
+      "06botany-500.png",
+      "07deconstructed.png",
+      "08ego-is-veil-become-nobody.png",
+      "09everything-is-in-flux.png",
+      "10good-ol-dirt.png",
+      "11i-am-that.png",
+      "12just-as-well.png",
+      "13just-as-well2.png",
+      "14just-so.png",
+      "15let-go-or-drag.png",
+      "16music-and-cats.png",
+      "17no-self-no-problem.png",
+      "18nothing-belongs-to-me.png",
+      "19return-post-mouse.png",
+      "20return-post-otter.png",
+      "21saw-a-fish-jump.png",
+      "22self-is-an-illusion.png",
+      "23sit-quietly-doing-nothing.png",
+      "24slow-is-real.png",
+      "25the-ego-is-veil.png",
+      "26there-is-no-self.png",
+      "27well-ill-be.png",
+      "28what-a-day.png",
+      "29yeah-that-tracks.png",
+      "30yeah-that-tracks2.png"
+    ];
+
+    /* Add future cancelled stamps (31+) here. #01 and #16 are already flagged below. */
+    const CANCELLED_EXISTING = new Set([
+      "01all-things-flow.png",
+      "16music-and-cats.png"
+    ]);
+    const CANCELLED_EXTRA = [];
+
+    const FILES = [
+      ...GROUP1_FILES,
+      ...CANCELLED_EXTRA,
+      WATERMARK_FILE,
+      BADGE_FILE
+    ];
+
+    const ASSETS = FILES.map((file, idx) => {
+      const match = file.match(/^(\d{2})(.+)\.(png|jpg|jpeg)$/i);
+      const isStamp = Boolean(match);
+      const num = match ? match[1] : "—";
+      const slug = match ? match[2] : file.replace(/\.[^.]+$/, "");
+      const label = slug
+        .replace(/[-_]+/g, " ")
+        .replace(/ \w/g, c => c.toUpperCase());
+      const isCancelled = CANCELLED_EXISTING.has(file) || CANCELLED_EXTRA.includes(file);
+      return {
+        index: idx,
+        file,
+        url: BASE_RAW + encodeURIComponent(file),
+        isStamp,
+        isCancelled,
+        num,
+        label
+      };
+    });
+
+    const STAMPS = ASSETS.filter(a => a.isStamp);
+    const CANCELLED_STAMPS = ASSETS.filter(a => a.isStamp && a.isCancelled);
+    const FOOTER_ASSETS = ASSETS.filter(a => !a.isStamp);
+
+    function loadUsedSet() {
+      try {
+        const raw = localStorage.getItem("fluidcymatics_used_stamps");
+        const parsed = JSON.parse(raw || "[]");
+        return new Set(Array.isArray(parsed) ? parsed : []);
+      } catch (err) {
+        return new Set();
+      }
+    }
+
+    let usedSet = loadUsedSet();
+    let currentFilter = "all";
+    let activeLightboxIndex = null;
+
+    function escapeAttr(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    }
+
+    function saveUsed() {
+      try {
+        localStorage.setItem("fluidcymatics_used_stamps", JSON.stringify([...usedSet]));
+      } catch (err) {}
+    }
+
+    function toggleUsed(file, checked) {
+      if (checked) {
+        usedSet.add(file);
+      } else {
+        usedSet.delete(file);
+      }
+      saveUsed();
+      render();
+    }
+
+    function setFilter(filter, btnEl) {
+      currentFilter = filter;
+      document.querySelectorAll(".filter-group .btn").forEach(b => b.classList.remove("active"));
+      if (btnEl && btnEl.classList) {
+        btnEl.classList.add("active");
+      }
+      render();
+    }
+
+    function buildImgTag(asset) {
+      return '<img src="' + asset.url + '" alt="' + escapeAttr(asset.label) + ' stamp" width="160" align="right" border="0" style="float: right; margin: 0 0 10px 14px; border: 0; width: 160px; height: auto; display: block;">';
+    }
+
+    function buildFullEmailHtml(asset) {
+      const cypherUrl = BASE_RAW + encodeURIComponent(WATERMARK_FILE);
+      const sealUrl = BASE_RAW + encodeURIComponent(BADGE_FILE);
+      return [
+        '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">',
+        '<html>',
+        '<head>',
+        '  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">',
+        '  <title>Return Letterhead — since 1966</title>',
+        '</head>',
+        '<body style="margin: 16px 0; padding: 0; background-color: #FFFFFF; font-family: Georgia, \'Times New Roman\', serif; color: #333333;">',
+        '  <table width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF" style="border-collapse: collapse; background-color: #FFFFFF;">',
+        '    <tr>',
+        '      <td align="center" valign="top" bgcolor="#FFFFFF" style="padding: 8px 12px; background-color: #FFFFFF;">',
+        '        <table width="640" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF" style="width: 640px; border-collapse: collapse; background-color: #FFFFFF; font-family: Georgia, \'Times New Roman\', serif;">',
+        '          <tr>',
+        '            <td width="8" valign="top" bgcolor="#FFFFFF" style="width: 8px; padding: 0; background-color: #FFFFFF;">',
+        '              <table width="8" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF" style="width: 8px; border-collapse: collapse; background-color: #FFFFFF;">',
+        '                <tr>',
+        '                  <td height="40" bgcolor="#FFFFFF" style="height: 40px; border-bottom: 1px solid #ebeae4; font-size: 1px; line-height: 1px; background-color: #FFFFFF;">&nbsp;</td>',
+        '                </tr>',
+        '              </table>',
+        '            </td>',
+        '            <td width="632" valign="top" bgcolor="#FFFFFF" style="width: 632px; padding: 0; border-top: 1px solid #ebeae4; border-left: 1px solid #ebeae4; border-right: 1px solid #ebeae4; background-color: #FFFFFF;">',
+        '              <table width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF" style="width: 100%; border-collapse: collapse; background-color: #FFFFFF; font-family: Georgia, \'Times New Roman\', serif;">',
+        '                <tr>',
+        '                  <td align="left" valign="top" bgcolor="#FFFFFF" style="padding: 6px 22px 0 10px; font-size: 8px; line-height: 1; color: #999999; background-color: #FFFFFF;">✦</td>',
+        '                </tr>',
+        '                <tr>',
+        '                  <td align="left" valign="top" bgcolor="#FFFFFF" style="padding: 2px 22px 8px 22px; background-color: #FFFFFF; font-family: Georgia, \'Times New Roman\', serif; font-size: 14px; line-height: 1.55; color: #333333;">',
+        '                    ' + buildImgTag(asset),
+        '                    <p style="margin: 0 0 8px 0; color: #171717;">Hi,</p>',
+        '                    <p style="margin: 0 0 10px 0;"><span style="color: #E38328;">We were saying</span><span style="color: #5b8d8e;">&mdash;</span> Write your message here.</p>',
+        '                    <div style="clear: both; font-size: 1px; line-height: 1px; height: 1px;">&nbsp;</div>',
+        '                  </td>',
+        '                </tr>',
+        '              </table>',
+        '            </td>',
+        '          </tr>',
+        '          <tr>',
+        '            <td width="8" valign="top" bgcolor="#FFFFFF" style="width: 8px; padding: 0; background-color: #FFFFFF;">',
+        '              <table width="8" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF" style="width: 8px; border-collapse: collapse; background-color: #FFFFFF;">',
+        '                <tr>',
+        '                  <td height="22" valign="bottom" bgcolor="#FFFFFF" style="height: 22px; border-bottom: 1px solid #ebeae4; font-size: 1px; line-height: 1px; background-color: #FFFFFF;">&nbsp;</td>',
+        '                </tr>',
+        '              </table>',
+        '            </td>',
+        '            <td width="632" valign="top" bgcolor="#FFFFFF" style="width: 632px; padding: 0 22px; border-left: 1px solid #ebeae4; border-right: 1px solid #ebeae4; background-color: #FFFFFF;">',
+        '              <table width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF" style="width: 100%; border-collapse: collapse; background-color: #FFFFFF;">',
+        '                <tr>',
+        '                  <td width="464" height="22" valign="bottom" bgcolor="#FFFFFF" style="width: 464px; height: 22px; border-bottom: 1px solid #ebeae4; font-size: 1px; line-height: 1px; background-color: #FFFFFF;">&nbsp;</td>',
+        '                  <td width="94" height="22" valign="bottom" align="center" bgcolor="#FFFFFF" style="width: 94px; height: 22px; border-bottom: 1px solid #E38328; font-size: 1px; line-height: 1px; background-color: #FFFFFF;">&nbsp;</td>',
+        '                  <td height="22" valign="middle" align="left" bgcolor="#FFFFFF" style="height: 22px; padding: 0 0 0 8px; border-bottom: 1px solid #ebeae4; font-family: Arial, Helvetica, sans-serif; font-size: 9px; line-height: 1.1; letter-spacing: 0.1px; color: #b5afa4; background-color: #FFFFFF;">Mr. Truelson&rsquo;s Wardrobe Furnished by Botany 500</td>',
+        '                </tr>',
+        '              </table>',
+        '            </td>',
+        '          </tr>',
+        '          <tr>',
+        '            <td width="8" valign="top" bgcolor="#FFFFFF" style="width: 8px; padding: 0; background-color: #FFFFFF;">&nbsp;</td>',
+        '            <td width="632" valign="middle" bgcolor="#FFFFFF" style="width: 632px; padding: 8px 22px 12px 22px; border-left: 1px solid #ebeae4; border-right: 1px solid #ebeae4; border-bottom: 1px solid #ebeae4; background-color: #FFFFFF;">',
+        '              <table width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF" style="width: 100%; border-collapse: collapse; background-color: #FFFFFF; font-family: Georgia, \'Times New Roman\', serif;">',
+        '                <tr>',
+        '                  <td valign="middle" align="left" bgcolor="#FFFFFF" style="padding: 0 8px 0 0; background-color: #FFFFFF;">',
+        '                    <table border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF" style="border-collapse: collapse; background-color: #FFFFFF;">',
+        '                      <tr>',
+        '                        <td width="40" valign="middle" align="left" style="width: 40px; padding: 0 8px 0 0;">',
+        '                          <img src="' + cypherUrl + '" alt="Cypher" width="40" border="0" style="display: block; width: 40px; height: auto; border: 0;">',
+        '                        </td>',
+        '                        <td valign="middle" align="left" style="padding: 0 10px 0 0; font-size: 11px; line-height: 16px;">',
+        '                          <div style="color: #5b564f; padding-bottom: 4px;">Thanks, Eric</div>',
+        '                          <div style="color: #4A7B7C;">Eric Truelson</div>',
+        '                        </td>',
+        '                        <td valign="middle" align="left" style="padding: 0; font-size: 10px; line-height: 15px;">',
+        '                          <div style="padding-bottom: 4px;"><a href="mailto:etruelson@gmail.com" style="color: #5b8d8e; text-decoration: none; border-bottom: 1px dotted #5b8d8e;">etruelson@gmail.com</a></div>',
+        '                          <div style="color: #e38328; border-bottom: 1px dotted #e79b54; display: inline-block;"><span style="font-size: 8px; color: #e79b54;">℡</span>⁠503-960-4647</div>',
+        '                        </td>',
+        '                      </tr>',
+        '                    </table>',
+        '                  </td>',
+        '                  <td width="94" valign="middle" align="center" bgcolor="#F4F4F4" style="width: 94px; padding: 4px 3px; background-color: #F4F4F4; text-align: center;">',
+        '                    <img src="' + sealUrl + '" alt="Id Ipsum — Just This" width="76" height="76" border="0" style="display: block; width: 76px; height: 76px; margin: 0 auto; border: 0;">',
+        '                  </td>',
+        '                  <td valign="middle" align="left" bgcolor="#FFFFFF" style="padding: 0 0 0 8px; background-color: #FFFFFF;">',
+        '                    <table border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF" style="border-collapse: collapse; background-color: #FFFFFF;">',
+        '                      <tr>',
+        '                        <td align="left" style="padding: 0 0 5px 0;">',
+        '                          <table border="0" cellpadding="0" cellspacing="0" bgcolor="#F4F4F4" style="border-collapse: collapse; background-color: #F4F4F4; border: 1px solid #d7e3e3;">',
+        '                            <tr>',
+        '                              <td align="center" style="font-family: Georgia, \'Times New Roman\', serif; font-size: 10px; line-height: 1.1; padding: 3px 6px; color: #5b8d8e;">',
+        '                                <span style="color: #999999; font-size: 8px;">✦</span> <span style="color: #e38328;">he ⁄ him</span> <span style="color: #999999; font-size: 8px;">✦</span> <span style="color: #4A7B7C;">Since 1966</span> <span style="color: #cccccc; font-size: 8px;">✦</span>',
+        '                              </td>',
+        '                            </tr>',
+        '                          </table>',
+        '                        </td>',
+        '                      </tr>',
+        '                      <tr>',
+        '                        <td align="left" style="font-family: Georgia, \'Times New Roman\', serif; font-size: 10px; line-height: 14px;">',
+        '                          <span style="color: #7ea3a4;">The Mountain Tabor</span> <span style="color: #b8b8b8; font-size: 8px;">✦</span> <span style="color: #e38328;">Portland, OR</span>',
+        '                        </td>',
+        '                      </tr>',
+        '                    </table>',
+        '                  </td>',
+        '                </tr>',
+        '              </table>',
+        '            </td>',
+        '          </tr>',
+        '        </table>',
+        '      </td>',
+        '    </tr>',
+        '  </table>',
+        '</body>',
+        '</html>'
+      ].join('\n');
+    }
+
+    async function copyAsset(index, mode) {
+      const asset = ASSETS[index];
+      let text = "";
+      let message = "";
+
+      if (mode === "url") {
+        text = asset.url;
+        message = "Copied raw URL for " + asset.file;
+      } else if (mode === "img") {
+        text = buildImgTag(asset);
+        message = "Copied <img> tag for " + asset.file;
+      } else if (mode === "email") {
+        text = buildFullEmailHtml(asset);
+        message = "Copied full letterhead HTML with " + asset.file;
+      }
+
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(message);
+      } catch (err) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        showToast(message);
+      }
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = "✦ " + msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function createCard(asset) {
+      const isUsed = usedSet.has(asset.file);
+      const card = document.createElement("div");
+      card.className = "card" + (isUsed ? " is-used" : "");
+
+      const topBar = document.createElement("div");
+      topBar.className = "card-top-bar";
+
+      const badgeGroup = document.createElement("span");
+      badgeGroup.className = "badge-group";
+
+      const badge = document.createElement("span");
+      badge.className = "num-badge";
+      badge.textContent = asset.isStamp ? "#" + asset.num : "Asset";
+      badgeGroup.appendChild(badge);
+
+      if (asset.isStamp && asset.isCancelled) {
+        const cTag = document.createElement("span");
+        cTag.className = "cancel-tag";
+        cTag.textContent = "Group 2";
+        badgeGroup.appendChild(cTag);
+      }
+
+      topBar.appendChild(badgeGroup);
+
+      if (asset.isStamp) {
+        const label = document.createElement("label");
+        label.className = "used-toggle";
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = isUsed;
+        checkbox.addEventListener("change", () => toggleUsed(asset.file, checkbox.checked));
+        label.appendChild(checkbox);
+        label.appendChild(document.createTextNode(" Used"));
+        topBar.appendChild(label);
+      } else {
+        const graphicLabel = document.createElement("span");
+        graphicLabel.textContent = asset.file === WATERMARK_FILE ? "Watermark" : "Badge";
+        topBar.appendChild(graphicLabel);
+      }
+
+      const thumbBox = document.createElement("div");
+      thumbBox.className = "thumb-box";
+      thumbBox.addEventListener("click", () => openLightbox(asset.index));
+
+      const zoomHint = document.createElement("span");
+      zoomHint.className = "zoom-hint";
+      zoomHint.textContent = "Inspect ↗";
+
+      const img = document.createElement("img");
+      img.src = asset.url;
+      img.alt = asset.label;
+      img.decoding = "async";
+      img.referrerPolicy = "no-referrer";
+
+      thumbBox.appendChild(img);
+      thumbBox.appendChild(zoomHint);
+
+      const body = document.createElement("div");
+      body.className = "card-body";
+
+      const h3 = document.createElement("h3");
+      h3.className = "filename";
+      h3.textContent = asset.file;
+
+      const urlPreview = document.createElement("div");
+      urlPreview.className = "url-preview";
+      urlPreview.title = "Click to copy raw URL";
+      urlPreview.textContent = asset.url;
+      urlPreview.addEventListener("click", () => copyAsset(asset.index, "url"));
+
+      const actions = document.createElement("div");
+      actions.className = "actions";
+
+      const copyUrlBtn = document.createElement("button");
+      copyUrlBtn.className = "btn";
+      copyUrlBtn.textContent = "Copy URL";
+      copyUrlBtn.addEventListener("click", () => copyAsset(asset.index, "url"));
+      actions.appendChild(copyUrlBtn);
+
+      if (asset.isStamp) {
+        const copyImgBtn = document.createElement("button");
+        copyImgBtn.className = "btn btn-teal";
+        copyImgBtn.innerHTML = "Copy &lt;img&gt;";
+        copyImgBtn.addEventListener("click", () => copyAsset(asset.index, "img"));
+
+        const copyEmailBtn = document.createElement("button");
+        copyEmailBtn.className = "btn btn-primary full-width";
+        copyEmailBtn.textContent = "Copy Full Letterhead HTML";
+        copyEmailBtn.addEventListener("click", () => copyAsset(asset.index, "email"));
+
+        actions.appendChild(copyImgBtn);
+        actions.appendChild(copyEmailBtn);
+      } else {
+        const inspectBtn = document.createElement("button");
+        inspectBtn.className = "btn";
+        inspectBtn.textContent = "Inspect";
+        inspectBtn.addEventListener("click", () => openLightbox(asset.index));
+        actions.appendChild(inspectBtn);
+      }
+
+      body.appendChild(h3);
+      body.appendChild(urlPreview);
+      body.appendChild(actions);
+
+      card.appendChild(topBar);
+      card.appendChild(thumbBox);
+      card.appendChild(body);
+
+      return card;
+    }
+
+    function matchesSearchAndState(a, query) {
+      const matchesQuery = !query || a.file.toLowerCase().includes(query) || a.label.toLowerCase().includes(query);
+      const isUsed = usedSet.has(a.file);
+      if (currentFilter === "used" && !isUsed) return false;
+      if (currentFilter === "unused" && isUsed) return false;
+      if (currentFilter === "group2" && !a.isCancelled) return false;
+      return matchesQuery;
+    }
+
+    function render() {
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
+      const stampGrid = document.getElementById("stampGrid");
+      const cancelledGrid = document.getElementById("cancelledGrid");
+      const footerGrid = document.getElementById("footerGrid");
+      stampGrid.innerHTML = "";
+      cancelledGrid.innerHTML = "";
+      footerGrid.innerHTML = "";
+
+      const filteredGroup1 = STAMPS.filter(a => matchesSearchAndState(a, query));
+      const filteredGroup2 = CANCELLED_STAMPS.filter(a => matchesSearchAndState(a, query));
+
+      if (filteredGroup1.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "No Group 1 stamps match the current filter.";
+        stampGrid.appendChild(empty);
+      } else {
+        filteredGroup1.forEach(a => stampGrid.appendChild(createCard(a)));
+      }
+
+      if (filteredGroup2.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty-state";
+        empty.textContent = "No Group 2 cancelled stamps match the current filter.";
+        cancelledGrid.appendChild(empty);
+      } else {
+        filteredGroup2.forEach(a => cancelledGrid.appendChild(createCard(a)));
+      }
+
+      FOOTER_ASSETS.forEach(a => footerGrid.appendChild(createCard(a)));
+
+      document.getElementById("statsText").textContent =
+        "Showing " + filteredGroup1.length + " of " + STAMPS.length + " stamps • " +
+        filteredGroup2.length + " in Group 2 (" + usedSet.size + " marked used)";
+    }
+
+    function openLightbox(index) {
+      activeLightboxIndex = index;
+      const asset = ASSETS[index];
+      const lb = document.getElementById("lightbox");
+      const img = document.getElementById("lbImg");
+      const title = document.getElementById("lbTitle");
+      const dims = document.getElementById("lbDimensions");
+      const urlInput = document.getElementById("lbUrlInput");
+      const usedCheck = document.getElementById("lbUsedCheck");
+      const usedWrap = document.getElementById("lbUsedWrap");
+      const lbButtons = document.getElementById("lbButtons");
+
+      title.innerHTML = asset.isStamp
+        ? '<span>#' + asset.num + (asset.isCancelled ? ' · Group 2' : '') + '</span> &mdash; ' + escapeAttr(asset.file)
+        : '<span>Asset</span> &mdash; ' + escapeAttr(asset.file);
+
+      dims.textContent = "Loading dimensions...";
+      img.referrerPolicy = "no-referrer";
+      img.onload = function() {
+        dims.textContent = "Natural size: " + img.naturalWidth + " × " + img.naturalHeight + " px" +
+          (asset.isStamp ? " (renders at 160px wide in letterhead)" : "");
+      };
+      img.onerror = function() {
+        dims.textContent = "Failed to load image from GitHub raw URL";
+      };
+      img.src = asset.url;
+      img.alt = asset.label;
+      urlInput.value = asset.url;
+
+      usedWrap.style.display = asset.isStamp ? "inline-flex" : "none";
+      usedCheck.checked = usedSet.has(asset.file);
+
+      lbButtons.innerHTML = "";
+      const copyUrlBtn = document.createElement("button");
+      copyUrlBtn.className = "btn";
+      copyUrlBtn.textContent = "Copy Raw URL";
+      copyUrlBtn.addEventListener("click", () => copyCurrent("url"));
+      lbButtons.appendChild(copyUrlBtn);
+
+      if (asset.isStamp) {
+        const copyImgBtn = document.createElement("button");
+        copyImgBtn.className = "btn btn-teal";
+        copyImgBtn.innerHTML = "Copy &lt;img&gt; Tag";
+        copyImgBtn.addEventListener("click", () => copyCurrent("img"));
+
+        const copyEmailBtn = document.createElement("button");
+        copyEmailBtn.className = "btn btn-primary";
+        copyEmailBtn.textContent = "Copy Full Letterhead HTML";
+        copyEmailBtn.addEventListener("click", () => copyCurrent("email"));
+
+        lbButtons.appendChild(copyImgBtn);
+        lbButtons.appendChild(copyEmailBtn);
+      }
+
+      lb.classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightbox").classList.remove("open");
+      activeLightboxIndex = null;
+    }
+
+    function stepLightbox(delta) {
+      if (activeLightboxIndex === null) return;
+      const next = (activeLightboxIndex + delta + ASSETS.length) % ASSETS.length;
+      openLightbox(next);
+    }
+
+    function toggleUsedFromLightbox() {
+      if (activeLightboxIndex === null) return;
+      const asset = ASSETS[activeLightboxIndex];
+      const checked = document.getElementById("lbUsedCheck").checked;
+      toggleUsed(asset.file, checked);
+    }
+
+    function copyCurrent(mode) {
+      if (activeLightboxIndex === null) return;
+      copyAsset(activeLightboxIndex, mode);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (activeLightboxIndex === null) return;
+      if (e.key === "Escape") closeLightbox();
+      if (e.key === "ArrowLeft") stepLightbox(-1);
+      if (e.key === "ArrowRight") stepLightbox(1);
+    });
+
+    render();
+  </script>
+</body>
+</html>

@@ -95,20 +95,22 @@
       display: block;
     }
 
-    /* White center panel with halftone justified top-left */
-    .header-center-white {
-      flex: 1 1 auto;
-      min-width: 0;
-      display: flex;
-      align-items: stretch;
-      justify-content: space-between;
-      background-color: #ffffff;
-      background-image: url("https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/halftone1%203%202.jpeg");
-      background-repeat: no-repeat;
-      background-position: top left;
-      background-size: auto 100%;
-      overflow: visible;
-    }
+    /* 2. Shrink & tuck halftone gradient into top-left corner with soft fade */
+     .header-center-white {
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        align-items: stretch;
+        justify-content: space-between;
+        background-color: #ffffff;
+        background-image:
+          linear-gradient(135deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.75) 55%, #ffffff 100%),
+          url("https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/halftone1%203%202.jpeg");
+        background-repeat: no-repeat;
+        background-position: top left;
+        background-size: 100% 100%, 260px auto;
+        overflow: visible;
+      }
 
     .header-top-main {
       flex: 1 1 auto;
@@ -161,7 +163,7 @@
     }
 
     .header-watermark {
-      width: 240px;
+      width: 48px;
       height: auto;
       background-color: #ffffff;
       border: 0;
@@ -192,7 +194,7 @@
     }
 
     .header-wordmark {
-      height: 28px;
+      height: 58px;
       width: auto;
       border: 0;
       padding: 0;
@@ -919,9 +921,15 @@
         width: 100%;
         height: 160px;
       }
+      /* 1. Zoom left Automat photo onto knob, coin slot, sign & window */
       .header-automat-wing--left img {
-        width: 100%;
         height: 100%;
+        width: auto;
+        object-fit: cover;
+        object-position: center 62%;
+        transform: scale(1.22);
+        transform-origin: center 62%;
+        display: block;
       }
       .header-automat-wing--right {
         display: none;
@@ -1044,18 +1052,19 @@
       </div>
 
       <div class="header-bottom">
+                <img
+          class="header-wordmark"
+          src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/fluidCymatics-Studio276-trans.png"
+          alt="fluidCymatics.dev"
+          referrerpolicy="no-referrer"
+        >
         <img
           class="header-seal"
           src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/omitamza280-trans.png"
           alt="omitamza stz seal"
           referrerpolicy="no-referrer"
         >
-        <img
-          class="header-wordmark"
-          src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/fluidCymatics-Studio276-trans.png"
-          alt="fluidCymatics.dev"
-          referrerpolicy="no-referrer"
-        >
+
       </div>
     </div>
 

@@ -7,6 +7,15 @@
   <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/apple-touch-icon.png">
   <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/apple-touch-icon.png">
   <style>
+
+    /*
+    ==========================================================================
+    ==========================================================================
+    ROOT TOKENS & ADJUSTABLE COLORS (HEX VALUES)
+    ==========================================================================
+    ==========================================================================
+    */
+
     :root {
       /* fluidCymatics palette */
       --bright-white: #fcfcfc;
@@ -21,24 +30,24 @@
       --canvas-black: #080808;
 
       /* Letterhead & interactive tokens */
-      --bg: var(--canvas-black);
-      --surface: var(--alt-bg);
-      --paper-tint: var(--footer-dot-bg);
-      --border: var(--brown-hz);
+      --bg: #080808;
+      --surface: #171717;
+      --paper-tint: #f5f5f5;
+      --border: #1f1f1d;
       --border-strong: #5a5a5a;
-      --border-hover: var(--cahier);
-      --text: var(--link-silver);
-      --text-dark: var(--bright-white);
-      --text-muted: var(--silver);
+      --border-hover: #b7a07c;
+      --text: #d9d9d9;
+      --text-dark: #fcfcfc;
+      --text-muted: #acacac;
       --orange: #e38328;
       --orange-hover: #c96f1b;
       --teal-hover: #3b6465;
       --teal-soft: #5b8d8e;
       --pill-bg: #1f1f1d;
-      --pill-border: var(--cahier);
-      --star-muted: var(--grey-vlink);
+      --pill-border: #b7a07c;
+      --star-muted: #5a5a5a;
       --card-used-bg: #121211;
-      --overlay-bg: var(--canvas-black);
+      --overlay-bg: #080808;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
@@ -46,26 +55,42 @@
     body {
       margin: 0;
       padding: 24px 16px 96px;
-      background-color: var(--bg);
-      color: var(--text);
+      background-color: #080808;
+      color: #d9d9d9;
       font-family: Georgia, 'Times New Roman', serif;
       line-height: 1.5;
     }
 
+    /*
+    ==========================================================================
+    ==========================================================================
+    PAGE SHEET & HEADER CONTAINER
+    ==========================================================================
+    ==========================================================================
+    */
+
     .sheet {
       max-width: 1120px;
       margin: 0 auto;
-      border: 1px solid var(--border);
-      background: var(--surface);
+      border: 1px solid #1f1f1d;
+      background: #171717;
       padding: 0 28px 0;
     }
 
     .header {
       margin: 0 -28px 20px;
-      border-bottom: 1px solid var(--cahier);
+      border-bottom: 1px solid #b7a07c;
       position: relative;
       z-index: 20;
     }
+
+    /*
+    ==========================================================================
+    ==========================================================================
+    ROW 1: AUTOMAT BANNER, LEFT NEWT ZOOM, CENTER WHITE & RIGHT HALL
+    ==========================================================================
+    ==========================================================================
+    */
 
     /* Row 1: asymmetrical height-matched banner; overflow visible so popovers float above Row 2+ */
     .header-top {
@@ -95,7 +120,18 @@
       display: block;
     }
 
-    /* 2. Shrink & tuck halftone gradient into top-left corner with soft fade */
+    /* Left Automat photo zoomed onto knob, coin slot, sign & newt window (desktop + tablet + mobile) */
+    .header-automat-wing--left img {
+      height: 100%;
+      width: auto;
+      object-fit: cover;
+      object-position: center 62%;
+      transform: scale(1.22);
+      transform-origin: center 62%;
+      display: block;
+    }
+
+    /* Center white panel with halftone graphic tucked top-left */
     .header-center-white {
       flex: 1 1 auto;
       min-width: 0;
@@ -108,7 +144,7 @@
       background-position: top left;
       background-size: 320px auto;
       overflow: visible;
-          }
+    }
 
     .header-top-main {
       flex: 1 1 auto;
@@ -131,6 +167,14 @@
       z-index: 30;
     }
 
+    /*
+    ==========================================================================
+    ==========================================================================
+    CYPHER LOGO (48PX) & CC0 4.0 ATTRIBUTION
+    ==========================================================================
+    ==========================================================================
+    */
+
     .flourish-cc {
       font-family: 'Courier New', Courier, monospace;
       font-size: 9px;
@@ -144,11 +188,11 @@
     }
 
     .flourish-cc:hover {
-      color: var(--teal);
-      border-bottom-color: var(--teal);
+      color: #4a7b7c;
+      border-bottom-color: #4a7b7c;
     }
 
-    /* Cypher upper-right with equal 14px top/right padding, 240px wide, CC0 4.0 centered beneath */
+    /* Cypher upper-right with equal 14px top/right padding, 48px wide, CC0 4.0 centered beneath */
     .header-cypher-cell {
       flex: 0 0 auto;
       display: flex;
@@ -169,6 +213,14 @@
       display: block;
     }
 
+    /*
+    ==========================================================================
+    ==========================================================================
+    ROW 2: DARK STRIP (WORDMARK & OMITAMZA SEAL)
+    ==========================================================================
+    ==========================================================================
+    */
+
     /* Dark strip: independent omitamza seal + fluidCymatics wordmark */
     .header-bottom {
       display: flex;
@@ -176,8 +228,8 @@
       align-items: center;
       gap: 12px;
       padding: 12px 26px;
-      background-color: var(--alt-bg);
-      border-top: 1px solid var(--cahier);
+      background-color: #171717;
+      border-top: 1px solid #b7a07c;
       position: relative;
       z-index: 1;
     }
@@ -200,26 +252,34 @@
       display: block;
     }
 
+    /*
+    ==========================================================================
+    ==========================================================================
+    TITLE BLOCK & KICKER (STAMP—AUTOMAT / THEME BTX)
+    ==========================================================================
+    ==========================================================================
+    */
+
     .title-block .kicker {
       font-size: 12px;
       letter-spacing: 0.4px;
-      color: var(--teal);
+      color: #4a7b7c;
       margin-bottom: 4px;
     }
 
-    .title-block .kicker .k-star-1 { color: var(--cahier); font-size: 8px; vertical-align: middle; }
+    .title-block .kicker .k-star-1 { color: #b7a07c; font-size: 8px; vertical-align: middle; }
     .title-block .kicker .k-automat {
       font-family: Verdana, Geneva, sans-serif;
       letter-spacing: 0.4px;
       font-size: 13px;
       font-weight: normal;
-      color: var(--orange-hover);
+      color: #c96f1b;
     }
     .title-block .kicker .k-dash {
       color: #e38328;
-      padding: 0 2px;
+      padding: 0;
     }
-    .title-block .kicker .k-star-2 { color: var(--cahier); font-size: 8px; vertical-align: middle; }
+    .title-block .kicker .k-star-2 { color: #b7a07c; font-size: 8px; vertical-align: middle; }
     .title-block .kicker .k-venture {
       font-family: Verdana, Geneva, sans-serif;
       letter-spacing: 0.4px;
@@ -246,12 +306,20 @@
       -webkit-background-clip: border-box;
       background-clip: border-box;
     }
-    .title-block h1 .h-dash-1 { color: var(--orange); }
+    .title-block h1 .h-dash-1 { color: #e38328; }
     .title-block h1 .h-series {
       font-size: 15px;
       font-weight: normal;
       color: #709d9e;
     }
+
+    /*
+    ==========================================================================
+    ==========================================================================
+    INFO PILLS & POPOVER WINDOWS (Z-INDEX 1200 ABOVE ROW 2)
+    ==========================================================================
+    ==========================================================================
+    */
 
     .bp-popover-wrap {
       position: relative;
@@ -271,30 +339,30 @@
       border: 1px solid #d7e3e3;
       padding: 4px 10px;
       font-size: 11px;
-      color: var(--teal-soft);
+      color: #5b8d8e;
       cursor: pointer;
     }
 
-    .header .pill .orange { color: var(--orange-hover); opacity: 1; }
+    .header .pill .orange { color: #c96f1b; opacity: 1; }
     .header .pill .info-glyph {
       font-size: 12px;
       line-height: 1;
-      color: var(--teal);
+      color: #4a7b7c;
     }
 
     .bp-more-info {
       font-size: 9px;
       line-height: 1.2;
-      color: var(--teal-soft);
-      border-bottom: 1px dotted var(--teal-soft);
+      color: #5b8d8e;
+      border-bottom: 1px dotted #5b8d8e;
       padding-bottom: 1px;
       margin-left: 4px;
     }
 
     .bp-popover-wrap:hover .bp-more-info,
     .bp-popover-wrap:focus-within .bp-more-info {
-      color: var(--orange);
-      border-bottom-color: var(--orange);
+      color: #e38328;
+      border-bottom-color: #e38328;
     }
 
     .bp-popover {
@@ -306,10 +374,10 @@
       max-height: min(680px, 82vh);
       overflow-y: auto;
       padding: 14px 16px;
-      background: var(--alt-bg);
-      color: var(--link-silver);
-      border: 1px solid var(--cahier);
-      box-shadow: 0 12px 32px var(--canvas-black);
+      background: #171717;
+      color: #d9d9d9;
+      border: 1px solid #b7a07c;
+      box-shadow: 0 12px 32px #080808;
       font-size: 12px;
       line-height: 1.55;
       text-align: left;
@@ -346,15 +414,15 @@
     }
 
     .bp-popover a {
-      color: var(--teal-soft);
+      color: #5b8d8e;
       text-decoration: none;
-      border-bottom: 1px dotted var(--teal-soft);
+      border-bottom: 1px dotted #5b8d8e;
       padding-bottom: 1px;
     }
 
     .bp-popover a:hover {
-      color: var(--orange);
-      border-bottom-color: var(--orange);
+      color: #e38328;
+      border-bottom-color: #e38328;
     }
 
     .bp-sketches {
@@ -370,7 +438,7 @@
       padding: 0;
       font-size: 10px;
       line-height: 1.35;
-      color: var(--silver);
+      color: #acacac;
       text-align: center;
     }
 
@@ -385,6 +453,14 @@
       background: transparent;
     }
 
+    /*
+    ==========================================================================
+    ==========================================================================
+    SEARCH, FILTER CONTROLS & BUTTONS
+    ==========================================================================
+    ==========================================================================
+    */
+
     .controls {
       display: flex;
       flex-wrap: wrap;
@@ -393,8 +469,8 @@
       justify-content: space-between;
       margin-bottom: 24px;
       padding: 12px 14px;
-      background: var(--brown-hz);
-      border: 1px solid var(--grey-vlink);
+      background: #1f1f1d;
+      border: 1px solid #5a5a5a;
     }
 
     .search-wrap {
@@ -409,20 +485,20 @@
       font-family: Georgia, 'Times New Roman', serif;
       font-size: 13px;
       padding: 7px 12px;
-      border: 1px solid var(--border-strong);
-      background: var(--canvas-black);
-      color: var(--bright-white);
+      border: 1px solid #5a5a5a;
+      background: #080808;
+      color: #fcfcfc;
       width: 260px;
       max-width: 100%;
     }
 
     input[type="text"]::placeholder {
-      color: var(--grey-vlink);
+      color: #5a5a5a;
     }
 
     input[type="text"]:focus {
       outline: none;
-      border-color: var(--cahier);
+      border-color: #b7a07c;
     }
 
     .filter-group {
@@ -435,9 +511,9 @@
       font-family: Georgia, 'Times New Roman', serif;
       font-size: 12px;
       padding: 6px 11px;
-      border: 1px solid var(--border-strong);
-      background: var(--alt-bg);
-      color: var(--link-silver);
+      border: 1px solid #5a5a5a;
+      background: #171717;
+      color: #d9d9d9;
       cursor: pointer;
       transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
       display: inline-flex;
@@ -446,50 +522,58 @@
     }
 
     .btn:hover {
-      border-color: var(--cahier);
-      color: var(--bright-white);
+      border-color: #b7a07c;
+      color: #fcfcfc;
     }
 
     .btn.active {
-      background: var(--teal);
-      border-color: var(--teal);
-      color: var(--bright-white);
+      background: #4a7b7c;
+      border-color: #4a7b7c;
+      color: #fcfcfc;
     }
 
     .btn-primary {
-      background: var(--orange);
-      border-color: var(--orange);
-      color: var(--bright-white);
+      background: #e38328;
+      border-color: #e38328;
+      color: #fcfcfc;
     }
 
     .btn-primary:hover {
-      background: var(--orange-hover);
-      border-color: var(--orange-hover);
-      color: var(--bright-white);
+      background: #c96f1b;
+      border-color: #c96f1b;
+      color: #fcfcfc;
     }
 
     .btn-teal {
-      background: var(--teal);
-      border-color: var(--teal);
-      color: var(--bright-white);
+      background: #4a7b7c;
+      border-color: #4a7b7c;
+      color: #fcfcfc;
     }
 
     .btn-teal:hover {
-      background: var(--teal-hover);
-      border-color: var(--teal-hover);
-      color: var(--bright-white);
+      background: #3b6465;
+      border-color: #3b6465;
+      color: #fcfcfc;
     }
 
     .stats {
       font-size: 12px;
-      color: var(--silver);
+      color: #acacac;
     }
+
+    /*
+    ==========================================================================
+    ==========================================================================
+    SECTION LABELS, STAMP GRIDS & CARDS
+    ==========================================================================
+    ==========================================================================
+    */
 
     .section-label {
       font-size: 13px;
       letter-spacing: 0.4px;
-      color: var(--cahier);
-      border-bottom: 1px solid var(--grey-vlink);
+      color: #b7a07c;
+      border-bottom: 1px solid #5a5a5a;
       padding-bottom: 6px;
       margin: 28px 0 16px;
       display: flex;
@@ -502,16 +586,16 @@
     .section-label:first-of-type { margin-top: 0; }
 
     .section-sub {
-      color: var(--silver);
+      color: #acacac;
       font-size: 11px;
     }
 
     .section-note {
       font-size: 12px;
-      color: var(--link-silver);
-      background: var(--brown-hz);
-      border: 1px solid var(--grey-vlink);
-      border-left: 3px solid var(--cahier);
+      color: #d9d9d9;
+      background: #1f1f1d;
+      border: 1px solid #5a5a5a;
+      border-left: 3px solid #b7a07c;
       padding: 8px 12px;
       margin: -6px 0 16px;
     }
@@ -523,18 +607,18 @@
     }
 
     .card {
-      border: 1px solid var(--grey-vlink);
-      background: var(--alt-bg);
+      border: 1px solid #5a5a5a;
+      background: #171717;
       display: flex;
       flex-direction: column;
       transition: border-color 0.15s ease;
     }
 
     .card:hover {
-      border-color: var(--cahier);
+      border-color: #b7a07c;
     }
 
-    .card.is-used { background: var(--card-used-bg); }
+    .card.is-used { background: #121211; }
     .card.is-used .thumb-box img { opacity: 0.5; }
 
     .card-top-bar {
@@ -542,10 +626,10 @@
       justify-content: space-between;
       align-items: center;
       padding: 6px 10px;
-      border-bottom: 1px solid var(--brown-hz);
-      background: var(--canvas-black);
+      border-bottom: 1px solid #1f1f1d;
+      background: #080808;
       font-size: 11px;
-      color: var(--silver);
+      color: #acacac;
       gap: 6px;
     }
 
@@ -556,15 +640,15 @@
     }
 
     .num-badge {
-      color: var(--cahier);
+      color: #b7a07c;
       font-weight: bold;
     }
 
     .cancel-tag {
       font-size: 10px;
-      color: var(--bright-white);
-      background: var(--teal);
-      border: 1px solid var(--teal-soft);
+      color: #fcfcfc;
+      background: #4a7b7c;
+      border: 1px solid #5b8d8e;
       padding: 1px 5px;
     }
 
@@ -572,14 +656,14 @@
       cursor: pointer;
       user-select: none;
       font-size: 11px;
-      color: var(--silver);
+      color: #acacac;
       display: inline-flex;
       align-items: center;
       gap: 4px;
     }
 
     .used-toggle input {
-      accent-color: var(--teal);
+      accent-color: #4a7b7c;
       cursor: pointer;
       margin: 0;
     }
@@ -612,10 +696,10 @@
       bottom: 6px;
       right: 8px;
       font-size: 10px;
-      background: var(--canvas-black);
-      border: 1px solid var(--cahier);
+      background: #080808;
+      border: 1px solid #b7a07c;
       padding: 2px 6px;
-      color: var(--cahier);
+      color: #b7a07c;
       opacity: 0;
       transition: opacity 0.15s ease;
     }
@@ -628,12 +712,12 @@
       flex-direction: column;
       gap: 8px;
       flex: 1;
-      border-top: 1px solid var(--brown-hz);
+      border-top: 1px solid #1f1f1d;
     }
 
     .filename {
       font-size: 13px;
-      color: var(--bright-white);
+      color: #fcfcfc;
       word-break: break-all;
       font-weight: normal;
       margin: 0;
@@ -642,9 +726,9 @@
     .url-preview {
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 10px;
-      color: var(--silver);
-      background: var(--canvas-black);
-      border: 1px solid var(--brown-hz);
+      color: #acacac;
+      background: #080808;
+      border: 1px solid #1f1f1d;
       padding: 4px 6px;
       white-space: nowrap;
       overflow: hidden;
@@ -653,8 +737,8 @@
     }
 
     .url-preview:hover {
-      border-color: var(--cahier);
-      color: var(--bright-white);
+      border-color: #b7a07c;
+      color: #fcfcfc;
     }
 
     .actions {
@@ -675,19 +759,27 @@
     .empty-state {
       grid-column: 1 / -1;
       font-size: 12px;
-      color: var(--silver);
-      border: 1px dashed var(--grey-vlink);
-      background: var(--brown-hz);
+      color: #acacac;
+      border: 1px dashed #5a5a5a;
+      background: #1f1f1d;
       padding: 16px;
       text-align: center;
     }
 
+    /*
+    ==========================================================================
+    ==========================================================================
+    FOOTER BAR
+    ==========================================================================
+    ==========================================================================
+    */
+
     .footer-bar {
       margin: 36px -28px 0;
       padding: 16px 28px;
-      background-color: var(--brown-hz);
-      border-top: 1px solid var(--cahier);
-      color: var(--cahier);
+      background-color: #1f1f1d;
+      border-top: 1px solid #b7a07c;
+      color: #b7a07c;
       display: grid;
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
@@ -725,31 +817,39 @@
     }
 
     .footer-bar a {
-      color: var(--cahier);
+      color: #b7a07c;
       text-decoration: none;
-      border-bottom: 1px dotted var(--cahier);
+      border-bottom: 1px dotted #b7a07c;
       padding-bottom: 1px;
     }
 
     .footer-bar a:hover {
-      color: var(--footer-dot-bg);
-      border-bottom-color: var(--footer-dot-bg);
+      color: #f5f5f5;
+      border-bottom-color: #f5f5f5;
     }
 
     .footer-sep {
-      color: var(--link-silver);
+      color: #d9d9d9;
       font-size: 9px;
     }
+
+    /*
+    ==========================================================================
+    ==========================================================================
+    TOAST NOTIFICATION & LIGHTBOX MODAL
+    ==========================================================================
+    ==========================================================================
+    */
 
     /* Toast moved to top */
     .toast {
       position: fixed;
       top: 20px;
       left: 50%;
-      background: var(--canvas-black);
-      color: var(--bright-white);
-      border: 1px solid var(--grey-vlink);
-      border-left: 4px solid var(--cahier);
+      background: #080808;
+      color: #fcfcfc;
+      border: 1px solid #5a5a5a;
+      border-left: 4px solid #b7a07c;
       padding: 12px 18px;
       font-size: 13px;
       transform: translate(-50%, -120%);
@@ -770,7 +870,7 @@
     .lightbox {
       position: fixed;
       inset: 0;
-      background: var(--overlay-bg);
+      background: #080808;
       opacity: 0.98;
       display: none;
       align-items: center;
@@ -782,8 +882,8 @@
     .lightbox.open { display: flex; }
 
     .lb-dialog {
-      background: var(--alt-bg);
-      border: 1px solid var(--cahier);
+      background: #171717;
+      border: 1px solid #b7a07c;
       max-width: 780px;
       width: 100%;
       max-height: 92vh;
@@ -797,31 +897,31 @@
       justify-content: space-between;
       align-items: center;
       padding: 12px 18px;
-      border-bottom: 1px solid var(--brown-hz);
-      background: var(--canvas-black);
+      border-bottom: 1px solid #1f1f1d;
+      background: #080808;
     }
 
     .lb-title {
       font-size: 15px;
-      color: var(--bright-white);
+      color: #fcfcfc;
       margin: 0;
     }
 
-    .lb-title span { color: var(--cahier); }
+    .lb-title span { color: #b7a07c; }
 
     .lb-close {
       background: none;
-      border: 1px solid var(--grey-vlink);
+      border: 1px solid #5a5a5a;
       font-size: 16px;
       line-height: 1;
       padding: 4px 9px;
       cursor: pointer;
-      color: var(--link-silver);
+      color: #d9d9d9;
     }
 
     .lb-close:hover {
-      border-color: var(--cahier);
-      color: var(--cahier);
+      border-color: #b7a07c;
+      color: #b7a07c;
     }
 
     .lb-stage {
@@ -846,18 +946,18 @@
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      background: var(--canvas-black);
-      border: 1px solid var(--cahier);
+      background: #080808;
+      border: 1px solid #b7a07c;
       padding: 10px 13px;
       cursor: pointer;
       font-size: 16px;
-      color: var(--cahier);
+      color: #b7a07c;
     }
 
     .lb-nav:hover {
-      border-color: var(--teal);
-      background: var(--teal);
-      color: var(--bright-white);
+      border-color: #4a7b7c;
+      background: #4a7b7c;
+      color: #fcfcfc;
     }
 
     .lb-prev { left: 12px; }
@@ -865,8 +965,8 @@
 
     .lb-footer {
       padding: 14px 18px;
-      border-top: 1px solid var(--brown-hz);
-      background: var(--alt-bg);
+      border-top: 1px solid #1f1f1d;
+      background: #171717;
       display: flex;
       flex-direction: column;
       gap: 10px;
@@ -877,7 +977,7 @@
       justify-content: space-between;
       align-items: center;
       font-size: 12px;
-      color: var(--silver);
+      color: #acacac;
       flex-wrap: wrap;
       gap: 8px;
     }
@@ -886,9 +986,9 @@
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-size: 11px;
       padding: 7px 10px;
-      background: var(--canvas-black);
-      border: 1px solid var(--grey-vlink);
-      color: var(--link-silver);
+      background: #080808;
+      border: 1px solid #5a5a5a;
+      color: #d9d9d9;
       width: 100%;
     }
 
@@ -899,12 +999,20 @@
       justify-content: flex-end;
     }
 
+    /*
+    ==========================================================================
+    ==========================================================================
+    RESPONSIVE BREAKPOINTS (TABLET <= 960PX, PHONE <= 600PX)
+    ==========================================================================
+    ==========================================================================
+    */
+
     /* Tablet: shrink height proportionally */
     @media (max-width: 960px) {
       .header-top { height: 136px; }
       .header-top-main { padding: 12px 14px; }
       .header-cypher-cell { padding: 12px 12px 12px 8px; }
-      .header-watermark { width: 160px; }
+      .header-watermark { width: 48px; }
     }
 
     /* Phone (Option A): stack left photo on top, hide right photo */
@@ -919,10 +1027,9 @@
         width: 100%;
         height: 160px;
       }
-      /* 1. Zoom left Automat photo onto knob, coin slot, sign & window */
       .header-automat-wing--left img {
+        width: 100%;
         height: 100%;
-        width: auto;
         object-fit: cover;
         object-position: center 62%;
         transform: scale(1.22);
@@ -947,7 +1054,7 @@
       }
       .header-top-main { padding: 14px; }
       .header-cypher-cell { padding: 12px 12px 12px 10px; }
-      .header-watermark { width: 110px; }
+      .header-watermark { width: 48px; }
       .header-bottom { padding: 12px 18px; }
       .header-seal { height: 38px; }
       .header-wordmark { height: 24px; }
@@ -964,6 +1071,15 @@
 </head>
 <body id="top">
   <div class="sheet">
+
+    <!--
+    ==========================================================================
+    ==========================================================================
+    HEADER: ROW 1 (AUTOMAT BANNER) & ROW 2 (WORDMARK + SEAL)
+    ==========================================================================
+    ==========================================================================
+    -->
+
     <div class="header">
       <div class="header-top">
         <div class="header-automat-wing header-automat-wing--left">
@@ -1001,10 +1117,10 @@
                   <p>This page borrows that exact mechanism for digital correspondence: pick a stamp behind the glass, pull the copy button, and drop it cleanly into your letterhead.</p>
                 </div>
               </div>
-              <div class="bp-popover-wrap" tabindex="0" aria-label="Series inspired by Beatrix Potter notes">
+              <div class="bp-popover-wrap" tabindex="0" aria-label="About Beatrix Potter notes">
                 <div class="pill">
                   <span class="info-glyph" aria-hidden="true">ℹ️</span>
-                  <span class="orange">Series inspired by Beatrix Potter</span>
+                  <span class="orange">About Beatrix Potter</span>
                 </div>
                 <span class="bp-more-info">more info</span>
                 <div class="bp-popover" role="note">
@@ -1059,7 +1175,7 @@
       </div>
 
       <div class="header-bottom">
-                <img
+        <img
           class="header-wordmark"
           src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/fluidCymatics-Studio276-trans.png"
           alt="fluidCymatics.dev"
@@ -1071,9 +1187,16 @@
           alt="omitamza stz seal"
           referrerpolicy="no-referrer"
         >
-
       </div>
     </div>
+
+    <!--
+    ==========================================================================
+    ==========================================================================
+    CONTROLS, GROUP 1 GRID, GROUP 2 GRID & FOOTER
+    ==========================================================================
+    ==========================================================================
+    -->
 
     <div class="controls">
       <div class="search-wrap">
@@ -1122,6 +1245,14 @@
     </footer>
   </div>
 
+  <!--
+  ==========================================================================
+  ==========================================================================
+  LIGHTBOX MODAL & TOAST
+  ==========================================================================
+  ==========================================================================
+  -->
+
   <!-- Lightbox Modal -->
   <div class="lightbox" id="lightbox" onclick="if(event.target === this) closeLightbox()">
     <div class="lb-dialog">
@@ -1150,6 +1281,15 @@
   <div class="toast" id="toast">Copied to clipboard!</div>
 
   <script>
+
+    /*
+    ==========================================================================
+    ==========================================================================
+    STAMP DATA & ASSET PATHS
+    ==========================================================================
+    ==========================================================================
+    */
+
     const BASE_RAW = "https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/";
     const WATERMARK_FILE = "a2-cypher.jpg";
     const BADGE_FILE = "just-this2.png";

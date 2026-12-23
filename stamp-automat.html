@@ -52,6 +52,40 @@
 
     *, *::before, *::after { box-sizing: border-box; }
 
+    /*
+    ==========================================================================
+    ==========================================================================
+    CUSTOM 12PX ALWAYS-VISIBLE SCROLLBAR
+    ==========================================================================
+    ==========================================================================
+    */
+
+    html {
+      overflow-y: scroll;
+      scrollbar-gutter: stable;
+      scrollbar-color: #b7a07c #080808;
+      scrollbar-width: thin;
+    }
+
+    ::-webkit-scrollbar {
+      width: 12px;
+      height: 12px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #080808;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background-color: #b7a07c;
+      border: 2px solid #080808;
+      border-radius: 6px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background-color: #4a7b7c;
+    }
+
     body {
       margin: 0;
       padding: 24px 16px 96px;
@@ -1213,7 +1247,7 @@
 
     <div class="section-label">
       <span>✦ Group 1 &mdash; Standard Correspondence Stamps (01&ndash;30)</span>
-      <span class="section-sub">Click any thumbnail to inspect in lightbox &bull; Use &larr; / &rarr; keys to browse</span>
+      <span class="section-sub">Click any thumbnail to inspect in lightbox</span>
     </div>
     <div class="grid" id="stampGrid"></div>
 
@@ -1258,12 +1292,12 @@
     <div class="lb-dialog">
       <div class="lb-header">
         <h2 class="lb-title" id="lbTitle">Stamp Preview</h2>
-        <button class="lb-close" onclick="closeLightbox()" title="Close (Esc)">&times;</button>
+        <button class="lb-close" onclick="closeLightbox()" title="Close">&times;</button>
       </div>
       <div class="lb-stage">
-        <button class="lb-nav lb-prev" onclick="stepLightbox(-1)" title="Previous (&larr;)">&larr;</button>
+        <button class="lb-nav lb-prev" onclick="stepLightbox(-1)" title="Previous">&larr;</button>
         <img id="lbImg" src="" alt="">
-        <button class="lb-nav lb-next" onclick="stepLightbox(1)" title="Next (&rarr;)">&rarr;</button>
+        <button class="lb-nav lb-next" onclick="stepLightbox(1)" title="Next">&rarr;</button>
       </div>
       <div class="lb-footer">
         <div class="lb-meta">
@@ -1425,47 +1459,108 @@
         '<head>',
         '<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">',
         '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
-        '<title>btx-template-16</title>',
+        '<title>btx-16-MASTER</title>',
         '</head>',
         '<body style="margin:0;padding:16px;background-color:#FFFFFF;font-family:Georgia,\'Times New Roman\',serif;color:#333333;">',
+        '',
+        '<!-- ===================================================================== -->',
+        '<!-- ===================================================================== -->',
+        '<!-- master document map: btx-16-master, v1.1 micro-pass                   -->',
+        '<!-- v1.1 micro-pass: teal em-dash and rule swap, plane3 at 96px           -->',
+        '<!-- and opacity 0.38, cypher at 48px and valign middle, 1966 shades       -->',
+        '<!-- ===================================================================== -->',
+        '<!-- ===================================================================== -->',
+        '',
         '<div style="max-width:640px;width:100%;margin:0 auto;">',
         '<table width="100%" border="0" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;font-family:Georgia,\'Times New Roman\',serif;">',
         '  <tbody>',
+        '',
+        '    <!-- ================================================================= -->',
+        '    <!-- ================================================================= -->',
+        '    <!-- band 1: body copy, floating stamps, and left/right gutters        -->',
+        '    <!-- ================================================================= -->',
+        '    <!-- ================================================================= -->',
+        '',
         '    <tr>',
+        '',
+        '      <!-- left registration gutter, 8px (top mark only) -->',
         '      <td width="8" valign="top" align="right" style="width:8px;padding:0;background:transparent;">',
         '        <table border="0" cellpadding="0" cellspacing="0" align="right" style="border-collapse:collapse;background:transparent;">',
         '          <tbody>',
-        '            <tr><td height="36" style="height:36px;font-size:1px;line-height:1px;background:transparent;">&nbsp;</td></tr>',
-        '            <tr><td height="9" align="right" valign="middle" style="height:9px;padding:0;font-size:9px;line-height:9px;text-align:right;background:transparent;white-space:nowrap;"><span style="display:inline-block;padding:0 1px;border-top:1px solid #ebeae4;border-bottom:1px solid #d7e3e3;color:#f2c597;font-size:9px;line-height:9px;vertical-align:middle;">⊡</span></td></tr>',
+        '            <tr>',
+        '              <td height="36" style="height:36px;font-size:1px;line-height:1px;background:transparent;">&nbsp;</td>',
+        '            </tr>',
+        '            <tr>',
+        '              <td height="9" align="right" valign="middle" style="height:9px;padding:0;font-size:9px;line-height:9px;text-align:right;background:transparent;white-space:nowrap;">',
+        '                <span style="display:inline-block;padding:0 1px;border-top:1px solid #ebeae4;border-bottom:1px solid #d7e3e3;color:#f2c597;font-size:9px;line-height:9px;vertical-align:middle;">⊡</span>',
+        '              </td>',
+        '            </tr>',
         '          </tbody>',
         '        </table>',
         '      </td>',
+        '',
+        '      <!-- main card body, 640px max, white ground -->',
         '      <td rowspan="2" valign="top" bgcolor="#FFFFFF" style="padding:10px 10px 8px 14px;border-top:1px solid #ebeae4;border-left:1px solid #ebeae4;border-right:1px solid #ebeae4;background-color:#FFFFFF;">',
         '        <div style="overflow:hidden;font-size:14px;line-height:1.5;">',
+        '',
+        '          <!-- selected stamp float, 148px -->',
         '          ' + buildImgTag(asset),
+        '',
+        '          <!-- opening salutation, vonnegut quote, airmail plane at 96px -->',
         '          <p style="margin:0 0 6px 0;color:#171717;">Hi,</p>',
-        '          <p style="margin:0 0 8px 0;"><span style="color:#E38328;">We were saying</span><span style="color:#73B9D1;">—</span> Write your message here.</p>',
-        '          <img src="' + planeUrl + '" alt="By Air Mail Par Avion" width="96" style="float:right;width:96px;max-width:35%;height:auto;border:0;margin:1px 18px 2px 8px;display:block;opacity:0.38;">',
+        '          <p style="margin:0 0 8px 0;"><span style="color:#E38328;">We were saying</span><span style="color:#73B9D1;">—</span>I am being so silly because I pity you so much. I pity all of us so much. Life is going to be very tough again, just as soon as this is over.</p>',
+        '          <p style="margin:0 0 8px 0;">And the most useful thought we can hold when all hell cuts loose again is that we are not members of different generations, as unlike, as some people would have us believe, as Eskimos and Australian Aborigines. We are all so close to each other in time that we should think of ourselves as brothers and sisters.</p>',
+        '          <p style="margin:0 0 6px 0;">– Kurt Vonnegut, <em>If This Isn’t Nice, What Is?</em></p>',
+        '          <img src="' + planeUrl + '" alt="By Air Mail Par Avion" width="96" style="float:right;width:96px;max-width:35%;height:auto;border:0;margin:1px 18px 2px 8px;display:block;opacity:0.38;z-index:99;">',
+        '',
         '        </div>',
         '      </td>',
+        '',
+        '      <!-- right registration gutter, 8px (top mark only) -->',
         '      <td width="8" valign="top" align="left" style="width:8px;padding:0;background:transparent;">',
         '        <table border="0" cellpadding="0" cellspacing="0" align="left" style="border-collapse:collapse;background:transparent;">',
         '          <tbody>',
-        '            <tr><td height="36" style="height:36px;font-size:1px;line-height:1px;background:transparent;">&nbsp;</td></tr>',
-        '            <tr><td height="9" align="left" valign="middle" style="height:9px;padding:0;font-size:9px;line-height:9px;text-align:left;background:transparent;white-space:nowrap;"><span style="display:inline-block;padding:0 1px;border-top:1px solid #ebeae4;border-bottom:1px solid #d7e3e3;color:#f2c597;font-size:9px;line-height:9px;vertical-align:middle;">⊡</span></td></tr>',
+        '            <tr>',
+        '              <td height="36" style="height:36px;font-size:1px;line-height:1px;background:transparent;">&nbsp;</td>',
+        '            </tr>',
+        '            <tr>',
+        '              <td height="9" align="left" valign="middle" style="height:9px;padding:0;font-size:9px;line-height:9px;text-align:left;background:transparent;white-space:nowrap;">',
+        '                <span style="display:inline-block;padding:0 1px;border-top:1px solid #ebeae4;border-bottom:1px solid #d7e3e3;color:#f2c597;font-size:9px;line-height:9px;vertical-align:middle;">⊡</span>',
+        '              </td>',
+        '            </tr>',
         '          </tbody>',
         '        </table>',
         '      </td>',
+        '',
         '    </tr>',
+        '',
+        '    <!-- bottom pair of registration marks pinned directly above the cross line -->',
         '    <tr>',
-        '      <td width="8" valign="bottom" align="right" style="width:8px;padding:0 0 6px 0;font-size:9px;line-height:9px;text-align:right;background:transparent;white-space:nowrap;"><span style="display:inline-block;padding:0 1px;border-top:1px solid #ebeae4;border-bottom:1px solid #d7e3e3;color:#f2c597;font-size:9px;line-height:9px;vertical-align:middle;">⊡</span></td>',
-        '      <td width="8" valign="bottom" align="left" style="width:8px;padding:0 0 6px 0;font-size:9px;line-height:9px;text-align:left;background:transparent;white-space:nowrap;"><span style="display:inline-block;padding:0 1px;border-top:1px solid #ebeae4;border-bottom:1px solid #d7e3e3;color:#f2c597;font-size:9px;line-height:9px;vertical-align:middle;">⊡</span></td>',
+        '      <td width="8" valign="bottom" align="right" style="width:8px;padding:0 0 6px 0;font-size:9px;line-height:9px;text-align:right;background:transparent;white-space:nowrap;">',
+        '        <span style="display:inline-block;padding:0 1px;border-top:1px solid #ebeae4;border-bottom:1px solid #d7e3e3;color:#f2c597;font-size:9px;line-height:9px;vertical-align:middle;">⊡</span>',
+        '      </td>',
+        '      <td width="8" valign="bottom" align="left" style="width:8px;padding:0 0 6px 0;font-size:9px;line-height:9px;text-align:left;background:transparent;white-space:nowrap;">',
+        '        <span style="display:inline-block;padding:0 1px;border-top:1px solid #ebeae4;border-bottom:1px solid #d7e3e3;color:#f2c597;font-size:9px;line-height:9px;vertical-align:middle;">⊡</span>',
+        '      </td>',
         '    </tr>',
+        '',
+        '    <!-- ================================================================= -->',
+        '    <!-- ================================================================= -->',
+        '    <!-- band 2: two-tone rule and footer lockup (gutters kept open)       -->',
+        '    <!-- ================================================================= -->',
+        '    <!-- ================================================================= -->',
+        '',
         '    <tr>',
+        '',
+        '      <!-- left registration gutter spacer, 8px -->',
         '      <td width="8" valign="top" style="width:8px;padding:0;background:transparent;">&nbsp;</td>',
+        '',
+        '      <!-- footer shell -->',
         '      <td valign="top" bgcolor="#FFFFFF" style="padding:0;border-left:1px solid #ebeae4;border-right:1px solid #ebeae4;border-bottom:1px solid #ebeae4;background-color:#FFFFFF;">',
         '        <table width="100%" border="0" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;">',
         '          <tbody>',
+        '',
+        '            <!-- inset two-tone rule, teal left (#73B9D1) and orange right (#E38328) -->',
         '            <tr>',
         '              <td colspan="2" style="padding:0 10px;line-height:0;font-size:0;">',
         '                <table width="100%" border="0" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;">',
@@ -1478,7 +1573,10 @@
         '                </table>',
         '              </td>',
         '            </tr>',
+        '',
         '            <tr>',
+        '',
+        '              <!-- left wing: cypher, contact pairs, metadata lines -->',
         '              <td valign="middle" style="padding:6px 8px 6px 8px;">',
         '                <table width="100%" border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;">',
         '                  <tbody>',
@@ -1487,17 +1585,24 @@
         '                        <img src="' + cypherUrl + '" alt="et Cyphergram" width="48" style="display:block;width:48px;height:auto;border:0;opacity:0.86;">',
         '                      </td>',
         '                      <td valign="top" style="padding:0 0 2px 0;font-size:10px;line-height:1.35;">',
+        '',
+        '                        <!-- contact pair 1 -->',
         '                        <div style="display:inline-block;vertical-align:top;margin:0 12px 0 0;padding:0 6px 2px 10px;white-space:nowrap;">',
         '                          <div><span style="color:#9e9588;">T</span><span style="color:#8c8275;">h</span><span style="color:#786f64;">a</span><span style="color:#665e55;">n</span><span style="color:#544e46;">k</span><span style="color:#44403a;">s</span><span style="color:#36332f;">,</span> <span style="color:#242321;">E</span><span style="color:#1d1d1d;">ric</span></div>',
         '                          <div><span style="color:#9ebec0;">E</span><span style="color:#84aeb0;">r</span><span style="color:#6b9b9d;">i</span><span style="color:#57888a;">c</span> <span style="color:#4A7B7C;">T</span><span style="color:#3d6b6c;">r</span><span style="color:#335d5e;">uels</span><span style="color:#3d6b6c;">o</span><span style="color:#4A7B7C;">n</span></div>',
         '                        </div>',
+        '',
+        '                        <!-- contact pair 2 -->',
         '                        <div style="display:inline-block;vertical-align:top;padding:0 0 2px 0;font-size:9px;line-height:1.45;white-space:nowrap;">',
         '                          <div><a href="mailto:etruelson@gmail.com" style="text-decoration:none;border-bottom:1px dotted #4A7B7C;"><span style="color:#5b8d8e;">e</span><span style="color:#4A7B7C;">truels</span><span style="color:#5b8d8e;">on</span><span style="color:#4A7B7C;">@</span><span style="color:#6b9b9d;">gmail</span><span style="color:#84aeb0;">.c</span><span style="color:#9ebec0;">om</span></a></div>',
         '                          <div><a href="tel:+15039604647" style="text-decoration:none;color:#E38328;border-bottom:1px dotted #E38328;"><span style="color:#eca055;font-size:8.5px;">№ </span><span style="color:#cd7930;">5</span><span style="color:#E38328;">0</span><span style="color:#C86812;">3</span><span style="color:#E38328;">-</span><span style="color:#C86812;">960</span><span style="color:#E38328;">-464</span><span style="color:#eca055;">7</span></a></div>',
         '                        </div>',
+        '',
         '                      </td>',
         '                    </tr>',
         '                    <tr>',
+        '',
+        '                      <!-- left bottom metadata strip -->',
         '                      <td colspan="2" valign="middle" style="padding:1px 0 0 10px;font-size:8.5px;line-height:1.25;color:#7d7870;">',
         '                        <div style="white-space:nowrap;">',
         '                          <span><span style="color:#9ebec0;">S</span><span style="color:#7cacad;">i</span><span style="color:#5e8e8f;">n</span><span style="color:#457576;">c</span><span style="color:#5e8e8f;">e</span> <span style="color:#518b8c;">1</span><span style="color:#6ca4a5;">9</span><span style="color:#6b9b9d;">6</span><span style="color:#79a8a9;">6</span> <span style="color:#c4b299;font-size:7px;padding:0 2px;">✦</span></span>',
@@ -1511,15 +1616,22 @@
         '                  </tbody>',
         '                </table>',
         '              </td>',
+        '',
+        '              <!-- right wing: badge, 155px -->',
         '              <td width="165" valign="top" align="right" style="width:165px;padding:0 10px 0 0;margin:0;line-height:0;font-size:0;">',
-        '                <img src="' + sealUrl + '" alt="Id Ipsum — Just This" width="155" style="width:155px;height:auto;display:block;border:0;margin:0;margin-right:-5px;opacity:0.98;">',
+        '                <img src="' + sealUrl + '" alt="Id Ipsum — Just This" width="155" style="width:155px;height:auto;display:block;border:0px dashed #E38328;margin:0;margin-right:-5px;opacity:0.98;">',
         '              </td>',
+        '',
         '            </tr>',
         '          </tbody>',
         '        </table>',
         '      </td>',
+        '',
+        '      <!-- right registration gutter spacer, 8px -->',
         '      <td width="8" valign="top" style="width:8px;padding:0;background:transparent;">&nbsp;</td>',
+        '',
         '    </tr>',
+        '',
         '  </tbody>',
         '</table>',
         '</div>',
@@ -1790,13 +1902,6 @@
       if (activeLightboxIndex === null) return;
       copyAsset(activeLightboxIndex, mode);
     }
-
-    document.addEventListener("keydown", (e) => {
-      if (activeLightboxIndex === null) return;
-      if (e.key === "Escape") closeLightbox();
-      if (e.key === "ArrowLeft") stepLightbox(-1);
-      if (e.key === "ArrowRight") stepLightbox(1);
-    });
 
     render();
   </script>

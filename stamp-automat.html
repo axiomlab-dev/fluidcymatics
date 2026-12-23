@@ -65,44 +65,29 @@
       border-bottom: 1px solid var(--cahier);
     }
 
-    /* Row 1: asymmetrical height-matched banner */
     .header-top {
       display: flex;
       align-items: stretch;
       background-color: #ffffff;
       color: #1f1f1d;
-      height: 168px;
-      overflow: hidden;
+      min-height: 148px;
     }
 
-    .header-automat-wing {
-      flex: 0 0 auto;
-      height: 100%;
+    .header-automat {
+      flex: 0 0 118px;
+      align-self: stretch;
       background-color: #ffffff;
       overflow: hidden;
       display: flex;
     }
 
-    .header-automat-wing img {
+    .header-automat img {
+      width: 100%;
       height: 100%;
-      width: auto;
       object-fit: cover;
       object-position: center;
       display: block;
-    }
-
-    /* White center panel with halftone justified top-left */
-    .header-center-white {
-      flex: 1 1 auto;
-      min-width: 0;
-      display: flex;
-      align-items: stretch;
-      background-color: #ffffff;
-      background-image: url("https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/halftone1%203%202.jpeg");
-      background-repeat: no-repeat;
-      background-position: top left;
-      background-size: auto 100%;
-    }
+        color: var(--brown-hz);  }
 
     .header-top-main {
       flex: 0 1 auto;
@@ -110,15 +95,15 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 14px;
-      padding: 16px 18px 16px 22px;
-      background-color: transparent;
+      gap: 20px;
+      padding: 18px 24px;
+      background-color: #ffffff;
     }
 
     .header-pills-row {
       display: flex;
       align-items: flex-start;
-      gap: 10px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
@@ -126,10 +111,10 @@
       flex: 1 1 auto;
       display: flex;
       flex-direction: column;
-      align-items: center;
+      align-items: flex-start;
       justify-content: center;
-      padding: 14px 10px 6px 10px;
-      background-color: transparent;
+      padding: 16px 12px 6px 18px;
+      background-color: #ffffff;
       user-select: none;
     }
 
@@ -143,17 +128,16 @@
       margin-bottom: 6px;
     }
 
-    /* Shades of teal fading to white with orange center diamond */
-    .flourish-grid .f-1 { color: #eef5f5; }
-    .flourish-grid .f-2 { color: #d7e3e3; }
-    .flourish-grid .f-3 { color: #9ebec0; }
-    .flourish-grid .f-4 { color: #5b8d8e; }
-    .flourish-grid .f-5 { color: #e38328; }
-    .flourish-grid .f-6 { color: #5b8d8e; }
-    .flourish-grid .f-7 { color: #9ebec0; }
-    .flourish-grid .f-8 { color: #d7e3e3; }
-    .flourish-grid .f-9 { color: #eef5f5; }
-    .flourish-grid .f-10 { color: #ffffff; }
+    .flourish-grid .f-1 { color: #f2f2f2; }
+    .flourish-grid .f-2 { color: #e6e6e6; }
+    .flourish-grid .f-3 { color: #d9d9d9; }
+    .flourish-grid .f-4 { color: #c7c7c7; }
+    .flourish-grid .f-5 { color: #b7a07c; }
+    .flourish-grid .f-6 { color: #c7c7c7; }
+    .flourish-grid .f-7 { color: #d9d9d9; }
+    .flourish-grid .f-8 { color: #e6e6e6; }
+    .flourish-grid .f-9 { color: #f0f0f0; }
+    .flourish-grid .f-10 { color: #f7f7f7; }
 
     .flourish-cc {
       font-family: 'Courier New', Courier, monospace;
@@ -175,12 +159,12 @@
       display: flex;
       align-items: flex-end;
       justify-content: flex-end;
-      padding: 16px 18px 20px 12px;
-      background-color: transparent;
+      padding: 16px 26px 26px 26px;
+      background-color: #ffffff;
     }
 
     .header-watermark {
-      width: 56px;
+      width: 60px;
       height: auto;
       background-color: #ffffff;
       border: 0;
@@ -188,29 +172,18 @@
       display: block;
     }
 
-    /* Dark strip: independent omitamza seal + fluidCymatics wordmark */
     .header-bottom {
       display: flex;
       justify-content: flex-end;
       align-items: center;
-      gap: 12px;
-      padding: 12px 26px;
+      padding: 15px 26px;
       background-color: var(--alt-bg);
       border-top: 1px solid var(--cahier);
     }
 
-    .header-seal {
-      height: 44px; /* stz glyph matches ~10% larger than the 'C' cap height */
+    .header-badge {
       width: auto;
-      border: 0;
-      padding: 0;
-      object-fit: contain;
-      display: block;
-    }
-
-    .header-wordmark {
-      height: 28px;
-      width: auto;
+      height: 35px;
       border: 0;
       padding: 0;
       object-fit: contain;
@@ -224,6 +197,7 @@
       margin-bottom: 4px;
     }
 
+    /* Individual Kicker word-group hooks */
     .title-block .kicker .k-star-1 { color: var(--cahier); font-size: 8px; vertical-align: middle; }
     .title-block .kicker .k-automat {
       font-family: Verdana, Geneva, sans-serif;
@@ -232,38 +206,41 @@
       font-weight: normal;
       color: var(--orange-hover);
     }
+    .title-block .kicker .k-box { }
+    .title-block .kicker .k-free { }
     .title-block .kicker .k-star-2 { color: var(--cahier); font-size: 8px; vertical-align: middle; }
     .title-block .kicker .k-venture {
       font-family: Verdana, Geneva, sans-serif;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.4px;        
       font-size: 11px;
       font-weight: normal;
-      color: #acacac;
+      color: #ACACAC;
     }
 
     .title-block h1 {
       margin: 0;
       font-size: 12px;
       font-weight: normal;
-      color: #acacac;
+      color: #ACACAC;
     }
 
-    /* Deeper grey-to-taupe gradient for Theme Btx */
+    /* Individual H1 word-group hooks */
     .title-block h1 .h-theme {
-      font-family: Verdana, Geneva, sans-serif;
+      font-family: verdana, Geneva, sans-serif;
       font-size: 20px;
       font-weight: bold;
       letter-spacing: 2px;
-      background: linear-gradient(0deg, #4a4640 0%, #7a7369 52%, #b7a07c 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: #ACACAC;
     }
     .title-block h1 .h-dash-1 { color: var(--orange); }
     .title-block h1 .h-series {
-      font-size: 15px;
+      font-size: 16px;
       font-weight: normal;
-      color: #709d9e;
+      color: #709D9E;
+    }
+    .title-block h1 .h-dash-2 { color: var(--orange); }
+    .title-block h1 .h-monogram {
+      color: #333333;
     }
 
     .bp-popover-wrap {
@@ -288,6 +265,7 @@
       cursor: pointer;
     }
 
+    .header .pill .star { color: var(--cahier); font-size: 9px; }
     .header .pill .orange { color: var(--orange-hover); opacity: 1; }
     .header .pill .info-glyph {
       font-size: 12px;
@@ -333,6 +311,7 @@
       z-index: 1200;
     }
 
+    /* Invisible bridge overlapping the bottom of the trigger so hover never drops */
     .bp-popover::before {
       content: "";
       position: absolute;
@@ -754,29 +733,25 @@
       font-size: 9px;
     }
 
-    /* Toast moved to top */
     .toast {
       position: fixed;
-      top: 20px;
-      left: 50%;
+      bottom: 24px;
+      right: 24px;
       background: var(--canvas-black);
       color: var(--bright-white);
       border: 1px solid var(--grey-vlink);
       border-left: 4px solid var(--cahier);
       padding: 12px 18px;
       font-size: 13px;
-      transform: translate(-50%, -120%);
+      transform: translateY(120%);
       opacity: 0;
       transition: transform 0.22s ease, opacity 0.22s ease;
       z-index: 2000;
-      max-width: 380px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      max-width: 360px;
     }
 
     .toast.show {
-      transform: translate(-50%, 0);
+      transform: translateY(0);
       opacity: 1;
     }
 
@@ -912,44 +887,16 @@
       justify-content: flex-end;
     }
 
-    /* Tablet: shrink height proportionally */
-    @media (max-width: 960px) {
-      .header-top { height: 136px; }
-      .header-top-main { padding: 12px 14px; }
-      .header-flourish { display: none; }
-      .header-cypher-cell { padding: 12px 14px 16px 8px; }
-      .header-watermark { width: 48px; }
-    }
-
-    /* Phone (Option A): stack left photo on top, hide right photo */
     @media (max-width: 600px) {
       .sheet { padding: 0 14px 0; }
       .header { margin: 0 -14px 16px; }
-      .header-top {
-        flex-direction: column;
-        height: auto;
-      }
-      .header-automat-wing--left {
-        width: 100%;
-        height: 160px;
-      }
-      .header-automat-wing--left img {
-        width: 100%;
-        height: 100%;
-      }
-      .header-automat-wing--right {
-        display: none;
-      }
-      .header-center-white {
-        flex-direction: row;
-        background-size: 200px auto;
-      }
+      .header-automat { flex: 0 0 84px; }
       .header-top-main { padding: 14px; }
-      .header-cypher-cell { padding: 12px 14px 16px 10px; }
-      .header-watermark { width: 48px; }
+      .header-flourish { display: none; }
+      .header-cypher-cell { padding: 12px 18px 18px 18px; }
+      .header-watermark { width: 52px; }
       .header-bottom { padding: 12px 18px; }
-      .header-seal { height: 38px; }
-      .header-wordmark { height: 24px; }
+      .header-badge { height: 35px; }
       .footer-bar {
         margin: 28px -14px 0;
         padding: 16px 14px;
@@ -965,101 +912,95 @@
   <div class="sheet">
     <div class="header">
       <div class="header-top">
-        <div class="header-automat-wing header-automat-wing--left">
+        <div class="header-automat">
           <img
-            src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/automat-left.png"
-            alt="Amphibian inside Automat compartment"
+            src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/automat.jpeg"
+            alt="Vintage automat glass compartments"
             referrerpolicy="no-referrer"
           >
         </div>
-
-        <div class="header-center-white">
-          <div class="header-top-main">
-            <div class="title-block">
-              <div class="kicker">
-                <span class="k-star-1">✦</span>
-                <span class="k-automat">Stamp Automat</span>
-                <span class="k-star-1">✦</span>
-                <span class="k-free">Free Stamps</span>
-                <span class="k-star-2">✦</span>
-                <span class="k-venture">a fluidCymatics Aurtistic Venture</span>
-              </div>
-
-              <h1><span class="h-theme">Theme Btx</span> <span class="h-dash-1">&mdash;</span> <span class="h-series">A Beatrix Potter Style Stamp Set</span></h1>
+        <div class="header-top-main">
+          <div class="title-block">
+            <div class="kicker">
+              <span class="k-star-1">✦</span>
+              <span class="k-automat">Stamp—Automat</span>
+              <span class="k-star-1">✦</span>
+              <span class="k-free">Free Stamps</span>
+              <span class="k-star-2">✦</span>
+              <span class="k-venture">a fluidCymatics Aurtistic Venture</span>
             </div>
-            <div class="header-pills-row">
-              <div class="bp-popover-wrap" tabindex="0" aria-label="About the Automat notes">
-                <div class="pill">
-                  <span class="info-glyph" aria-hidden="true">ℹ️</span>
-                  <span class="orange">About the Automat</span>
-                </div>
-                <span class="bp-more-info">more info</span>
-                <div class="bp-popover" role="note">
-                  <p>The Automat&mdash;most famously Horn &amp; Hardart in Philadelphia and New York&mdash;was a coin-operated dining hall built around walls of small glass-fronted compartments.</p>
-                  <p>Drop a couple of nickels or quarters, turn a chrome knob, lift the little glass door, and take your sandwich, slice of pie, or cup of coffee straight from the kitchen behind the wall.</p>
-                  <p>This page borrows that exact mechanism for digital correspondence: pick a stamp behind the glass, pull the copy button, and drop it cleanly into your letterhead.</p>
-                </div>
+
+            <h1><span class="h-theme">Theme Btx</span> <span class="h-dash-1">&mdash;</span> <span class="h-series">A Beatrix Potter Style Stamp Set</span></h1>
+          </div>
+          <div class="header-pills-row">
+            <div class="bp-popover-wrap" tabindex="0" aria-label="About the Automat notes">
+              <div class="pill">
+                <span class="info-glyph" aria-hidden="true">ℹ️</span>
+                <span class="star">✦</span>
+                <span class="orange">About the Automat</span>
+                <span class="star">✦</span>
               </div>
-              <div class="bp-popover-wrap" tabindex="0" aria-label="Series inspired by Beatrix Potter notes">
-                <div class="pill">
-                  <span class="info-glyph" aria-hidden="true">ℹ️</span>
-                  <span class="orange">Series inspired by Beatrix Potter</span>
-                </div>
-                <span class="bp-more-info">more info</span>
-                <div class="bp-popover" role="note">
-                  <p>Helen Beatrix Potter (1866&ndash;1943) grew up in a strict Victorian household where her sharpest outlet was drawing what she saw&mdash;first her own pets, then fossils, plants, and woodland details&mdash;before turning those sketches into the 23 &ldquo;little books&rdquo; starting with <em>The Tale of Peter Rabbit</em>.</p>
-                  <p>What most people miss is how serious she was as a self-taught mycologist in the 1890s: she painted hundreds of fungi and lichens under the microscope and submitted research on spore germination to the Linnean Society of London, even though late-Victorian scientific gatekeeping kept her from presenting it herself.</p>
-                  <p>Her skepticism toward prevailing dogma cut both ways in her notebooks&mdash;she argued against symbiosis theories of lichens that later biology vindicated&mdash;yet her observational discipline carried straight into her field-guide-accurate animals. Read <a href="https://en.wikipedia.org/wiki/Beatrix_Potter" target="_blank" rel="noopener noreferrer">Beatrix Potter on Wikipedia</a> or <a href="https://www.linnean.org/the-society/history-of-science/beatrix-potter-the-tale-of-the-linnean-society" target="_blank" rel="noopener noreferrer">The Linnean Society</a>.</p>
-                  <p>Later in life she shifted her royalties into working hill farms around Near Sawrey, breeding Herdwick sheep and helping protect roughly 4,000 acres with the <a href="https://www.nationaltrust.org.uk/discover/history/people/beatrix-potter" target="_blank" rel="noopener noreferrer">National Trust</a>.</p>
-                  <div class="bp-sketches" aria-label="Early mycology study">
-                    <div class="bp-sketch-slot">
-                      <img
-                        src="https://upload.wikimedia.org/wikipedia/commons/5/59/Beatrix_Potter-_Mycology._Source-_Armitt_Museum_and_Library.jpg"
-                        alt="Beatrix Potter mycological illustration of a fungus"
-                        referrerpolicy="no-referrer"
-                        onerror="this.style.display='none'"
-                      >
-                      <span>Mycological study of a fungus (Armitt Museum and Library).</span>
-                    </div>
+              <span class="bp-more-info">more info</span>
+              <div class="bp-popover" role="note">
+                <p>The Automat&mdash;most famously Horn &amp; Hardart in Philadelphia and New York&mdash;was a coin-operated dining hall built around walls of small glass-fronted compartments.</p>
+                <p>Drop a couple of nickels or quarters, turn a chrome knob, lift the little glass door, and take your sandwich, slice of pie, or cup of coffee straight from the kitchen behind the wall.</p>
+                <p>This page borrows that exact mechanism for digital correspondence: pick a stamp behind the glass, pull the copy button, and drop it cleanly into your letterhead.</p>
+              </div>
+            </div>
+            <div class="bp-popover-wrap" tabindex="0" aria-label="Series inspired by Beatrix Potter notes">
+              <div class="pill">
+                <span class="info-glyph" aria-hidden="true">ℹ️</span>
+                <span class="star">✦</span>
+                <span class="orange">Series inspired by Beatrix Potter</span>
+                <span class="star">✦</span>
+              </div>
+              <span class="bp-more-info">more info</span>
+              <div class="bp-popover" role="note">
+                <p>Helen Beatrix Potter (1866&ndash;1943) grew up in a strict Victorian household where her sharpest outlet was drawing what she saw&mdash;first her own pets, then fossils, plants, and woodland details&mdash;before turning those sketches into the 23 &ldquo;little books&rdquo; starting with <em>The Tale of Peter Rabbit</em>.</p>
+                <p>What most people miss is how serious she was as a self-taught mycologist in the 1890s: she painted hundreds of fungi and lichens under the microscope and submitted research on spore germination to the Linnean Society of London, even though late-Victorian scientific gatekeeping kept her from presenting it herself.</p>
+                <p>Her skepticism toward prevailing dogma cut both ways in her notebooks&mdash;she argued against symbiosis theories of lichens that later biology vindicated&mdash;yet her observational discipline carried straight into her field-guide-accurate animals. Read <a href="https://en.wikipedia.org/wiki/Beatrix_Potter" target="_blank" rel="noopener noreferrer">Beatrix Potter on Wikipedia</a> or <a href="https://www.linnean.org/the-society/history-of-science/beatrix-potter-the-tale-of-the-linnean-society" target="_blank" rel="noopener noreferrer">The Linnean Society</a>.</p>
+                <p>Later in life she shifted her royalties into working hill farms around Near Sawrey, breeding Herdwick sheep and helping protect roughly 4,000 acres with the <a href="https://www.nationaltrust.org.uk/discover/history/people/beatrix-potter" target="_blank" rel="noopener noreferrer">National Trust</a>.</p>
+                <div class="bp-sketches" aria-label="Early mycology study">
+                  <div class="bp-sketch-slot">
+                    <img
+                      src="https://upload.wikimedia.org/wikipedia/commons/5/59/Beatrix_Potter-_Mycology._Source-_Armitt_Museum_and_Library.jpg"
+                      alt="Beatrix Potter mycological illustration of a fungus"
+                      referrerpolicy="no-referrer"
+                      onerror="this.style.display='none'"
+                    >
+                    <span>Mycological study of a fungus (Armitt Museum and Library).</span>
                   </div>
                 </div>
               </div>
-              <div class="bp-popover-wrap" tabindex="0" aria-label="How to use instructions">
-                <div class="pill">
-                  <span class="info-glyph" aria-hidden="true">ℹ️</span>
-                  <span class="orange">How to use</span>
-                </div>
-                <span class="bp-more-info">more info</span>
-                <div class="bp-popover" role="note">
-                  <p>Click <strong>Copy URL</strong> on any stamp card to grab its raw GitHub image URL, or click <strong>Copy Full Letterhead HTML</strong> to copy the full <code>btx-16-MASTER</code> email template with that stamp wired in.</p>
-                </div>
+            </div>
+            <div class="bp-popover-wrap" tabindex="0" aria-label="How to use instructions">
+              <div class="pill">
+                <span class="info-glyph" aria-hidden="true">ℹ️</span>
+                <span class="star">✦</span>
+                <span class="orange">How to use</span>
+                <span class="star">✦</span>
+              </div>
+              <span class="bp-more-info">more info</span>
+              <div class="bp-popover" role="note">
+                <p>For the cleanest embed right now, click <strong>Copy URL</strong> on any stamp card to grab its raw GitHub image URL, then drop it directly into your layout or email template.</p>
+                <p>⚠️ The <em>Copy Full Letterhead HTML</em> button is still being updated for the newer template format and will be refreshed separately.</p>
               </div>
             </div>
           </div>
-
-          <div class="header-flourish" aria-label="Decorative diamond flourish and public domain dedication">
-            <div class="flourish-grid" aria-hidden="true"><span class="f-1">·</span><span class="f-2">·</span><span class="f-3">·</span><span class="f-4">·</span><span class="f-5">·</span><span class="f-6">·</span><span class="f-7">·</span><span class="f-8">·</span><span class="f-9">·</span><span class="f-10">·</span>
+        </div>
+        <div class="header-flourish" aria-label="Decorative diamond flourish and public domain dedication">
+          <div class="flourish-grid" aria-hidden="true"><span class="f-1">·</span><span class="f-2">·</span><span class="f-3">·</span><span class="f-4">·</span><span class="f-5">·</span><span class="f-6">·</span><span class="f-7">·</span><span class="f-8">·</span><span class="f-9">·</span><span class="f-10">·</span>
 <span class="f-1">·</span><span class="f-2">·</span><span class="f-3">·</span><span class="f-4">·</span><span class="f-5">·</span><span class="f-6">·</span><span class="f-7">·</span><span class="f-8">·</span><span class="f-9">·</span><span class="f-10">·</span>
 <span class="f-1">·</span><span class="f-2">·</span><span class="f-3">·</span><span class="f-4">·</span><span class="f-5">◈</span><span class="f-6">·</span><span class="f-7">·</span><span class="f-8">·</span><span class="f-9">·</span><span class="f-10">·</span>
 <span class="f-1">·</span><span class="f-2">·</span><span class="f-3">·</span><span class="f-4">·</span><span class="f-5">·</span><span class="f-6">·</span><span class="f-7">·</span><span class="f-8">·</span><span class="f-9">·</span><span class="f-10">·</span>
 <span class="f-1">·</span><span class="f-2">·</span><span class="f-3">·</span><span class="f-4">·</span><span class="f-5">·</span><span class="f-6">·</span><span class="f-7">·</span><span class="f-8">·</span><span class="f-9">·</span><span class="f-10">·</span></div>
-            <a class="flourish-cc" href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">* CC0 4.0</a>
-          </div>
-
-          <div class="header-cypher-cell">
-            <img
-              class="header-watermark"
-              src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/a2-cypher.jpg"
-              alt="Cypher watermark"
-              referrerpolicy="no-referrer"
-            >
-          </div>
+          <a class="flourish-cc" href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">* CC0 4.0</a>
         </div>
-
-        <div class="header-automat-wing header-automat-wing--right">
+        <div class="header-cypher-cell">
           <img
-            src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/automat-right.png"
-            alt="Horn and Hardart Automat hall"
+            class="header-watermark"
+            src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/a2-cypher.jpg"
+            alt="Cypher watermark"
             referrerpolicy="no-referrer"
           >
         </div>
@@ -1067,15 +1008,9 @@
 
       <div class="header-bottom">
         <img
-          class="header-seal"
-          src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/omitamza280-trans.png"
-          alt="omitamza stz seal"
-          referrerpolicy="no-referrer"
-        >
-        <img
-          class="header-wordmark"
-          src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/fluidCymatics-Studio276-trans.png"
-          alt="fluidCymatics.dev"
+          class="header-badge"
+          src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/FluidCymaticsStudioLogomark.svg"
+          alt="fluidCymatics Studio Logomark"
           referrerpolicy="no-referrer"
         >
       </div>
@@ -1158,8 +1093,7 @@
   <script>
     const BASE_RAW = "https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/";
     const WATERMARK_FILE = "a2-cypher.jpg";
-    const BADGE_FILE = "just-this2.png";
-    const PLANE_FILE = "plane3.png";
+    const BADGE_FILE = "a3-just-this-badge.png";
 
     const GROUP1_FILES = [
       "01all-things-flow.png",
@@ -1278,117 +1212,119 @@
     }
 
     function buildImgTag(asset) {
-      return '<img src="' + asset.url + '" alt="' + escapeAttr(asset.label) + ' stamp" width="148" style="float:right;width:148px;max-width:40%;height:auto;border:0;margin:0 0 2px 12px;display:block;">';
+      return '<img src="' + asset.url + '" alt="' + escapeAttr(asset.label) + ' stamp" width="160" align="right" border="0" style="float: right; margin: 0 0 10px 14px; border: 0; width: 160px; height: auto; display: block;">';
     }
 
     function buildFullEmailHtml(asset) {
       const cypherUrl = BASE_RAW + encodeURIComponent(WATERMARK_FILE);
       const sealUrl = BASE_RAW + encodeURIComponent(BADGE_FILE);
-      const planeUrl = BASE_RAW + encodeURIComponent(PLANE_FILE);
       return [
-        '<!DOCTYPE html>',
-        '<html lang="en">',
+        '<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">',
+        '<html>',
         '<head>',
-        '<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">',
-        '<meta name="viewport" content="width=device-width, initial-scale=1.0">',
-        '<title>btx-16-MASTER</title>',
+        '  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">',
+        '  <title>Return Letterhead — since 1966</title>',
         '</head>',
-        '<body style="margin:0;padding:16px;background-color:#FFFFFF;font-family:Georgia,\'Times New Roman\',serif;color:#333333;">',
-        '<div style="max-width:640px;width:100%;margin:0 auto;">',
-        '<table width="100%" border="0" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;font-family:Georgia,\'Times New Roman\',serif;">',
-        '  <tbody>',
+        '<body style="margin: 16px 0; padding: 0; background-color: #FFFFFF; font-family: Georgia, \'Times New Roman\', serif; color: #333333;">',
+        '  <table width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF" style="border-collapse: collapse; background-color: #FFFFFF;">',
         '    <tr>',
-        '      <td width="8" valign="top" align="right" style="width:8px;padding:0;background:transparent;">',
-        '        <table border="0" cellpadding="0" cellspacing="0" align="right" style="border-collapse:collapse;background:transparent;">',
-        '          <tbody>',
-        '            <tr><td height="36" style="height:36px;font-size:1px;line-height:1px;background:transparent;">&nbsp;</td></tr>',
-        '            <tr><td height="9" align="right" valign="middle" style="height:9px;padding:0;font-size:9px;line-height:9px;text-align:right;background:transparent;white-space:nowrap;"><span style="display:inline-block;padding:0 1px;border-top:1px solid #ebeae4;border-bottom:1px solid #d7e3e3;color:#f2c597;font-size:9px;line-height:9px;vertical-align:middle;">⊡</span></td></tr>',
-        '          </tbody>',
-        '        </table>',
-        '      </td>',
-        '      <td rowspan="2" valign="top" bgcolor="#FFFFFF" style="padding:10px 10px 8px 14px;border-top:1px solid #ebeae4;border-left:1px solid #ebeae4;border-right:1px solid #ebeae4;background-color:#FFFFFF;">',
-        '        <div style="overflow:hidden;font-size:14px;line-height:1.5;">',
-        '          ' + buildImgTag(asset),
-        '          <p style="margin:0 0 6px 0;color:#171717;">Hi,</p>',
-        '          <p style="margin:0 0 8px 0;"><span style="color:#E38328;">We were saying</span><span style="color:#73B9D1;">—</span> Write your message here.</p>',
-        '          <img src="' + planeUrl + '" alt="By Air Mail Par Avion" width="96" style="float:right;width:96px;max-width:35%;height:auto;border:0;margin:1px 18px 2px 8px;display:block;opacity:0.38;">',
-        '        </div>',
-        '      </td>',
-        '      <td width="8" valign="top" align="left" style="width:8px;padding:0;background:transparent;">',
-        '        <table border="0" cellpadding="0" cellspacing="0" align="left" style="border-collapse:collapse;background:transparent;">',
-        '          <tbody>',
-        '            <tr><td height="36" style="height:36px;font-size:1px;line-height:1px;background:transparent;">&nbsp;</td></tr>',
-        '            <tr><td height="9" align="left" valign="middle" style="height:9px;padding:0;font-size:9px;line-height:9px;text-align:left;background:transparent;white-space:nowrap;"><span style="display:inline-block;padding:0 1px;border-top:1px solid #ebeae4;border-bottom:1px solid #d7e3e3;color:#f2c597;font-size:9px;line-height:9px;vertical-align:middle;">⊡</span></td></tr>',
-        '          </tbody>',
+        '      <td align="center" valign="top" bgcolor="#FFFFFF" style="padding: 8px 12px; background-color: #FFFFFF;">',
+        '        <table width="640" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF" style="width: 640px; border-collapse: collapse; background-color: #FFFFFF; font-family: Georgia, \'Times New Roman\', serif;">',
+        '          <tr>',
+        '            <td width="8" valign="top" bgcolor="#FFFFFF" style="width: 8px; padding: 0; background-color: #FFFFFF;">',
+        '              <table width="8" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF" style="width: 8px; border-collapse: collapse; background-color: #FFFFFF;">',
+        '                <tr>',
+        '                  <td height="40" bgcolor="#FFFFFF" style="height: 40px; border-bottom: 1px solid #ebeae4; font-size: 1px; line-height: 1px; background-color: #FFFFFF;">&nbsp;</td>',
+        '                </tr>',
+        '              </table>',
+        '            </td>',
+        '            <td width="632" valign="top" bgcolor="#FFFFFF" style="width: 632px; padding: 0; border-top: 1px solid #ebeae4; border-left: 1px solid #ebeae4; border-right: 1px solid #ebeae4; background-color: #FFFFFF;">',
+        '              <table width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF" style="width: 100%; border-collapse: collapse; background-color: #FFFFFF; font-family: Georgia, \'Times New Roman\', serif;">',
+        '                <tr>',
+        '                  <td align="left" valign="top" bgcolor="#FFFFFF" style="padding: 6px 22px 0 10px; font-size: 8px; line-height: 1; color: #999999; background-color: #FFFFFF;">✦</td>',
+        '                </tr>',
+        '                <tr>',
+        '                  <td align="left" valign="top" bgcolor="#FFFFFF" style="padding: 2px 22px 8px 22px; background-color: #FFFFFF; font-family: Georgia, \'Times New Roman\', serif; font-size: 14px; line-height: 1.55; color: #333333;">',
+        '                    ' + buildImgTag(asset),
+        '                    <p style="margin: 0 0 8px 0; color: #171717;">Hi,</p>',
+        '                    <p style="margin: 0 0 10px 0;"><span style="color: #E38328;">We were saying</span><span style="color: #5b8d8e;">&mdash;</span> Write your message here.</p>',
+        '                    <div style="clear: both; font-size: 1px; line-height: 1px; height: 1px;">&nbsp;</div>',
+        '                  </td>',
+        '                </tr>',
+        '              </table>',
+        '            </td>',
+        '          </tr>',
+        '          <tr>',
+        '            <td width="8" valign="top" bgcolor="#FFFFFF" style="width: 8px; padding: 0; background-color: #FFFFFF;">',
+        '              <table width="8" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF" style="width: 8px; border-collapse: collapse; background-color: #FFFFFF;">',
+        '                <tr>',
+        '                  <td height="22" valign="bottom" bgcolor="#FFFFFF" style="height: 22px; border-bottom: 1px solid #ebeae4; font-size: 1px; line-height: 1px; background-color: #FFFFFF;">&nbsp;</td>',
+        '                </tr>',
+        '              </table>',
+        '            </td>',
+        '            <td width="632" valign="top" bgcolor="#FFFFFF" style="width: 632px; padding: 0 22px; border-left: 1px solid #ebeae4; border-right: 1px solid #ebeae4; background-color: #FFFFFF;">',
+        '              <table width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF" style="width: 100%; border-collapse: collapse; background-color: #FFFFFF;">',
+        '                <tr>',
+        '                  <td width="464" height="22" valign="bottom" bgcolor="#FFFFFF" style="width: 464px; height: 22px; border-bottom: 1px solid #ebeae4; font-size: 1px; line-height: 1px; background-color: #FFFFFF;">&nbsp;</td>',
+        '                  <td width="94" height="22" valign="bottom" align="center" bgcolor="#FFFFFF" style="width: 94px; height: 22px; border-bottom: 1px solid #E38328; font-size: 1px; line-height: 1px; background-color: #FFFFFF;">&nbsp;</td>',
+        '                  <td height="22" valign="middle" align="left" bgcolor="#FFFFFF" style="height: 22px; padding: 0 0 0 8px; border-bottom: 1px solid #ebeae4; font-family: Arial, Helvetica, sans-serif; font-size: 9px; line-height: 1.1; letter-spacing: 0.1px; color: #b5afa4; background-color: #FFFFFF;">Mr. Truelson&rsquo;s Wardrobe Furnished by Botany 500</td>',
+        '                </tr>',
+        '              </table>',
+        '            </td>',
+        '          </tr>',
+        '          <tr>',
+        '            <td width="8" valign="top" bgcolor="#FFFFFF" style="width: 8px; padding: 0; background-color: #FFFFFF;">&nbsp;</td>',
+        '            <td width="632" valign="middle" bgcolor="#FFFFFF" style="width: 632px; padding: 8px 22px 12px 22px; border-left: 1px solid #ebeae4; border-right: 1px solid #ebeae4; border-bottom: 1px solid #ebeae4; background-color: #FFFFFF;">',
+        '              <table width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF" style="width: 100%; border-collapse: collapse; background-color: #FFFFFF; font-family: Georgia, \'Times New Roman\', serif;">',
+        '                <tr>',
+        '                  <td valign="middle" align="left" bgcolor="#FFFFFF" style="padding: 0 8px 0 0; background-color: #FFFFFF;">',
+        '                    <table border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF" style="border-collapse: collapse; background-color: #FFFFFF;">',
+        '                      <tr>',
+        '                        <td width="40" valign="middle" align="left" style="width: 40px; padding: 0 8px 0 0;">',
+        '                          <img src="' + cypherUrl + '" alt="Cypher" width="40" border="0" style="display: block; width: 40px; height: auto; border: 0;">',
+        '                        </td>',
+        '                        <td valign="middle" align="left" style="padding: 0 10px 0 0; font-size: 11px; line-height: 16px;">',
+        '                          <div style="color: #5b564f; padding-bottom: 4px;">Thanks, Eric</div>',
+        '                          <div style="color: #4A7B7C;">Eric Truelson</div>',
+        '                        </td>',
+        '                        <td valign="middle" align="left" style="padding: 0; font-size: 10px; line-height: 15px;">',
+        '                          <div style="padding-bottom: 4px;"><a href="mailto:etruelson@gmail.com" style="color: #5b8d8e; text-decoration: none; border-bottom: 1px dotted #5b8d8e;">etruelson@gmail.com</a></div>',
+        '                          <div style="color: #e38328; border-bottom: 1px dotted #e79b54; display: inline-block;"><span style="font-size: 8px; color: #e79b54;">℡</span>⁠503-960-4647</div>',
+        '                        </td>',
+        '                      </tr>',
+        '                    </table>',
+        '                  </td>',
+        '                  <td width="94" valign="middle" align="center" bgcolor="#F4F4F4" style="width: 94px; padding: 4px 3px; background-color: #F4F4F4; text-align: center;">',
+        '                    <img src="' + sealUrl + '" alt="Id Ipsum — Just This" width="76" height="76" border="0" style="display: block; width: 76px; height: 76px; margin: 0 auto; border: 0;">',
+        '                  </td>',
+        '                  <td valign="middle" align="left" bgcolor="#FFFFFF" style="padding: 0 0 0 8px; background-color: #FFFFFF;">',
+        '                    <table border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF" style="border-collapse: collapse; background-color: #FFFFFF;">',
+        '                      <tr>',
+        '                        <td align="left" style="padding: 0 0 5px 0;">',
+        '                          <table border="0" cellpadding="0" cellspacing="0" bgcolor="#F4F4F4" style="border-collapse: collapse; background-color: #F4F4F4; border: 1px solid #d7e3e3;">',
+        '                            <tr>',
+        '                              <td align="center" style="font-family: Georgia, \'Times New Roman\', serif; font-size: 10px; line-height: 1.1; padding: 3px 6px; color: #5b8d8e;">',
+        '                                <span style="color: #999999; font-size: 8px;">✦</span> <span style="color: #e38328;">he ⁄ him</span> <span style="color: #999999; font-size: 8px;">✦</span> <span style="color: #4A7B7C;">Since 1966</span> <span style="color: #cccccc; font-size: 8px;">✦</span>',
+        '                              </td>',
+        '                            </tr>',
+        '                          </table>',
+        '                        </td>',
+        '                      </tr>',
+        '                      <tr>',
+        '                        <td align="left" style="font-family: Georgia, \'Times New Roman\', serif; font-size: 10px; line-height: 14px;">',
+        '                          <span style="color: #7ea3a4;">The Mountain Tabor</span> <span style="color: #b8b8b8; font-size: 8px;">✦</span> <span style="color: #e38328;">Portland, OR</span>',
+        '                        </td>',
+        '                      </tr>',
+        '                    </table>',
+        '                  </td>',
+        '                </tr>',
+        '              </table>',
+        '            </td>',
+        '          </tr>',
         '        </table>',
         '      </td>',
         '    </tr>',
-        '    <tr>',
-        '      <td width="8" valign="bottom" align="right" style="width:8px;padding:0 0 6px 0;font-size:9px;line-height:9px;text-align:right;background:transparent;white-space:nowrap;"><span style="display:inline-block;padding:0 1px;border-top:1px solid #ebeae4;border-bottom:1px solid #d7e3e3;color:#f2c597;font-size:9px;line-height:9px;vertical-align:middle;">⊡</span></td>',
-        '      <td width="8" valign="bottom" align="left" style="width:8px;padding:0 0 6px 0;font-size:9px;line-height:9px;text-align:left;background:transparent;white-space:nowrap;"><span style="display:inline-block;padding:0 1px;border-top:1px solid #ebeae4;border-bottom:1px solid #d7e3e3;color:#f2c597;font-size:9px;line-height:9px;vertical-align:middle;">⊡</span></td>',
-        '    </tr>',
-        '    <tr>',
-        '      <td width="8" valign="top" style="width:8px;padding:0;background:transparent;">&nbsp;</td>',
-        '      <td valign="top" bgcolor="#FFFFFF" style="padding:0;border-left:1px solid #ebeae4;border-right:1px solid #ebeae4;border-bottom:1px solid #ebeae4;background-color:#FFFFFF;">',
-        '        <table width="100%" border="0" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;">',
-        '          <tbody>',
-        '            <tr>',
-        '              <td colspan="2" style="padding:0 10px;line-height:0;font-size:0;">',
-        '                <table width="100%" border="0" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;">',
-        '                  <tbody>',
-        '                    <tr>',
-        '                      <td height="2" style="height:2px;line-height:2px;font-size:2px;background-color:#73B9D1;opacity:0.46;">&nbsp;</td>',
-        '                      <td width="155" height="2" style="width:155px;height:2px;line-height:2px;font-size:2px;background-color:#E38328;opacity:0.46;">&nbsp;</td>',
-        '                    </tr>',
-        '                  </tbody>',
-        '                </table>',
-        '              </td>',
-        '            </tr>',
-        '            <tr>',
-        '              <td valign="middle" style="padding:6px 8px 6px 8px;">',
-        '                <table width="100%" border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;">',
-        '                  <tbody>',
-        '                    <tr>',
-        '                      <td width="48" rowspan="2" valign="middle" style="width:48px;padding:6px 10px 0 4px;">',
-        '                        <img src="' + cypherUrl + '" alt="et Cyphergram" width="48" style="display:block;width:48px;height:auto;border:0;opacity:0.86;">',
-        '                      </td>',
-        '                      <td valign="top" style="padding:0 0 2px 0;font-size:10px;line-height:1.35;">',
-        '                        <div style="display:inline-block;vertical-align:top;margin:0 12px 0 0;padding:0 6px 2px 10px;white-space:nowrap;">',
-        '                          <div><span style="color:#9e9588;">T</span><span style="color:#8c8275;">h</span><span style="color:#786f64;">a</span><span style="color:#665e55;">n</span><span style="color:#544e46;">k</span><span style="color:#44403a;">s</span><span style="color:#36332f;">,</span> <span style="color:#242321;">E</span><span style="color:#1d1d1d;">ric</span></div>',
-        '                          <div><span style="color:#9ebec0;">E</span><span style="color:#84aeb0;">r</span><span style="color:#6b9b9d;">i</span><span style="color:#57888a;">c</span> <span style="color:#4A7B7C;">T</span><span style="color:#3d6b6c;">r</span><span style="color:#335d5e;">uels</span><span style="color:#3d6b6c;">o</span><span style="color:#4A7B7C;">n</span></div>',
-        '                        </div>',
-        '                        <div style="display:inline-block;vertical-align:top;padding:0 0 2px 0;font-size:9px;line-height:1.45;white-space:nowrap;">',
-        '                          <div><a href="mailto:etruelson@gmail.com" style="text-decoration:none;border-bottom:1px dotted #4A7B7C;"><span style="color:#5b8d8e;">e</span><span style="color:#4A7B7C;">truels</span><span style="color:#5b8d8e;">on</span><span style="color:#4A7B7C;">@</span><span style="color:#6b9b9d;">gmail</span><span style="color:#84aeb0;">.c</span><span style="color:#9ebec0;">om</span></a></div>',
-        '                          <div><a href="tel:+15039604647" style="text-decoration:none;color:#E38328;border-bottom:1px dotted #E38328;"><span style="color:#eca055;font-size:8.5px;">№ </span><span style="color:#cd7930;">5</span><span style="color:#E38328;">0</span><span style="color:#C86812;">3</span><span style="color:#E38328;">-</span><span style="color:#C86812;">960</span><span style="color:#E38328;">-464</span><span style="color:#eca055;">7</span></a></div>',
-        '                        </div>',
-        '                      </td>',
-        '                    </tr>',
-        '                    <tr>',
-        '                      <td colspan="2" valign="middle" style="padding:1px 0 0 10px;font-size:8.5px;line-height:1.25;color:#7d7870;">',
-        '                        <div style="white-space:nowrap;">',
-        '                          <span><span style="color:#9ebec0;">S</span><span style="color:#7cacad;">i</span><span style="color:#5e8e8f;">n</span><span style="color:#457576;">c</span><span style="color:#5e8e8f;">e</span> <span style="color:#518b8c;">1</span><span style="color:#6ca4a5;">9</span><span style="color:#6b9b9d;">6</span><span style="color:#79a8a9;">6</span> <span style="color:#c4b299;font-size:7px;padding:0 2px;">✦</span></span>',
-        '                          <span><span style="color:#eca055;">h</span><span style="color:#e7913d;">e</span><span style="color:#eca055;"> ⁄ </span><span style="color:#eca055;">h</span><span style="color:#e7913d;">i</span><span style="color:#e7913d;">m</span> <span style="color:#c4b299;font-size:7px;padding:0 2px;">✦</span></span>',
-        '                          <span><span style="color:#9ebec0;">T</span><span style="color:#7aa7a8;">h</span><span style="color:#5b8d8e;">e</span> <span style="color:#6b9b9d;">M</span><span style="color:#4A7B7C;">o</span><span style="color:#427879;">unta</span><span style="color:#5b8d8e;">i</span><span style="color:#5b8d8e;">n</span> <span style="color:#528e8f;">T</span><span style="color:#6b9b9d;">abor</span> <span style="color:#c4b299;font-size:7px;padding:0 2px;">✦</span></span>',
-        '                          <span><span style="color:#d6761b;">P</span><span style="color:#d6761b;">o</span><span style="color:#E38328;">r</span><span style="color:#e7913d;">t</span><span style="color:#eca055;">l</span><span style="color:#e7913d;">a</span><span style="color:#E38328;">n</span><span style="color:#d6761b;">d</span><span style="color:#C86812;">,</span> <span style="color:#E38328;">O</span><span style="color:#eca055;">R</span></span>',
-        '                        </div>',
-        '                        <div style="font-family:\'Arial Narrow\',Arial,Helvetica,sans-serif;font-size:8px;color:#B5AFA6;padding-top:1px;">Mr. Truelson’s Wardrobe Furnished by Botany 500</div>',
-        '                      </td>',
-        '                    </tr>',
-        '                  </tbody>',
-        '                </table>',
-        '              </td>',
-        '              <td width="165" valign="top" align="right" style="width:165px;padding:0 10px 0 0;margin:0;line-height:0;font-size:0;">',
-        '                <img src="' + sealUrl + '" alt="Id Ipsum — Just This" width="155" style="width:155px;height:auto;display:block;border:0;margin:0;margin-right:-5px;opacity:0.98;">',
-        '              </td>',
-        '            </tr>',
-        '          </tbody>',
-        '        </table>',
-        '      </td>',
-        '      <td width="8" valign="top" style="width:8px;padding:0;background:transparent;">&nbsp;</td>',
-        '    </tr>',
-        '  </tbody>',
-        '</table>',
-        '</div>',
+        '  </table>',
         '</body>',
         '</html>'
       ].join('\n');
@@ -1597,7 +1533,7 @@
       img.referrerPolicy = "no-referrer";
       img.onload = function() {
         dims.textContent = "Natural size: " + img.naturalWidth + " × " + img.naturalHeight + " px" +
-          (asset.isStamp ? " (renders at 148px wide in letterhead)" : "");
+          (asset.isStamp ? " (renders at 160px wide in letterhead)" : "");
       };
       img.onerror = function() {
         dims.textContent = "Failed to load image from GitHub raw URL";

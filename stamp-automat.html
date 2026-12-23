@@ -96,21 +96,19 @@
     }
 
     /* 2. Shrink & tuck halftone gradient into top-left corner with soft fade */
-     .header-center-white {
-        flex: 1 1 auto;
-        min-width: 0;
-        display: flex;
-        align-items: stretch;
-        justify-content: space-between;
-        background-color: #ffffff;
-        background-image:
-          linear-gradient(135deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.75) 55%, #ffffff 100%),
-          url("https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/halftone1%203%202.jpeg");
-        background-repeat: no-repeat;
-        background-position: top left;
-        background-size: 100% 100%, 260px auto;
-        overflow: visible;
-      }
+    .header-center-white {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      background-color: #ffffff;
+      background-image: url("https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/halftone1%203%202.jpeg");
+      background-repeat: no-repeat;
+      background-position: top left;
+      background-size: 320px auto;
+      overflow: visible;
+          }
 
     .header-top-main {
       flex: 1 1 auto;
@@ -935,8 +933,17 @@
         display: none;
       }
       .header-center-white {
-        flex-direction: row;
-        background-size: 200px auto;
+        flex: 1 1 auto;
+        min-width: 0;
+        display: flex;
+        align-items: stretch;
+        justify-content: space-between;
+        background-color: #ffffff;
+        background-image: url("https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/halftone1%203%202.jpeg");
+        background-repeat: no-repeat;
+        background-position: top left;
+        background-size: 320px auto;
+        overflow: visible;
       }
       .header-top-main { padding: 14px; }
       .header-cypher-cell { padding: 12px 12px 12px 10px; }

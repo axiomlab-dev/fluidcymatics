@@ -1,1108 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Free Stamps</title>
-  <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/apple-touch-icon.png">
-  <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/apple-touch-icon.png">
-  <style>
-
-    /*
-    ==========================================================================
-    ==========================================================================
-    ROOT TOKENS & ADJUSTABLE COLORS (HEX VALUES)
-    ==========================================================================
-    ==========================================================================
-    */
-
-    :root {
-      /* fluidCymatics palette */
-      --bright-white: #fcfcfc;
-      --footer-dot-bg: #f5f5f5;
-      --link-silver: #d9d9d9;
-      --silver: #acacac;
-      --grey-vlink: #5a5a5a;
-      --teal: #4a7b7c;
-      --cahier: #b7a07c;
-      --brown-hz: #1f1f1d;
-      --alt-bg: #171717;
-      --canvas-black: #080808;
-
-      /* Letterhead & interactive tokens */
-      --bg: #080808;
-      --surface: #171717;
-      --paper-tint: #f5f5f5;
-      --border: #1f1f1d;
-      --border-strong: #5a5a5a;
-      --border-hover: #b7a07c;
-      --text: #d9d9d9;
-      --text-dark: #fcfcfc;
-      --text-muted: #acacac;
-      --orange: #e38328;
-      --orange-hover: #c96f1b;
-      --teal-hover: #3b6465;
-      --teal-soft: #5b8d8e;
-      --pill-bg: #1f1f1d;
-      --pill-border: #b7a07c;
-      --star-muted: #5a5a5a;
-      --card-used-bg: #121211;
-      --overlay-bg: #080808;
-    }
-
-    *, *::before, *::after { box-sizing: border-box; }
-
-    /*
-    ==========================================================================
-    ==========================================================================
-    CUSTOM 12PX ALWAYS-VISIBLE SCROLLBAR
-    ==========================================================================
-    ==========================================================================
-    */
-
-    html {
-      overflow-y: scroll;
-      scrollbar-gutter: stable;
-      scrollbar-color: #b7a07c #080808;
-      scrollbar-width: thin;
-    }
-
-    ::-webkit-scrollbar {
-      width: 12px;
-      height: 12px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: #080808;
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background-color: #b7a07c;
-      border: 2px solid #080808;
-      border-radius: 6px;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background-color: #4a7b7c;
-    }
-
-    body {
-      margin: 0;
-      padding: 24px 16px 96px;
-      background-color: #080808;
-      color: #d9d9d9;
-      font-family: Georgia, 'Times New Roman', serif;
-      line-height: 1.5;
-    }
-
-    /*
-    ==========================================================================
-    ==========================================================================
-    PAGE SHEET & HEADER CONTAINER
-    ==========================================================================
-    ==========================================================================
-    */
-
-    .sheet {
-      max-width: 1120px;
-      margin: 0 auto;
-      border: 1px solid #1f1f1d;
-      background: #171717;
-      padding: 0 28px 0;
-    }
-
-    .header {
-      margin: 0 -28px 20px;
-      border-bottom: 1px solid #b7a07c;
-      position: relative;
-      z-index: 20;
-    }
-
-    /*
-    ==========================================================================
-    ==========================================================================
-    ROW 1: AUTOMAT BANNER, LEFT NEWT ZOOM, CENTER WHITE & RIGHT HALL
-    ==========================================================================
-    ==========================================================================
-    */
-
-    /* Row 1: asymmetrical height-matched banner; overflow visible so popovers float above Row 2+ */
-    .header-top {
-      display: flex;
-      align-items: stretch;
-      background-color: #ffffff;
-      color: #1f1f1d;
-      height: 168px;
-      overflow: visible;
-      position: relative;
-      z-index: 20;
-    }
-
-    .header-automat-wing {
-      flex: 0 0 auto;
-      height: 100%;
-      background-color: #ffffff;
-      overflow: hidden;
-      display: flex;
-    }
-
-    .header-automat-wing img {
-      height: 100%;
-      width: auto;
-      object-fit: cover;
-      object-position: center;
-      display: block;
-    }
-
-    /* Left Automat photo zoomed onto knob, coin slot, sign & newt window (desktop + tablet + mobile) */
-    .header-automat-wing--left img {
-      height: 100%;
-      width: auto;
-      object-fit: cover;
-      object-position: center 62%;
-      transform: scale(1.22);
-      transform-origin: center 62%;
-      display: block;
-    }
-
-    /* Center white panel with halftone graphic tucked top-left */
-    .header-center-white {
-      flex: 1 1 auto;
-      min-width: 0;
-      display: flex;
-      align-items: stretch;
-      justify-content: space-between;
-      background-color: #ffffff;
-      background-image: url("https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/halftone-t-l-1.jpeg");
-      background-repeat: no-repeat;
-      background-position: top left;
-      background-size: 320px auto;
-      overflow: visible;
-    }
-
-    .header-top-main {
-      flex: 1 1 auto;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 14px;
-      padding: 16px 18px 16px 22px;
-      background-color: transparent;
-      overflow: visible;
-    }
-
-    .header-pills-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      flex-wrap: wrap;
-      position: relative;
-      z-index: 30;
-    }
-
-    /*
-    ==========================================================================
-    ==========================================================================
-    CYPHER LOGO (48PX) & CC0 4.0 ATTRIBUTION
-    ==========================================================================
-    ==========================================================================
-    */
-
-    .flourish-cc {
-      font-family: 'Courier New', Courier, monospace;
-      font-size: 9px;
-      line-height: 1.2;
-      color: #acacac;
-      text-decoration: none;
-      border-bottom: 1px dotted #d9d9d9;
-      padding-bottom: 1px;
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    .flourish-cc:hover {
-      color: #4a7b7c;
-      border-bottom-color: #4a7b7c;
-    }
-
-    /* Cypher upper-right with equal 14px top/right padding, 48px wide, CC0 4.0 centered beneath */
-    .header-cypher-cell {
-      flex: 0 0 auto;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      gap: 6px;
-      padding: 14px 14px 14px 12px;
-      background-color: transparent;
-    }
-
-    .header-watermark {
-      width: 48px;
-      height: auto;
-      background-color: #ffffff;
-      border: 0;
-      padding: 0;
-      display: block;
-    }
-
-    /*
-    ==========================================================================
-    ==========================================================================
-    ROW 2: DARK STRIP (WORDMARK & OMITAMZA SEAL)
-    ==========================================================================
-    ==========================================================================
-    */
-
-    /* Dark strip: independent omitamza seal + fluidCymatics wordmark */
-    .header-bottom {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 26px;
-      background-color: #171717;
-      border-top: 1px solid #b7a07c;
-      position: relative;
-      z-index: 1;
-    }
-
-    .header-seal {
-      height: 44px; /* stz glyph matches ~10% larger than the 'C' cap height */
-      width: auto;
-      border: 0;
-      padding: 0;
-      object-fit: contain;
-      display: block;
-    }
-
-    .header-wordmark {
-      height: 58px;
-      width: auto;
-      border: 0;
-      padding: 0;
-      object-fit: contain;
-      display: block;
-    }
-
-    /*
-    ==========================================================================
-    ==========================================================================
-    TITLE BLOCK & KICKER (STAMP—AUTOMAT / THEME BTX)
-    ==========================================================================
-    ==========================================================================
-    */
-
-    .title-block .kicker {
-      font-size: 12px;
-      letter-spacing: 0.4px;
-      color: #4a7b7c;
-      margin-bottom: 4px;
-    }
-
-    .title-block .kicker .k-star-1 { color: #b7a07c; font-size: 8px; vertical-align: middle; }
-    .title-block .kicker .k-automat {
-      font-family: Verdana, Geneva, sans-serif;
-      letter-spacing: 0.4px;
-      font-size: 13px;
-      font-weight: normal;
-      color: #c96f1b;
-    }
-    .title-block .kicker .k-dash {
-      color: #e38328;
-      padding: 0;
-    }
-    .title-block .kicker .k-star-2 { color: #b7a07c; font-size: 8px; vertical-align: middle; }
-    .title-block .kicker .k-venture {
-      font-family: Verdana, Geneva, sans-serif;
-      letter-spacing: 0.4px;
-      font-size: 11px;
-      font-weight: normal;
-      color: #acacac;
-    }
-
-    .title-block h1 {
-      margin: 0;
-      font-size: 12px;
-      font-weight: normal;
-      color: #acacac;
-    }
-
-    /* Solid #acacac gray for Theme Btx */
-    .title-block h1 .h-theme {
-      font-family: Verdana, Geneva, sans-serif;
-      font-size: 20px;
-      font-weight: bold;
-      letter-spacing: 2px;
-      color: #acacac;
-      background: none;
-      -webkit-background-clip: border-box;
-      background-clip: border-box;
-    }
-    .title-block h1 .h-dash-1 { color: #e38328; }
-    .title-block h1 .h-series {
-      font-size: 15px;
-      font-weight: normal;
-      color: #709d9e;
-    }
-
-    /*
-    ==========================================================================
-    ==========================================================================
-    INFO PILLS & POPOVER WINDOWS (Z-INDEX 1200 ABOVE ROW 2)
-    ==========================================================================
-    ==========================================================================
-    */
-
-    .bp-popover-wrap {
-      position: relative;
-      display: inline-flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 3px;
-      padding-bottom: 6px;
-      cursor: pointer;
-    }
-
-    .header .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #f9f9f9;
-      border: 1px solid #d7e3e3;
-      padding: 4px 10px;
-      font-size: 11px;
-      color: #5b8d8e;
-      cursor: pointer;
-    }
-
-    .header .pill .orange { color: #c96f1b; opacity: 1; }
-    .header .pill .info-glyph {
-      font-size: 12px;
-      line-height: 1;
-      color: #4a7b7c;
-    }
-
-    .bp-more-info {
-      font-size: 9px;
-      line-height: 1.2;
-      color: #5b8d8e;
-      border-bottom: 1px dotted #5b8d8e;
-      padding-bottom: 1px;
-      margin-left: 4px;
-    }
-
-    .bp-popover-wrap:hover .bp-more-info,
-    .bp-popover-wrap:focus-within .bp-more-info {
-      color: #e38328;
-      border-bottom-color: #e38328;
-    }
-
-    .bp-popover {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      margin-top: 0;
-      width: min(440px, 90vw);
-      max-height: min(680px, 82vh);
-      overflow-y: auto;
-      padding: 14px 16px;
-      background: #171717;
-      color: #d9d9d9;
-      border: 1px solid #b7a07c;
-      box-shadow: 0 12px 32px #080808;
-      font-size: 12px;
-      line-height: 1.55;
-      text-align: left;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.15s ease, visibility 0.15s ease;
-      z-index: 1200;
-    }
-
-    .bp-popover::before {
-      content: "";
-      position: absolute;
-      top: -14px;
-      left: 0;
-      right: 0;
-      height: 14px;
-    }
-
-    .bp-popover-wrap:hover .bp-popover,
-    .bp-popover-wrap:focus-within .bp-popover,
-    .bp-popover:hover {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-    }
-
-    .bp-popover p {
-      margin: 0 0 10px;
-    }
-
-    .bp-popover p:last-child {
-      margin-bottom: 0;
-    }
-
-    .bp-popover a {
-      color: #5b8d8e;
-      text-decoration: none;
-      border-bottom: 1px dotted #5b8d8e;
-      padding-bottom: 1px;
-    }
-
-    .bp-popover a:hover {
-      color: #e38328;
-      border-bottom-color: #e38328;
-    }
-
-    .bp-sketches {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin: 12px 0 2px;
-    }
-
-    .bp-sketch-slot {
-      border: 0;
-      background: transparent;
-      padding: 0;
-      font-size: 10px;
-      line-height: 1.35;
-      color: #acacac;
-      text-align: center;
-    }
-
-    .bp-sketch-slot img {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-height: 280px;
-      object-fit: contain;
-      margin-bottom: 6px;
-      border: 0;
-      background: transparent;
-    }
-
-    /*
-    ==========================================================================
-    ==========================================================================
-    SEARCH, FILTER CONTROLS & BUTTONS
-    ==========================================================================
-    ==========================================================================
-    */
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 24px;
-      padding: 12px 14px;
-      background: #1f1f1d;
-      border: 1px solid #5a5a5a;
-    }
-
-    .search-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      flex: 1;
-    }
-
-    input[type="text"] {
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: 13px;
-      padding: 7px 12px;
-      border: 1px solid #5a5a5a;
-      background: #080808;
-      color: #fcfcfc;
-      width: 260px;
-      max-width: 100%;
-    }
-
-    input[type="text"]::placeholder {
-      color: #5a5a5a;
-    }
-
-    input[type="text"]:focus {
-      outline: none;
-      border-color: #b7a07c;
-    }
-
-    .filter-group {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .btn {
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: 12px;
-      padding: 6px 11px;
-      border: 1px solid #5a5a5a;
-      background: #171717;
-      color: #d9d9d9;
-      cursor: pointer;
-      transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .btn:hover {
-      border-color: #b7a07c;
-      color: #fcfcfc;
-    }
-
-    .btn.active {
-      background: #4a7b7c;
-      border-color: #4a7b7c;
-      color: #fcfcfc;
-    }
-
-    .btn-primary {
-      background: #e38328;
-      border-color: #e38328;
-      color: #fcfcfc;
-    }
-
-    .btn-primary:hover {
-      background: #c96f1b;
-      border-color: #c96f1b;
-      color: #fcfcfc;
-    }
-
-    .btn-teal {
-      background: #4a7b7c;
-      border-color: #4a7b7c;
-      color: #fcfcfc;
-    }
-
-    .btn-teal:hover {
-      background: #3b6465;
-      border-color: #3b6465;
-      color: #fcfcfc;
-    }
-
-    .stats {
-      font-size: 12px;
-      color: #acacac;
-    }
-
-    /*
-    ==========================================================================
-    ==========================================================================
-    SECTION LABELS, STAMP GRIDS & CARDS
-    ==========================================================================
-    ==========================================================================
-    */
-
-    .section-label {
-      font-size: 13px;
-      letter-spacing: 0.4px;
-      color: #b7a07c;
-      border-bottom: 1px solid #5a5a5a;
-      padding-bottom: 6px;
-      margin: 28px 0 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .section-label:first-of-type { margin-top: 0; }
-
-    .section-sub {
-      color: #acacac;
-      font-size: 11px;
-    }
-
-    .section-note {
-      font-size: 12px;
-      color: #d9d9d9;
-      background: #1f1f1d;
-      border: 1px solid #5a5a5a;
-      border-left: 3px solid #b7a07c;
-      padding: 8px 12px;
-      margin: -6px 0 16px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(235px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      border: 1px solid #5a5a5a;
-      background: #171717;
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.15s ease;
-    }
-
-    .card:hover {
-      border-color: #b7a07c;
-    }
-
-    .card.is-used { background: #121211; }
-    .card.is-used .thumb-box img { opacity: 0.5; }
-
-    .card-top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 6px 10px;
-      border-bottom: 1px solid #1f1f1d;
-      background: #080808;
-      font-size: 11px;
-      color: #acacac;
-      gap: 6px;
-    }
-
-    .badge-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .num-badge {
-      color: #b7a07c;
-      font-weight: bold;
-    }
-
-    .cancel-tag {
-      font-size: 10px;
-      color: #fcfcfc;
-      background: #4a7b7c;
-      border: 1px solid #5b8d8e;
-      padding: 1px 5px;
-    }
-
-    .used-toggle {
-      cursor: pointer;
-      user-select: none;
-      font-size: 11px;
-      color: #acacac;
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .used-toggle input {
-      accent-color: #4a7b7c;
-      cursor: pointer;
-      margin: 0;
-    }
-
-    .thumb-box {
-      height: 195px;
-      padding: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: repeating-conic-gradient(#f5f5f5 0% 25%, #fcfcfc 0% 50%) 50% / 16px 16px;
-      cursor: zoom-in;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .thumb-box img {
-      max-width: 100%;
-      max-height: 100%;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-    }
-
-    .thumb-box:hover img { transform: scale(1.03); }
-
-    .zoom-hint {
-      position: absolute;
-      bottom: 6px;
-      right: 8px;
-      font-size: 10px;
-      background: #080808;
-      border: 1px solid #b7a07c;
-      padding: 2px 6px;
-      color: #b7a07c;
-      opacity: 0;
-      transition: opacity 0.15s ease;
-    }
-
-    .thumb-box:hover .zoom-hint { opacity: 1; }
-
-    .card-body {
-      padding: 10px 12px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-      border-top: 1px solid #1f1f1d;
-    }
-
-    .filename {
-      font-size: 13px;
-      color: #fcfcfc;
-      word-break: break-all;
-      font-weight: normal;
-      margin: 0;
-    }
-
-    .url-preview {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 10px;
-      color: #acacac;
-      background: #080808;
-      border: 1px solid #1f1f1d;
-      padding: 4px 6px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      cursor: pointer;
-    }
-
-    .url-preview:hover {
-      border-color: #b7a07c;
-      color: #fcfcfc;
-    }
-
-    .actions {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 6px;
-      margin-top: auto;
-    }
-
-    .actions .full-width { grid-column: 1 / -1; }
-
-    .actions .btn {
-      justify-content: center;
-      font-size: 11px;
-      padding: 5px 8px;
-    }
-
-    .empty-state {
-      grid-column: 1 / -1;
-      font-size: 12px;
-      color: #acacac;
-      border: 1px dashed #5a5a5a;
-      background: #1f1f1d;
-      padding: 16px;
-      text-align: center;
-    }
-
-    /*
-    ==========================================================================
-    ==========================================================================
-    FOOTER BAR
-    ==========================================================================
-    ==========================================================================
-    */
-
-    .footer-bar {
-      margin: 36px -28px 0;
-      padding: 16px 28px;
-      background-color: #1f1f1d;
-      border-top: 1px solid #b7a07c;
-      color: #b7a07c;
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      gap: 12px;
-      font-size: 12px;
-      font-weight: normal;
-    }
-
-    .footer-left {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .footer-center {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-
-    .footer-center img {
-      display: block;
-      width: 88px;
-      height: 88px;
-      object-fit: contain;
-      padding: 4px;
-      opacity: 0.60;
-    }
-
-    .footer-right {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-    }
-
-    .footer-bar a {
-      color: #b7a07c;
-      text-decoration: none;
-      border-bottom: 1px dotted #b7a07c;
-      padding-bottom: 1px;
-    }
-
-    .footer-bar a:hover {
-      color: #f5f5f5;
-      border-bottom-color: #f5f5f5;
-    }
-
-    .footer-sep {
-      color: #d9d9d9;
-      font-size: 9px;
-    }
-
-    /*
-    ==========================================================================
-    ==========================================================================
-    TOAST NOTIFICATION & LIGHTBOX MODAL
-    ==========================================================================
-    ==========================================================================
-    */
-
-    /* Toast moved to top */
-    .toast {
-      position: fixed;
-      top: 20px;
-      left: 50%;
-      background: #080808;
-      color: #fcfcfc;
-      border: 1px solid #5a5a5a;
-      border-left: 4px solid #b7a07c;
-      padding: 12px 18px;
-      font-size: 13px;
-      transform: translate(-50%, -120%);
-      opacity: 0;
-      transition: transform 0.22s ease, opacity 0.22s ease;
-      z-index: 2000;
-      max-width: 380px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .toast.show {
-      transform: translate(-50%, 0);
-      opacity: 1;
-    }
-
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: #080808;
-      opacity: 0.98;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 1500;
-    }
-
-    .lightbox.open { display: flex; }
-
-    .lb-dialog {
-      background: #171717;
-      border: 1px solid #b7a07c;
-      max-width: 780px;
-      width: 100%;
-      max-height: 92vh;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-
-    .lb-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 18px;
-      border-bottom: 1px solid #1f1f1d;
-      background: #080808;
-    }
-
-    .lb-title {
-      font-size: 15px;
-      color: #fcfcfc;
-      margin: 0;
-    }
-
-    .lb-title span { color: #b7a07c; }
-
-    .lb-close {
-      background: none;
-      border: 1px solid #5a5a5a;
-      font-size: 16px;
-      line-height: 1;
-      padding: 4px 9px;
-      cursor: pointer;
-      color: #d9d9d9;
-    }
-
-    .lb-close:hover {
-      border-color: #b7a07c;
-      color: #b7a07c;
-    }
-
-    .lb-stage {
-      flex: 1;
-      min-height: 300px;
-      max-height: 54vh;
-      padding: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      background: repeating-conic-gradient(#f5f5f5 0% 25%, #fcfcfc 0% 50%) 50% / 20px 20px;
-    }
-
-    .lb-stage img {
-      max-width: 100%;
-      max-height: 46vh;
-      object-fit: contain;
-    }
-
-    .lb-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      background: #080808;
-      border: 1px solid #b7a07c;
-      padding: 10px 13px;
-      cursor: pointer;
-      font-size: 16px;
-      color: #b7a07c;
-    }
-
-    .lb-nav:hover {
-      border-color: #4a7b7c;
-      background: #4a7b7c;
-      color: #fcfcfc;
-    }
-
-    .lb-prev { left: 12px; }
-    .lb-next { right: 12px; }
-
-    .lb-footer {
-      padding: 14px 18px;
-      border-top: 1px solid #1f1f1d;
-      background: #171717;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .lb-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 12px;
-      color: #acacac;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .lb-url-box {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 11px;
-      padding: 7px 10px;
-      background: #080808;
-      border: 1px solid #5a5a5a;
-      color: #d9d9d9;
-      width: 100%;
-    }
-
-    .lb-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      justify-content: flex-end;
-    }
-
-    /*
-    ==========================================================================
-    ==========================================================================
-    RESPONSIVE BREAKPOINTS (TABLET <= 960PX, PHONE <= 600PX)
-    ==========================================================================
-    ==========================================================================
-    */
-
-    /* Tablet: shrink height proportionally */
-    @media (max-width: 960px) {
-      .header-top { height: 136px; }
-      .header-top-main { padding: 12px 14px; }
-      .header-cypher-cell { padding: 12px 12px 12px 8px; }
-      .header-watermark { width: 48px; }
-    }
-
-    /* Phone (Option A): stack left photo on top, hide right photo */
-    @media (max-width: 600px) {
-      .sheet { padding: 0 14px 0; }
-      .header { margin: 0 -14px 16px; }
-      .header-top {
-        flex-direction: column;
-        height: auto;
-      }
-      .header-automat-wing--left {
-        width: 100%;
-        height: 160px;
-      }
-      .header-automat-wing--left img {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        object-position: center 62%;
-        transform: scale(1.22);
-        transform-origin: center 62%;
-        display: block;
-      }
-      .header-automat-wing--right {
-        display: none;
-      }
-      .header-center-white {
-        flex: 1 1 auto;
-        min-width: 0;
-        display: flex;
-        align-items: stretch;
-        justify-content: space-between;
-        background-color: #ffffff;
-        background-image: url("https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/halftone-t-l-1.jpeg");
-        background-repeat: no-repeat;
-        background-position: top left;
-        background-size: 320px auto;
-        overflow: visible;
-      }
-      .header-top-main { padding: 14px; }
-      .header-cypher-cell { padding: 12px 12px 12px 10px; }
-      .header-watermark { width: 48px; }
-      .header-bottom { padding: 12px 18px; }
-      .header-seal { height: 38px; }
-      .header-wordmark { height: 24px; }
-      .footer-bar {
-        margin: 28px -14px 0;
-        padding: 16px 14px;
-        grid-template-columns: 1fr;
-        justify-items: center;
-        text-align: center;
-      }
-      .footer-left, .footer-right { justify-content: center; }
-    }
-  </style>
+  <link rel="icon" type="image/png"
+    href="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/apple-touch-icon.png">
+  <link rel="apple-touch-icon"
+    href="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/apple-touch-icon.png">
+  <link rel="stylesheet" href="stamp-automat.css">
 </head>
+
 <body id="top">
   <div class="sheet">
 
@@ -1119,57 +28,73 @@
         <div class="header-automat-wing header-automat-wing--left">
           <img
             src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/automat-left.png"
-            alt="Amphibian inside Automat compartment"
-            referrerpolicy="no-referrer"
-          >
+            alt="Amphibian inside Automat compartment" referrerpolicy="no-referrer">
         </div>
 
         <div class="header-center-white">
           <div class="header-top-main">
             <div class="title-block">
               <div class="kicker">
+                <span class="k-automat">Automat</span>
                 <span class="k-star-1">✦</span>
-                <span class="k-automat">Stamp<span class="k-dash">&mdash;</span>Automat</span>
-                <span class="k-star-1">✦</span>
-                <span class="k-free">Free Stamps</span>
+                <span class="k-free">Stamps</span>
                 <span class="k-star-2">✦</span>
-                <span class="k-venture">a fluidCymatics Aurtistic Venture</span>
+                <span class="k-free">68% off equals free!</span>
+                <span class="k-star-2">✦</span>
               </div>
 
-              <h1><span class="h-theme">Theme Btx</span> <span class="h-dash-1">&mdash;</span> <span class="h-series">A Beatrix Potter Style Stamp Set</span></h1>
+              <h1><span class="h-theme">Theme Btx</span><span class="h-dash-1">:</span> <span class="h-series">A Beatrix
+                  Potter Style Stamp Set</span></h1>
             </div>
             <div class="header-pills-row">
               <div class="bp-popover-wrap" tabindex="0" aria-label="About the Automat notes">
                 <div class="pill">
-                  <span class="info-glyph" aria-hidden="true">ℹ️</span>
+                  <span class="info-glyph" aria-hidden="true">i</span>
                   <span class="orange">About the Automat</span>
                 </div>
                 <span class="bp-more-info">more info</span>
                 <div class="bp-popover" role="note">
-                  <p>The Automat&mdash;most famously Horn &amp; Hardart in Philadelphia and New York&mdash;was a coin-operated dining hall built around walls of small glass-fronted compartments.</p>
-                  <p>Drop a couple of nickels or quarters, turn a chrome knob, lift the little glass door, and take your sandwich, slice of pie, or cup of coffee straight from the kitchen behind the wall.</p>
-                  <p>This page borrows that exact mechanism for digital correspondence: pick a stamp behind the glass, pull the copy button, and drop it cleanly into your letterhead.</p>
+                  <p>The Automat&mdash;most famously Horn &amp; Hardart in Philadelphia and New York&mdash;was a
+                    coin-operated dining hall built around walls of small glass-fronted compartments.</p>
+                  <p>Drop a couple of nickels or quarters, turn a chrome knob, lift the little glass door, and take your
+                    sandwich, slice of pie, or cup of coffee straight from the kitchen behind the wall.</p>
+                  <p>This page borrows that exact mechanism for digital correspondence: pick a stamp behind the glass,
+                    pull the copy button, and drop it cleanly into your letterhead.</p>
                 </div>
               </div>
               <div class="bp-popover-wrap" tabindex="0" aria-label="About Beatrix Potter notes">
                 <div class="pill">
-                  <span class="info-glyph" aria-hidden="true">ℹ️</span>
+                  <span class="info-glyph" aria-hidden="true">i</span>
                   <span class="orange">About Beatrix Potter</span>
                 </div>
                 <span class="bp-more-info">more info</span>
                 <div class="bp-popover" role="note">
-                  <p>Helen Beatrix Potter (1866&ndash;1943) grew up in a strict Victorian household where her sharpest outlet was drawing what she saw&mdash;first her own pets, then fossils, plants, and woodland details&mdash;before turning those sketches into the 23 &ldquo;little books&rdquo; starting with <em>The Tale of Peter Rabbit</em>.</p>
-                  <p>What most people miss is how serious she was as a self-taught mycologist in the 1890s: she painted hundreds of fungi and lichens under the microscope and submitted research on spore germination to the Linnean Society of London, even though late-Victorian scientific gatekeeping kept her from presenting it herself.</p>
-                  <p>Her skepticism toward prevailing dogma cut both ways in her notebooks&mdash;she argued against symbiosis theories of lichens that later biology vindicated&mdash;yet her observational discipline carried straight into her field-guide-accurate animals. Read <a href="https://en.wikipedia.org/wiki/Beatrix_Potter" target="_blank" rel="noopener noreferrer">Beatrix Potter on Wikipedia</a> or <a href="https://www.linnean.org/the-society/history-of-science/beatrix-potter-the-tale-of-the-linnean-society" target="_blank" rel="noopener noreferrer">The Linnean Society</a>.</p>
-                  <p>Later in life she shifted her royalties into working hill farms around Near Sawrey, breeding Herdwick sheep and helping protect roughly 4,000 acres with the <a href="https://www.nationaltrust.org.uk/discover/history/people/beatrix-potter" target="_blank" rel="noopener noreferrer">National Trust</a>.</p>
+                  <p>Helen Beatrix Potter (1866&ndash;1943) grew up in a strict Victorian household where her sharpest
+                    outlet was drawing what she saw&mdash;first her own pets, then fossils, plants, and woodland
+                    details&mdash;before turning those sketches into the 23 &ldquo;little books&rdquo; starting with
+                    <em>The Tale of Peter Rabbit</em>.
+                  </p>
+                  <p>What most people miss is how serious she was as a self-taught mycologist in the 1890s: she painted
+                    hundreds of fungi and lichens under the microscope and submitted research on spore germination to
+                    the Linnean Society of London, even though late-Victorian scientific gatekeeping kept her from
+                    presenting it herself.</p>
+                  <p>Her skepticism toward prevailing dogma cut both ways in her notebooks&mdash;she argued against
+                    symbiosis theories of lichens that later biology vindicated&mdash;yet her observational discipline
+                    carried straight into her field-guide-accurate animals. Read <a
+                      href="https://en.wikipedia.org/wiki/Beatrix_Potter" target="_blank"
+                      rel="noopener noreferrer">Beatrix Potter on Wikipedia</a> or <a
+                      href="https://www.linnean.org/the-society/history-of-science/beatrix-potter-the-tale-of-the-linnean-society"
+                      target="_blank" rel="noopener noreferrer">The Linnean Society</a>.</p>
+                  <p>Later in life she shifted her royalties into working hill farms around Near Sawrey, breeding
+                    Herdwick sheep and helping protect roughly 4,000 acres with the <a
+                      href="https://www.nationaltrust.org.uk/discover/history/people/beatrix-potter" target="_blank"
+                      rel="noopener noreferrer">National Trust</a>.</p>
                   <div class="bp-sketches" aria-label="Early mycology study">
                     <div class="bp-sketch-slot">
                       <img
                         src="https://upload.wikimedia.org/wikipedia/commons/5/59/Beatrix_Potter-_Mycology._Source-_Armitt_Museum_and_Library.jpg"
-                        alt="Beatrix Potter mycological illustration of a fungus"
-                        referrerpolicy="no-referrer"
-                        onerror="this.style.display='none'"
-                      >
+                        alt="Beatrix Potter mycological illustration of a fungus" referrerpolicy="no-referrer"
+                        onerror="this.style.display='none'">
                       <span>Mycological study of a fungus (Armitt Museum and Library).</span>
                     </div>
                   </div>
@@ -1177,50 +102,67 @@
               </div>
               <div class="bp-popover-wrap" tabindex="0" aria-label="How to use instructions">
                 <div class="pill">
-                  <span class="info-glyph" aria-hidden="true">ℹ️</span>
+                  <span class="info-glyph" aria-hidden="true">i</span>
                   <span class="orange">How to use</span>
                 </div>
                 <span class="bp-more-info">more info</span>
                 <div class="bp-popover" role="note">
-                  <p>Click <strong>Copy URL</strong> on any stamp card to grab its raw GitHub image URL, or click <strong>Copy Full Letterhead HTML</strong> to copy the full <code>btx-16-MASTER</code> email template with that stamp wired in.</p>
+                  <p><strong>How to install a stamp letterhead in Gmail</strong></p>
+                  <ol>
+                    <li>Click <strong>Copy Full Letterhead HTML</strong> on any stamp card to copy the
+                      <code>btx-16-MASTER</code> table code with that stamp wired in. (Or click <strong>Copy
+                        URL</strong> if you only want the raw GitHub image address.)
+                    </li>
+                    <li>Open a plain text editor (or VS Code), use the <strong>Edit</strong> menu &rarr;
+                      <strong>Paste</strong>, and save the file with an <code>.html</code> extension (for example,
+                      <code>btx-stamp-16.html</code>).
+                    </li>
+                    <li>Open that saved <code>.html</code> file in your web browser so you see the rendered table,
+                      borders, and images instead of raw code.</li>
+                    <li>In the browser, use the <strong>Edit</strong> menu &rarr; <strong>Select All</strong>, then the
+                      <strong>Edit</strong> menu &rarr; <strong>Copy</strong>. Copying the rendered page is what lets
+                      Gmail keep the layout intact.
+                    </li>
+                    <li>In Gmail, click the <strong>gear icon</strong> (Settings) &rarr; <strong>See all
+                        settings</strong>. On the <strong>General</strong> tab, scroll down to
+                      <strong>Signature</strong>, click <strong>Create new</strong>, name it after the stamp, and click
+                      <strong>Create</strong>.
+                    </li>
+                    <li>Click inside the blank signature box, use the <strong>Edit</strong> menu &rarr;
+                      <strong>Paste</strong>, then scroll to the bottom of the page and click <strong>Save
+                        Changes</strong>.
+                    </li>
+                  </ol>
                 </div>
               </div>
             </div>
           </div>
 
           <div class="header-cypher-cell">
-            <img
-              class="header-watermark"
-              src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/a2-cypher.jpg"
-              alt="Cypher watermark"
-              referrerpolicy="no-referrer"
-            >
-            <a class="flourish-cc" href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">* CC0 4.0</a>
+            <div class="wallport-lockup">
+              <img class="header-watermark"
+                src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/wallport-frog-1.png"
+                alt="Wallport porthole badge" referrerpolicy="no-referrer">
+              <a class="flourish-cc" href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank"
+                rel="noopener noreferrer">* CC0 4.0</a>
+            </div>
           </div>
         </div>
 
         <div class="header-automat-wing header-automat-wing--right">
           <img
             src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/automat-right.png"
-            alt="Horn and Hardart Automat hall"
-            referrerpolicy="no-referrer"
-          >
+            alt="Horn and Hardart Automat hall" referrerpolicy="no-referrer">
         </div>
       </div>
 
       <div class="header-bottom">
-        <img
-          class="header-wordmark"
+        <img class="header-wordmark"
           src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/fluidCymatics-Studio276-trans.png"
-          alt="fluidCymatics.dev"
-          referrerpolicy="no-referrer"
-        >
-        <img
-          class="header-seal"
+          alt="fluidCymatics.dev" referrerpolicy="no-referrer">
+        <img class="header-seal"
           src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/omitamza280-trans.png"
-          alt="omitamza stz seal"
-          referrerpolicy="no-referrer"
-        >
+          alt="omitamza stz seal" referrerpolicy="no-referrer">
       </div>
     </div>
 
@@ -1234,7 +176,8 @@
 
     <div class="controls">
       <div class="search-wrap">
-        <input type="text" id="searchInput" placeholder="Filter by number or name (e.g. music, 16, otter)..." oninput="render()">
+        <input type="text" id="searchInput" placeholder="Filter by number or name (e.g. music, 16, otter)..."
+          oninput="render()">
         <div class="filter-group">
           <button class="btn active" onclick="setFilter('all', this)">All Stamps (30)</button>
           <button class="btn" onclick="setFilter('group2', this)">Group 2: Cancelled (2)</button>
@@ -1256,25 +199,47 @@
       <span class="section-sub">Includes #01 and #16 now &bull; Add future cancelled stamps after #30</span>
     </div>
     <div class="section-note">
-      Group 2 tracks stamps carrying postmark cancellation lines. #01 and #16 are already included; add upcoming cancelled filenames (31+) to <code>CANCELLED_EXTRA</code> in this file.
+      Group 2 tracks stamps carrying postmark cancellation lines. #01 and #16 are already included; add upcoming
+      cancelled filenames (31+) to <code>CANCELLED_EXTRA</code> in this file.
     </div>
     <div class="grid" id="cancelledGrid"></div>
 
     <footer class="footer-bar">
-      <div class="footer-left">
-        <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">* CC0 4.0</a>
-        <span class="footer-sep">✦</span>
-        <span>by Eric Truelson</span>
+      <!-- Footer Row 1: Bookends + Newt/Toad (white) + 26% Id Ipsum (tan) + Hedgehog (white) -->
+      <div class="footer-automat-row">
+        <div class="footer-wing footer-wing--left">
+          <img src="footer-bw-l.png" alt="Horn and Hardart Automat left">
+        </div>
+        <div class="footer-center-split">
+          <div class="footer-portholes">
+            <img src="wallport-newt-1.png" alt="Newt porthole">
+            <img src="wallport-toad-1.jpeg" alt="Toad porthole">
+          </div>
+          <div class="footer-badge-cell">
+            <img
+              src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/a3-just-this-badge.png"
+              alt="Id Ipsum — Just This" referrerpolicy="no-referrer">
+          </div>
+          <div class="footer-hedgehog-cell">
+            <img src="wallport-hedgehog-1.png" alt="Hedgehog porthole">
+          </div>
+        </div>
+        <div class="footer-wing footer-wing--right">
+          <img src="footer-bw-r.png" alt="Horn and Hardart Automat right">
+        </div>
       </div>
-      <div class="footer-center">
-        <img
-          src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/a3-just-this-badge.png"
-          alt="Id Ipsum — Just This"
-          referrerpolicy="no-referrer"
-        >
-      </div>
-      <div class="footer-right">
-        <a href="#top">&uarr; Back to top</a>
+
+      <!-- Footer Row 2: Thin dark brown/black bar holding all links -->
+      <div class="footer-meta-row">
+        <div class="footer-left">
+          <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">* CC0
+            4.0</a>
+          <span class="footer-sep">✦</span>
+          <span>by Eric Truelson</span>
+        </div>
+        <div class="footer-right">
+          <a href="#top">&uarr; Back to top</a>
+        </div>
       </div>
     </footer>
   </div>
@@ -1287,7 +252,6 @@
   ==========================================================================
   -->
 
-  <!-- Lightbox Modal -->
   <div class="lightbox" id="lightbox" onclick="if(event.target === this) closeLightbox()">
     <div class="lb-dialog">
       <div class="lb-header">
@@ -1423,7 +387,7 @@
     function saveUsed() {
       try {
         localStorage.setItem("fluidcymatics_used_stamps", JSON.stringify([...usedSet]));
-      } catch (err) {}
+      } catch (err) { }
     }
 
     function toggleUsed(file, checked) {
@@ -1462,176 +426,67 @@
         '<title>btx-16-MASTER</title>',
         '</head>',
         '<body style="margin:0;padding:16px;background-color:#FFFFFF;font-family:Georgia,\'Times New Roman\',serif;color:#333333;">',
-        '',
-        '<!-- ===================================================================== -->',
-        '<!-- ===================================================================== -->',
-        '<!-- master document map: btx-16-master, v1.1 micro-pass                   -->',
-        '<!-- v1.1 micro-pass: teal em-dash and rule swap, plane3 at 96px           -->',
-        '<!-- and opacity 0.38, cypher at 48px and valign middle, 1966 shades       -->',
-        '<!-- ===================================================================== -->',
-        '<!-- ===================================================================== -->',
-        '',
         '<div style="max-width:640px;width:100%;margin:0 auto;">',
         '<table width="100%" border="0" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;font-family:Georgia,\'Times New Roman\',serif;">',
         '  <tbody>',
-        '',
-        '    <!-- ================================================================= -->',
-        '    <!-- ================================================================= -->',
-        '    <!-- band 1: body copy, floating stamps, and left/right gutters        -->',
-        '    <!-- ================================================================= -->',
-        '    <!-- ================================================================= -->',
-        '',
         '    <tr>',
-        '',
-        '      <!-- left registration gutter, 8px (top mark only) -->',
         '      <td width="8" valign="top" align="right" style="width:8px;padding:0;background:transparent;">',
         '        <table border="0" cellpadding="0" cellspacing="0" align="right" style="border-collapse:collapse;background:transparent;">',
         '          <tbody>',
-        '            <tr>',
-        '              <td height="36" style="height:36px;font-size:1px;line-height:1px;background:transparent;">&nbsp;</td>',
-        '            </tr>',
-        '            <tr>',
-        '              <td height="9" align="right" valign="middle" style="height:9px;padding:0;font-size:9px;line-height:9px;text-align:right;background:transparent;white-space:nowrap;">',
-        '                <span style="display:inline-block;padding:0 1px;border-top:1px solid #ebeae4;border-bottom:1px solid #d7e3e3;color:#f2c597;font-size:9px;line-height:9px;vertical-align:middle;">⊡</span>',
-        '              </td>',
-        '            </tr>',
+        '            <tr><td height="36" style="height:36px;font-size:1px;line-height:1px;background:transparent;">&nbsp;</td></tr>',
+        '            <tr><td height="9" align="right" valign="middle" style="height:9px;padding:0;font-size:9px;line-height:9px;text-align:right;background:transparent;white-space:nowrap;"><span style="display:inline-block;padding:0 1px;border-top:1px solid #ebeae4;border-bottom:1px solid #d7e3e3;color:#f2c597;font-size:9px;line-height:9px;vertical-align:middle;">⊡</span></td></tr>',
         '          </tbody>',
         '        </table>',
         '      </td>',
-        '',
-        '      <!-- main card body, 640px max, white ground -->',
         '      <td rowspan="2" valign="top" bgcolor="#FFFFFF" style="padding:10px 10px 8px 14px;border-top:1px solid #ebeae4;border-left:1px solid #ebeae4;border-right:1px solid #ebeae4;background-color:#FFFFFF;">',
         '        <div style="overflow:hidden;font-size:14px;line-height:1.5;">',
-        '',
-        '          <!-- selected stamp float, 148px -->',
         '          ' + buildImgTag(asset),
-        '',
-        '          <!-- opening salutation, vonnegut quote, airmail plane at 96px -->',
         '          <p style="margin:0 0 6px 0;color:#171717;">Hi,</p>',
         '          <p style="margin:0 0 8px 0;"><span style="color:#E38328;">We were saying</span><span style="color:#73B9D1;">—</span>I am being so silly because I pity you so much. I pity all of us so much. Life is going to be very tough again, just as soon as this is over.</p>',
         '          <p style="margin:0 0 8px 0;">And the most useful thought we can hold when all hell cuts loose again is that we are not members of different generations, as unlike, as some people would have us believe, as Eskimos and Australian Aborigines. We are all so close to each other in time that we should think of ourselves as brothers and sisters.</p>',
         '          <p style="margin:0 0 6px 0;">– Kurt Vonnegut, <em>If This Isn’t Nice, What Is?</em></p>',
         '          <img src="' + planeUrl + '" alt="By Air Mail Par Avion" width="96" style="float:right;width:96px;max-width:35%;height:auto;border:0;margin:1px 18px 2px 8px;display:block;opacity:0.38;z-index:99;">',
-        '',
         '        </div>',
         '      </td>',
-        '',
-        '      <!-- right registration gutter, 8px (top mark only) -->',
         '      <td width="8" valign="top" align="left" style="width:8px;padding:0;background:transparent;">',
         '        <table border="0" cellpadding="0" cellspacing="0" align="left" style="border-collapse:collapse;background:transparent;">',
         '          <tbody>',
-        '            <tr>',
-        '              <td height="36" style="height:36px;font-size:1px;line-height:1px;background:transparent;">&nbsp;</td>',
-        '            </tr>',
-        '            <tr>',
-        '              <td height="9" align="left" valign="middle" style="height:9px;padding:0;font-size:9px;line-height:9px;text-align:left;background:transparent;white-space:nowrap;">',
-        '                <span style="display:inline-block;padding:0 1px;border-top:1px solid #ebeae4;border-bottom:1px solid #d7e3e3;color:#f2c597;font-size:9px;line-height:9px;vertical-align:middle;">⊡</span>',
-        '              </td>',
-        '            </tr>',
+        '            <tr><td height="36" style="height:36px;font-size:1px;line-height:1px;background:transparent;">&nbsp;</td></tr>',
+        '            <tr><td height="9" align="left" valign="middle" style="height:9px;padding:0;font-size:9px;line-height:9px;text-align:left;background:transparent;white-space:nowrap;"><span style="display:inline-block;padding:0 1px;border-top:1px solid #ebeae4;border-bottom:1px solid #d7e3e3;color:#f2c597;font-size:9px;line-height:9px;vertical-align:middle;">⊡</span></td></tr>',
         '          </tbody>',
         '        </table>',
         '      </td>',
-        '',
         '    </tr>',
-        '',
-        '    <!-- bottom pair of registration marks pinned directly above the cross line -->',
         '    <tr>',
-        '      <td width="8" valign="bottom" align="right" style="width:8px;padding:0 0 6px 0;font-size:9px;line-height:9px;text-align:right;background:transparent;white-space:nowrap;">',
-        '        <span style="display:inline-block;padding:0 1px;border-top:1px solid #ebeae4;border-bottom:1px solid #d7e3e3;color:#f2c597;font-size:9px;line-height:9px;vertical-align:middle;">⊡</span>',
-        '      </td>',
-        '      <td width="8" valign="bottom" align="left" style="width:8px;padding:0 0 6px 0;font-size:9px;line-height:9px;text-align:left;background:transparent;white-space:nowrap;">',
-        '        <span style="display:inline-block;padding:0 1px;border-top:1px solid #ebeae4;border-bottom:1px solid #d7e3e3;color:#f2c597;font-size:9px;line-height:9px;vertical-align:middle;">⊡</span>',
-        '      </td>',
+        '      <td width="8" valign="bottom" align="right" style="width:8px;padding:0 0 6px 0;font-size:9px;line-height:9px;text-align:right;background:transparent;white-space:nowrap;"><span style="display:inline-block;padding:0 1px;border-top:1px solid #ebeae4;border-bottom:1px solid #d7e3e3;color:#f2c597;font-size:9px;line-height:9px;vertical-align:middle;">⊡</span></td>',
+        '      <td width="8" valign="bottom" align="left" style="width:8px;padding:0 0 6px 0;font-size:9px;line-height:9px;text-align:left;background:transparent;white-space:nowrap;"><span style="display:inline-block;padding:0 1px;border-top:1px solid #ebeae4;border-bottom:1px solid #d7e3e3;color:#f2c597;font-size:9px;line-height:9px;vertical-align:middle;">⊡</span></td>',
         '    </tr>',
-        '',
-        '    <!-- ================================================================= -->',
-        '    <!-- ================================================================= -->',
-        '    <!-- band 2: two-tone rule and footer lockup (gutters kept open)       -->',
-        '    <!-- ================================================================= -->',
-        '    <!-- ================================================================= -->',
-        '',
         '    <tr>',
-        '',
-        '      <!-- left registration gutter spacer, 8px -->',
         '      <td width="8" valign="top" style="width:8px;padding:0;background:transparent;">&nbsp;</td>',
-        '',
-        '      <!-- footer shell -->',
         '      <td valign="top" bgcolor="#FFFFFF" style="padding:0;border-left:1px solid #ebeae4;border-right:1px solid #ebeae4;border-bottom:1px solid #ebeae4;background-color:#FFFFFF;">',
         '        <table width="100%" border="0" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;">',
         '          <tbody>',
-        '',
-        '            <!-- inset two-tone rule, teal left (#73B9D1) and orange right (#E38328) -->',
+        '            <tr><td colspan="2" style="padding:0 10px;line-height:0;font-size:0;"><table width="100%" border="0" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;"><tbody><tr><td height="2" style="height:2px;line-height:2px;font-size:2px;background-color:#73B9D1;opacity:0.46;">&nbsp;</td><td width="155" height="2" style="width:155px;height:2px;line-height:2px;font-size:2px;background-color:#E38328;opacity:0.46;">&nbsp;</td></tr></tbody></table></td></tr>',
         '            <tr>',
-        '              <td colspan="2" style="padding:0 10px;line-height:0;font-size:0;">',
-        '                <table width="100%" border="0" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;">',
-        '                  <tbody>',
-        '                    <tr>',
-        '                      <td height="2" style="height:2px;line-height:2px;font-size:2px;background-color:#73B9D1;opacity:0.46;">&nbsp;</td>',
-        '                      <td width="155" height="2" style="width:155px;height:2px;line-height:2px;font-size:2px;background-color:#E38328;opacity:0.46;">&nbsp;</td>',
-        '                    </tr>',
-        '                  </tbody>',
-        '                </table>',
-        '              </td>',
-        '            </tr>',
-        '',
-        '            <tr>',
-        '',
-        '              <!-- left wing: cypher, contact pairs, metadata lines -->',
         '              <td valign="middle" style="padding:6px 8px 6px 8px;">',
-        '                <table width="100%" border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;">',
-        '                  <tbody>',
-        '                    <tr>',
-        '                      <td width="48" rowspan="2" valign="middle" style="width:48px;padding:6px 10px 0 4px;">',
-        '                        <img src="' + cypherUrl + '" alt="et Cyphergram" width="48" style="display:block;width:48px;height:auto;border:0;opacity:0.86;">',
-        '                      </td>',
-        '                      <td valign="top" style="padding:0 0 2px 0;font-size:10px;line-height:1.35;">',
-        '',
-        '                        <!-- contact pair 1 -->',
-        '                        <div style="display:inline-block;vertical-align:top;margin:0 12px 0 0;padding:0 6px 2px 10px;white-space:nowrap;">',
-        '                          <div><span style="color:#9e9588;">T</span><span style="color:#8c8275;">h</span><span style="color:#786f64;">a</span><span style="color:#665e55;">n</span><span style="color:#544e46;">k</span><span style="color:#44403a;">s</span><span style="color:#36332f;">,</span> <span style="color:#242321;">E</span><span style="color:#1d1d1d;">ric</span></div>',
-        '                          <div><span style="color:#9ebec0;">E</span><span style="color:#84aeb0;">r</span><span style="color:#6b9b9d;">i</span><span style="color:#57888a;">c</span> <span style="color:#4A7B7C;">T</span><span style="color:#3d6b6c;">r</span><span style="color:#335d5e;">uels</span><span style="color:#3d6b6c;">o</span><span style="color:#4A7B7C;">n</span></div>',
-        '                        </div>',
-        '',
-        '                        <!-- contact pair 2 -->',
-        '                        <div style="display:inline-block;vertical-align:top;padding:0 0 2px 0;font-size:9px;line-height:1.45;white-space:nowrap;">',
-        '                          <div><a href="mailto:etruelson@gmail.com" style="text-decoration:none;border-bottom:1px dotted #4A7B7C;"><span style="color:#5b8d8e;">e</span><span style="color:#4A7B7C;">truels</span><span style="color:#5b8d8e;">on</span><span style="color:#4A7B7C;">@</span><span style="color:#6b9b9d;">gmail</span><span style="color:#84aeb0;">.c</span><span style="color:#9ebec0;">om</span></a></div>',
-        '                          <div><a href="tel:+15039604647" style="text-decoration:none;color:#E38328;border-bottom:1px dotted #E38328;"><span style="color:#eca055;font-size:8.5px;">№ </span><span style="color:#cd7930;">5</span><span style="color:#E38328;">0</span><span style="color:#C86812;">3</span><span style="color:#E38328;">-</span><span style="color:#C86812;">960</span><span style="color:#E38328;">-464</span><span style="color:#eca055;">7</span></a></div>',
-        '                        </div>',
-        '',
-        '                      </td>',
-        '                    </tr>',
-        '                    <tr>',
-        '',
-        '                      <!-- left bottom metadata strip -->',
-        '                      <td colspan="2" valign="middle" style="padding:1px 0 0 10px;font-size:8.5px;line-height:1.25;color:#7d7870;">',
-        '                        <div style="white-space:nowrap;">',
-        '                          <span><span style="color:#9ebec0;">S</span><span style="color:#7cacad;">i</span><span style="color:#5e8e8f;">n</span><span style="color:#457576;">c</span><span style="color:#5e8e8f;">e</span> <span style="color:#518b8c;">1</span><span style="color:#6ca4a5;">9</span><span style="color:#6b9b9d;">6</span><span style="color:#79a8a9;">6</span> <span style="color:#c4b299;font-size:7px;padding:0 2px;">✦</span></span>',
-        '                          <span><span style="color:#eca055;">h</span><span style="color:#e7913d;">e</span><span style="color:#eca055;"> ⁄ </span><span style="color:#eca055;">h</span><span style="color:#e7913d;">i</span><span style="color:#e7913d;">m</span> <span style="color:#c4b299;font-size:7px;padding:0 2px;">✦</span></span>',
-        '                          <span><span style="color:#9ebec0;">T</span><span style="color:#7aa7a8;">h</span><span style="color:#5b8d8e;">e</span> <span style="color:#6b9b9d;">M</span><span style="color:#4A7B7C;">o</span><span style="color:#427879;">unta</span><span style="color:#5b8d8e;">i</span><span style="color:#5b8d8e;">n</span> <span style="color:#528e8f;">T</span><span style="color:#6b9b9d;">abor</span> <span style="color:#c4b299;font-size:7px;padding:0 2px;">✦</span></span>',
-        '                          <span><span style="color:#d6761b;">P</span><span style="color:#d6761b;">o</span><span style="color:#E38328;">r</span><span style="color:#e7913d;">t</span><span style="color:#eca055;">l</span><span style="color:#e7913d;">a</span><span style="color:#E38328;">n</span><span style="color:#d6761b;">d</span><span style="color:#C86812;">,</span> <span style="color:#E38328;">O</span><span style="color:#eca055;">R</span></span>',
-        '                        </div>',
-        '                        <div style="font-family:\'Arial Narrow\',Arial,Helvetica,sans-serif;font-size:8px;color:#B5AFA6;padding-top:1px;">Mr. Truelson’s Wardrobe Furnished by Botany 500</div>',
-        '                      </td>',
-        '                    </tr>',
-        '                  </tbody>',
-        '                </table>',
+        '                <table width="100%" border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse;width:100%;"><tbody>',
+        '                  <tr>',
+        '                    <td width="48" rowspan="2" valign="middle" style="width:48px;padding:6px 10px 0 4px;"><img src="' + cypherUrl + '" alt="et Cyphergram" width="48" style="display:block;width:48px;height:auto;border:0;opacity:0.86;"></td>',
+        '                    <td valign="top" style="padding:0 0 2px 0;font-size:10px;line-height:1.35;">',
+        '                      <div style="display:inline-block;vertical-align:top;margin:0 12px 0 0;padding:0 6px 2px 10px;white-space:nowrap;"><div><span style="color:#9e9588;">T</span><span style="color:#8c8275;">h</span><span style="color:#786f64;">a</span><span style="color:#665e55;">n</span><span style="color:#544e46;">k</span><span style="color:#44403a;">s</span><span style="color:#36332f;">,</span> <span style="color:#242321;">E</span><span style="color:#1d1d1d;">ric</span></div><div><span style="color:#9ebec0;">E</span><span style="color:#84aeb0;">r</span><span style="color:#6b9b9d;">i</span><span style="color:#57888a;">c</span> <span style="color:#4A7B7C;">T</span><span style="color:#3d6b6c;">r</span><span style="color:#335d5e;">uels</span><span style="color:#3d6b6c;">o</span><span style="color:#4A7B7C;">n</span></div></div>',
+        '                      <div style="display:inline-block;vertical-align:top;padding:0 0 2px 0;font-size:9px;line-height:1.45;white-space:nowrap;"><div><a href="mailto:etruelson@gmail.com" style="text-decoration:none;border-bottom:1px dotted #4A7B7C;"><span style="color:#5b8d8e;">e</span><span style="color:#4A7B7C;">truels</span><span style="color:#5b8d8e;">on</span><span style="color:#4A7B7C;">@</span><span style="color:#6b9b9d;">gmail</span><span style="color:#84aeb0;">.c</span><span style="color:#9ebec0;">om</span></a></div><div><a href="tel:+15039604647" style="text-decoration:none;color:#E38328;border-bottom:1px dotted #E38328;"><span style="color:#eca055;font-size:8.5px;">№ </span><span style="color:#cd7930;">5</span><span style="color:#E38328;">0</span><span style="color:#C86812;">3</span><span style="color:#E38328;">-</span><span style="color:#C86812;">960</span><span style="color:#E38328;">-464</span><span style="color:#eca055;">7</span></a></div></div>',
+        '                    </td>',
+        '                  </tr>',
+        '                  <tr><td colspan="2" valign="middle" style="padding:1px 0 0 10px;font-size:8.5px;line-height:1.25;color:#7d7870;"><div style="white-space:nowrap;"><span><span style="color:#9ebec0;">S</span><span style="color:#7cacad;">i</span><span style="color:#5e8e8f;">n</span><span style="color:#457576;">c</span><span style="color:#5e8e8f;">e</span> <span style="color:#518b8c;">1</span><span style="color:#6ca4a5;">9</span><span style="color:#6b9b9d;">6</span><span style="color:#79a8a9;">6</span> <span style="color:#c4b299;font-size:7px;padding:0 2px;">✦</span></span><span><span style="color:#eca055;">h</span><span style="color:#e7913d;">e</span><span style="color:#eca055;"> ⁄ </span><span style="color:#eca055;">h</span><span style="color:#e7913d;">i</span><span style="color:#e7913d;">m</span> <span style="color:#c4b299;font-size:7px;padding:0 2px;">✦</span></span><span><span style="color:#9ebec0;">T</span><span style="color:#7aa7a8;">h</span><span style="color:#5b8d8e;">e</span> <span style="color:#6b9b9d;">M</span><span style="color:#4A7B7C;">o</span><span style="color:#427879;">unta</span><span style="color:#5b8d8e;">i</span><span style="color:#5b8d8e;">n</span> <span style="color:#528e8f;">T</span><span style="color:#6b9b9d;">abor</span> <span style="color:#c4b299;font-size:7px;padding:0 2px;">✦</span></span><span><span style="color:#d6761b;">P</span><span style="color:#d6761b;">o</span><span style="color:#E38328;">r</span><span style="color:#e7913d;">t</span><span style="color:#eca055;">l</span><span style="color:#e7913d;">a</span><span style="color:#E38328;">n</span><span style="color:#d6761b;">d</span><span style="color:#C86812;">,</span> <span style="color:#E38328;">O</span><span style="color:#eca055;">R</span></span></div><div style="font-family:\'Arial Narrow\',Arial,Helvetica,sans-serif;font-size:8px;color:#B5AFA6;padding-top:1px;">Mr. Truelson’s Wardrobe Furnished by Botany 500</div></td></tr>',
+        '                </tbody></table>',
         '              </td>',
-        '',
-        '              <!-- right wing: badge, 155px -->',
-        '              <td width="165" valign="top" align="right" style="width:165px;padding:0 10px 0 0;margin:0;line-height:0;font-size:0;">',
-        '                <img src="' + sealUrl + '" alt="Id Ipsum — Just This" width="155" style="width:155px;height:auto;display:block;border:0px dashed #E38328;margin:0;margin-right:-5px;opacity:0.98;">',
-        '              </td>',
-        '',
+        '              <td width="165" valign="top" align="right" style="width:165px;padding:0 10px 0 0;margin:0;line-height:0;font-size:0;"><img src="' + sealUrl + '" alt="Id Ipsum — Just This" width="155" style="width:155px;height:auto;display:block;border:0px dashed #E38328;margin:0;margin-right:-5px;opacity:0.98;"></td>',
         '            </tr>',
         '          </tbody>',
         '        </table>',
         '      </td>',
-        '',
-        '      <!-- right registration gutter spacer, 8px -->',
         '      <td width="8" valign="top" style="width:8px;padding:0;background:transparent;">&nbsp;</td>',
-        '',
         '    </tr>',
-        '',
         '  </tbody>',
         '</table>',
         '</div>',
@@ -1841,11 +696,11 @@
 
       dims.textContent = "Loading dimensions...";
       img.referrerPolicy = "no-referrer";
-      img.onload = function() {
+      img.onload = function () {
         dims.textContent = "Natural size: " + img.naturalWidth + " × " + img.naturalHeight + " px" +
           (asset.isStamp ? " (renders at 148px wide in letterhead)" : "");
       };
-      img.onerror = function() {
+      img.onerror = function () {
         dims.textContent = "Failed to load image from GitHub raw URL";
       };
       img.src = asset.url;
@@ -1905,6 +760,6 @@
 
     render();
   </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"6d74f75f4719458fafc7f7db12fcd205","r":1,"spa":2}' crossorigin="anonymous"></script>
 </body>
+
 </html>

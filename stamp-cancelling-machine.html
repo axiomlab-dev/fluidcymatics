@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Postmarker!</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-studio: #1a1a1a;
+      --bg-card: #242424;
+      --bg-card-hover: #2c2c2c;
+      --border-subtle: #353535;
+      --accent-teal: #4a7c7e;
+      --accent-teal-hover: #589194;
+      --accent-amber: #c87a2e;
+      --accent-amber-hover: #dc8a38;
+    }
+
+    body {
+      background-color: var(--bg-studio);
+      color: #e8e4dc;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .font-serif-vintage {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    .font-mono-postal {
+      font-family: 'Courier Prime', ui-monospace, SFMono-Regular, monospace;
+    }
+
+    .checkerboard {
+      background-color: #f3f1ed;
+      background-image:
+        linear-gradient(45deg, #e2dfd9 25%, transparent 25%),
+        linear-gradient(-45deg, #e2dfd9 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e2dfd9 75%),
+        linear-gradient(-45deg, transparent 75%, #e2dfd9 75%);
+      background-size: 16px 16px;
+      background-position: 0 0, 0 8px, 8px -8px, -8px 0px;
+    }
+
+    .clean-capture-bg {
+      background-color: #ffffff;
+      background-image: none;
+    }
+
+    .checkerboard-sm {
+      background-color: #f3f1ed;
+      background-image:
+        linear-gradient(45deg, #e2dfd9 25%, transparent 25%),
+        linear-gradient(-45deg, #e2dfd9 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #e2dfd9 75%),
+        linear-gradient(-45deg, transparent 75%, #e2dfd9 75%);
+      background-size: 10px 10px;
+      background-position: 0 0, 0 5px, 5px -5px, -5px 0px;
+    }
+
+    @keyframes stampThump {
+      0% {
+        transform: translate(-50%, -50%) scale(1.42) rotate(var(--stamp-rot, 0deg));
+        opacity: 0;
+        filter: blur(2px);
+      }
+      45% {
+        transform: translate(-50%, -50%) scale(0.95) rotate(var(--stamp-rot, 0deg));
+        opacity: 1;
+        filter: blur(0px);
+      }
+      70% {
+        transform: translate(-50%, -50%) scale(1.02) rotate(var(--stamp-rot, 0deg));
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1) rotate(var(--stamp-rot, 0deg));
+        opacity: var(--stamp-opacity, 0.78);
+      }
+    }
+
+    .animate-thump {
+      animation: stampThump 0.28s cubic-bezier(0.2, 0.85, 0.3, 1.1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-[#4a7c7e] selection:text-white">
+
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-[#2c2c2c] border border-[#4a7c7e] text-[#e8e4dc] px-4 py-2.5 rounded-xl shadow-2xl text-sm flex items-center gap-2">
+    <span class="w-2 h-2 rounded-full bg-[#4a7c7e]"></span>
+    <span id="toast-text">Done</span>
+  </div>
+
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6">
+
+    <header class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#353535] pb-5">
+      <div>
+        <div class="flex items-center gap-2 text-xs tracking-[0.16em] text-[#c87a2e] font-semibold mb-1">
+          <span>Portland, Oregon</span>
+          <span class="text-[#555]">•</span>
+          <span>Digital Stamp Automat</span>
+        </div>
+        <h1 class="font-serif-vintage text-2xl sm:text-3xl font-bold text-[#f3efe7] tracking-tight">
+          Postmark Cancellation Studio
+        </h1>
+        <p class="text-sm text-[#a8a298] mt-1 max-w-2xl">
+          Pick a stamp, click your mark and corner, nudge with buttons, then download a single flattened PNG.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+        <button id="toggle-clean-capture-btn" class="px-3.5 py-2 rounded-lg text-xs font-medium bg-[#242424] hover:bg-[#2f2f2f] border border-[#3d3d3d] text-[#d6d1c8] transition flex items-center gap-2">
+          <span id="clean-capture-dot" class="w-2 h-2 rounded-full bg-[#555]"></span>
+          Clean Capture
+        </button>
+        <button id="toggle-guides-btn" class="px-3.5 py-2 rounded-lg text-xs font-medium bg-[#242424] hover:bg-[#2f2f2f] border border-[#3d3d3d] text-[#d6d1c8] transition flex items-center gap-2">
+          <span id="guide-dot" class="w-2 h-2 rounded-full bg-[#4a7c7e]"></span>
+          Safe-Zone Guides
+        </button>
+        <button id="stamp-it-btn" class="px-4 py-2 rounded-lg text-sm font-semibold bg-[#c87a2e] hover:bg-[#dc8a38] text-[#141414] shadow-lg shadow-black/30 transition active:scale-[0.98] flex items-center gap-2">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M5 20h14M6 16h12v-3a2 2 0 0 0-2-2h-1.5V7a2.5 2.5 0 0 0-5 0v4H8a2 2 0 0 0-2 2v3Z"/>
+          </svg>
+          <span id="stamp-btn-label">Stamp It!</span>
+        </button>
+      </div>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <section class="lg:col-span-7 space-y-4">
+        <div class="bg-[#242424] border border-[#353535] rounded-2xl p-4 sm:p-6 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-2.5">
+              <span id="stage-num" class="font-mono-postal text-xs font-bold px-2 py-0.5 rounded bg-[#1a1a1a] border border-[#3a3a3a] text-[#c87a2e]">#01</span>
+              <h2 id="stage-title" class="font-serif-vintage text-lg text-[#f3efe7]">All things flow.</h2>
+              <span id="stage-denom" class="text-xs text-[#9e988e] font-mono-postal">5d</span>
+            </div>
+
+            <div id="fit-badge" class="text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-950/70 text-emerald-300 border border-emerald-700/50 flex items-center gap-1.5">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+              <span id="fit-badge-text">Fits inside stamp bounds</span>
+            </div>
+          </div>
+
+          <div id="stage-backdrop" class="checkerboard rounded-xl p-6 sm:p-10 flex items-center justify-center relative overflow-hidden min-h-[360px] sm:min-h-[420px] border border-[#3a3a3a] transition-colors duration-200">
+            <div id="white-square-box" class="relative inline-flex items-center justify-center transition-all duration-200 max-w-full">
+              <div id="guide-outer" class="absolute inset-0 border-2 border-dashed border-[#4a7c7e]/70 pointer-events-none z-20 transition-opacity duration-200">
+                <span class="absolute -top-5 left-0 text-[10px] font-mono-postal tracking-wider text-[#2d5759] bg-white/90 px-1.5 py-0.5 rounded shadow-sm whitespace-nowrap">Native Stamp Bounds</span>
+              </div>
+
+              <div id="guide-inner" class="absolute border border-dashed border-[#c87a2e]/70 pointer-events-none z-20 transition-opacity duration-200" style="inset: 0;">
+                <span class="absolute -bottom-5 right-0 text-[10px] font-mono-postal tracking-wider text-[#9c5b1b] bg-white/90 px-1.5 py-0.5 rounded shadow-sm whitespace-nowrap">Stamp Edge</span>
+              </div>
+
+              <div id="stage-stamp-art" class="w-full h-full flex items-center justify-center relative z-10 select-none"></div>
+
+              <div id="postmark-stage-layer" class="absolute inset-0 z-30 pointer-events-none overflow-visible">
+                <div id="postmark-wrapper" class="absolute transition-all duration-150" style="left: 84%; top: 19%; transform: translate(-50%, -50%) rotate(-5deg); opacity: 0.78;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[#9e988e]">
+            <span id="stage-filename" class="font-mono-postal text-[#b5afa5]">01all-things-flow.png</span>
+            <div class="flex items-center gap-3">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
+                <input id="toggle-clip-preview" type="checkbox" class="rounded accent-[#4a7c7e]" />
+                <span>Clip at stamp edge</span>
+              </label>
+              <button id="toggle-used-stage" class="text-[#c87a2e] hover:text-[#e3984a] font-medium transition">
+                Unmark Used
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[#242424] border border-[#353535] rounded-2xl p-4 sm:p-5 shadow-xl space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-semibold text-[#f3efe7]">Save Flattened PNG</h3>
+              <p class="text-xs text-[#9e988e]">Exports at the stamp’s native pixel size with transparent background so overhanging ink floats cleanly.</p>
+            </div>
+            <button id="download-png-btn" type="button" class="px-4 py-2.5 rounded-lg text-xs font-semibold bg-[#4a7c7e] hover:bg-[#589194] text-white shadow transition active:scale-[0.98] shrink-0">
+              Download Flattened PNG
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-1 border-t border-[#323232]">
+            <label for="input-prefix" class="text-[11px] text-[#9e988e]">Filename prefix</label>
+            <input id="input-prefix" type="text" value="fc-btx-" maxlength="24" class="w-36 bg-[#181818] border border-[#3a3a3a] focus:border-[#4a7c7e] outline-none rounded-lg px-2.5 py-1.5 text-xs font-mono-postal text-[#f3efe7]" />
+            <span class="text-[11px] text-[#8d877e]">Output:</span>
+            <span id="output-filename-preview" class="text-[11px] font-mono-postal text-[#c87a2e]">fc-btx-01all-things-flow.png</span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="lg:col-span-5 space-y-4">
+
+        <div class="bg-[#242424] border border-[#353535] rounded-2xl p-4 sm:p-5 space-y-3 shadow-xl">
+          <h3 class="text-xs font-semibold tracking-[0.12em] uppercase text-[#b5afa5]">1. Cancellation Mark Style</h3>
+          <div id="style-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </div>
+
+        <div class="bg-[#242424] border border-[#353535] rounded-2xl p-4 sm:p-5 space-y-3 shadow-xl">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-semibold tracking-[0.12em] uppercase text-[#b5afa5]">2. Placement Preset</h3>
+            <span id="coords-readout" class="font-mono-postal text-[11px] text-[#8d877e]">84% , 19%</span>
+          </div>
+          <div id="placement-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+
+          <div class="pt-2 border-t border-[#323232] space-y-2">
+            <div class="flex items-center justify-between text-[11px] text-[#9e988e]">
+              <span>Precision Nudge Buttons</span>
+              <button id="nudge-reset-btn" type="button" class="text-[#c87a2e] hover:text-[#e3984a] font-medium transition">
+                Reset Preset
+              </button>
+            </div>
+            <div class="grid grid-cols-5 gap-1.5 text-[11px] font-mono-postal">
+              <button type="button" data-nudge-x="-5" class="py-1.5 rounded-lg bg-[#181818] hover:bg-[#2c2c2c] border border-[#383838] text-[#d6d1c8] transition">X −5%</button>
+              <button type="button" data-nudge-x="-1" class="py-1.5 rounded-lg bg-[#181818] hover:bg-[#2c2c2c] border border-[#383838] text-[#d6d1c8] transition">X −1%</button>
+              <button type="button" data-nudge-x="1" class="py-1.5 rounded-lg bg-[#181818] hover:bg-[#2c2c2c] border border-[#383838] text-[#d6d1c8] transition">X +1%</button>
+              <button type="button" data-nudge-x="5" class="py-1.5 rounded-lg bg-[#181818] hover:bg-[#2c2c2c] border border-[#383838] text-[#d6d1c8] transition">X +5%</button>
+              <span class="flex items-center justify-center text-[#8d877e]">Horiz</span>
+            </div>
+            <div class="grid grid-cols-5 gap-1.5 text-[11px] font-mono-postal">
+              <button type="button" data-nudge-y="-5" class="py-1.5 rounded-lg bg-[#181818] hover:bg-[#2c2c2c] border border-[#383838] text-[#d6d1c8] transition">Y −5%</button>
+              <button type="button" data-nudge-y="-1" class="py-1.5 rounded-lg bg-[#181818] hover:bg-[#2c2c2c] border border-[#383838] text-[#d6d1c8] transition">Y −1%</button>
+              <button type="button" data-nudge-y="1" class="py-1.5 rounded-lg bg-[#181818] hover:bg-[#2c2c2c] border border-[#383838] text-[#d6d1c8] transition">Y +1%</button>
+              <button type="button" data-nudge-y="5" class="py-1.5 rounded-lg bg-[#181818] hover:bg-[#2c2c2c] border border-[#383838] text-[#d6d1c8] transition">Y +5%</button>
+              <span class="flex items-center justify-center text-[#8d877e]">Vert</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[#242424] border border-[#353535] rounded-2xl p-4 sm:p-5 space-y-3 shadow-xl">
+          <h3 class="text-xs font-semibold tracking-[0.12em] uppercase text-[#b5afa5]">3. Ink &amp; Impression</h3>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[#d6d1c8]">Scale / Size</span>
+              <span id="val-scale" class="font-mono-postal text-[#c87a2e]">28%</span>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5 text-[11px] font-mono-postal">
+              <button type="button" data-scale-delta="-5" class="py-1.5 rounded-lg bg-[#181818] hover:bg-[#2c2c2c] border border-[#383838] text-[#d6d1c8] transition">−5%</button>
+              <button type="button" data-scale-delta="-1" class="py-1.5 rounded-lg bg-[#181818] hover:bg-[#2c2c2c] border border-[#383838] text-[#d6d1c8] transition">−1%</button>
+              <button type="button" data-scale-delta="1" class="py-1.5 rounded-lg bg-[#181818] hover:bg-[#2c2c2c] border border-[#383838] text-[#d6d1c8] transition">+1%</button>
+              <button type="button" data-scale-delta="5" class="py-1.5 rounded-lg bg-[#181818] hover:bg-[#2c2c2c] border border-[#383838] text-[#d6d1c8] transition">+5%</button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[#d6d1c8]">Rotation / Angle</span>
+              <span id="val-rotate" class="font-mono-postal text-[#c87a2e]">-5°</span>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5 text-[11px] font-mono-postal">
+              <button type="button" data-rot-delta="-5" class="py-1.5 rounded-lg bg-[#181818] hover:bg-[#2c2c2c] border border-[#383838] text-[#d6d1c8] transition">−5°</button>
+              <button type="button" data-rot-delta="-1" class="py-1.5 rounded-lg bg-[#181818] hover:bg-[#2c2c2c] border border-[#383838] text-[#d6d1c8] transition">−1°</button>
+              <button type="button" data-rot-delta="1" class="py-1.5 rounded-lg bg-[#181818] hover:bg-[#2c2c2c] border border-[#383838] text-[#d6d1c8] transition">+1°</button>
+              <button type="button" data-rot-delta="5" class="py-1.5 rounded-lg bg-[#181818] hover:bg-[#2c2c2c] border border-[#383838] text-[#d6d1c8] transition">+5°</button>
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-xs">
+              <span class="text-[#d6d1c8]">Opacity / Ink Fading</span>
+              <span id="val-opacity" class="font-mono-postal text-[#c87a2e]">78%</span>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5 text-[11px] font-mono-postal">
+              <button type="button" data-op-delta="-10" class="py-1.5 rounded-lg bg-[#181818] hover:bg-[#2c2c2c] border border-[#383838] text-[#d6d1c8] transition">−10%</button>
+              <button type="button" data-op-delta="-5" class="py-1.5 rounded-lg bg-[#181818] hover:bg-[#2c2c2c] border border-[#383838] text-[#d6d1c8] transition">−5%</button>
+              <button type="button" data-op-delta="5" class="py-1.5 rounded-lg bg-[#181818] hover:bg-[#2c2c2c] border border-[#383838] text-[#d6d1c8] transition">+5%</button>
+              <button type="button" data-op-delta="10" class="py-1.5 rounded-lg bg-[#181818] hover:bg-[#2c2c2c] border border-[#383838] text-[#d6d1c8] transition">+10%</button>
+            </div>
+          </div>
+
+          <div class="space-y-2 pt-1">
+            <div class="text-xs text-[#d6d1c8]">Ink Color</div>
+            <div id="color-swatches" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div class="pt-1 flex items-center justify-between border-t border-[#323232]">
+            <label for="toggle-distress" class="text-xs text-[#d6d1c8] cursor-pointer pt-2">
+              Distressed rubber-stamp texture
+            </label>
+            <input id="toggle-distress" type="checkbox" checked class="w-4 h-4 accent-[#c87a2e] mt-2 cursor-pointer" />
+          </div>
+        </div>
+
+        <div class="bg-[#242424] border border-[#353535] rounded-2xl p-4 sm:p-5 space-y-3 shadow-xl">
+          <h3 class="text-xs font-semibold tracking-[0.12em] uppercase text-[#b5afa5]">4. Postmark Text</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="input-city" class="block text-[11px] text-[#9e988e] mb-1">City / Top Arc</label>
+              <input id="input-city" type="text" value="Fro" maxlength="18" class="w-full bg-[#181818] border border-[#3a3a3a] focus:border-[#4a7c7e] outline-none rounded-lg px-3 py-1.5 text-xs font-mono-postal text-[#f3efe7]" />
+            </div>
+            <div>
+              <label for="input-date" class="block text-[11px] text-[#9e988e] mb-1">Date / Center Line</label>
+              <input id="input-date" type="text" value="MAY 68" maxlength="14" class="w-full bg-[#181818] border border-[#3a3a3a] focus:border-[#4a7c7e] outline-none rounded-lg px-3 py-1.5 text-xs font-mono-postal text-[#f3efe7]" />
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 pt-0.5">
+            <button data-date-preset="MAY 68" class="px-2 py-1 rounded bg-[#181818] hover:bg-[#2d2d2d] border border-[#383838] text-[10px] font-mono-postal text-[#c8c2b8] transition">MAY 68</button>
+            <button data-date-preset="DEC 01" class="px-2 py-1 rounded bg-[#181818] hover:bg-[#2d2d2d] border border-[#383838] text-[10px] font-mono-postal text-[#c8c2b8] transition">DEC 01</button>
+            <button data-date-preset="NOV 09" class="px-2 py-1 rounded bg-[#181818] hover:bg-[#2d2d2d] border border-[#383838] text-[10px] font-mono-postal text-[#c8c2b8] transition">NOV 09</button>
+            <button data-date-preset="MR 11" class="px-2 py-1 rounded bg-[#181818] hover:bg-[#2d2d2d] border border-[#383838] text-[10px] font-mono-postal text-[#c8c2b8] transition">MR 11</button>
+            <button data-date-preset="1955" class="px-2 py-1 rounded bg-[#181818] hover:bg-[#2d2d2d] border border-[#383838] text-[10px] font-mono-postal text-[#c8c2b8] transition">1955</button>
+            <button data-date-preset="1989" class="px-2 py-1 rounded bg-[#181818] hover:bg-[#2d2d2d] border border-[#383838] text-[10px] font-mono-postal text-[#c8c2b8] transition">1989</button>
+          </div>
+          <div>
+            <label for="input-num" class="block text-[11px] text-[#9e988e] mb-1">Cancellation Code (Registered / Boxed / Ring)</label>
+            <input id="input-num" type="text" value="866" maxlength="6" class="w-32 bg-[#181818] border border-[#3a3a3a] focus:border-[#4a7c7e] outline-none rounded-lg px-3 py-1.5 text-xs font-mono-postal text-[#f3efe7]" />
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section class="bg-[#242424] border border-[#353535] rounded-2xl p-4 sm:p-5 shadow-xl space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-sm font-semibold text-[#f3efe7]">Digital Stamp Automat — Sheet (#01–#30)</h2>
+          <p class="text-xs text-[#9e988e]">Click any stamp to load it on the stage. Toggle “Used” to preview it stamped live.</p>
+        </div>
+        <button id="clear-all-used-btn" class="text-xs text-[#9e988e] hover:text-[#e8e4dc] underline underline-offset-2 transition">
+          Clear all Used marks
+        </button>
+      </div>
+
+      <div id="automat-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+    </section>
+
+  </div>
+
+  <script>
+    const RAW_STAMP_BASE = 'https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/';
+
+    function stampRawUrl(file) {
+      return `${RAW_STAMP_BASE}${file}`;
+    }
+
+    const STAMPS = [
+      { id: 1, code: '#01', file: '01all-things-flow.png', title: 'All things flow.', denom: '5d' },
+      { id: 2, code: '#02', file: '02awareness.png', title: 'Awareness', denom: '3d' },
+      { id: 3, code: '#03', file: '03be-like-water.png', title: 'Be like water.', denom: '1½d' },
+      { id: 4, code: '#04', file: '04be-ungovernable.png', title: 'Be ungovernable', denom: '5d' },
+      { id: 5, code: '#05', file: '05become-nobody.png', title: 'Become nobody.', denom: '5d' },
+      { id: 6, code: '#06', file: '06botany-500.png', title: 'Botany 500', denom: '5d' },
+      { id: 7, code: '#07', file: '07deconstructed.png', title: 'Deconstructed', denom: '⅜d' },
+      { id: 8, code: '#08', file: '08ego-is-veil-become-nobody.png', title: 'The ego is veil.', denom: '1½d' },
+      { id: 9, code: '#09', file: '09everything-is-in-flux.png', title: 'Everything is in flux', denom: '' },
+      { id: 10, code: '#10', file: '10good-ol-dirt.png', title: 'Good ol’ dirt', denom: '' },
+      { id: 11, code: '#11', file: '11i-am-that.png', title: 'I am that', denom: '' },
+      { id: 12, code: '#12', file: '12just-as-well.png', title: 'Just as well', denom: '' },
+      { id: 13, code: '#13', file: '13just-as-well2.png', title: 'Just as well 2', denom: '' },
+      { id: 14, code: '#14', file: '14just-so.png', title: 'Just so', denom: '' },
+      { id: 15, code: '#15', file: '15let-go-or-drag.png', title: 'Let go or drag', denom: '' },
+      { id: 16, code: '#16', file: '16music-and-cats.png', title: 'Music and cats', denom: '' },
+      { id: 17, code: '#17', file: '17no-self-no-problem.png', title: 'No self no problem', denom: '' },
+      { id: 18, code: '#18', file: '18nothing-belongs-to-me.png', title: 'Nothing belongs to me', denom: '' },
+      { id: 19, code: '#19', file: '19return-post-mouse.png', title: 'Return post mouse', denom: '' },
+      { id: 20, code: '#20', file: '20return-post-otter.png', title: 'Return post otter', denom: '' },
+      { id: 21, code: '#21', file: '21saw-a-fish-jump.png', title: 'Saw a fish jump', denom: '' },
+      { id: 22, code: '#22', file: '22self-is-an-illusion.png', title: 'Self is an illusion', denom: '' },
+      { id: 23, code: '#23', file: '23sit-quietly-doing-nothing.png', title: 'Sit quietly doing nothing', denom: '' },
+      { id: 24, code: '#24', file: '24slow-is-real.png', title: 'Slow is real', denom: '' },
+      { id: 25, code: '#25', file: '25the-ego-is-veil.png', title: 'The ego is veil', denom: '' },
+      { id: 26, code: '#26', file: '26there-is-no-self.png', title: 'There is no self', denom: '' },
+      { id: 27, code: '#27', file: '27well-ill-be.png', title: 'Well I’ll be', denom: '' },
+      { id: 28, code: '#28', file: '28what-a-day.png', title: 'What a day', denom: '' },
+      { id: 29, code: '#29', file: '29yeah-that-tracks.png', title: 'Yeah that tracks', denom: '' },
+      { id: 30, code: '#30', file: '30yeah-that-tracks2.png', title: 'Yeah that tracks 2', denom: '' }
+    ];
+
+    const POSTMARK_STYLES = [
+      { id: 'registered-r', label: 'Registered R', desc: 'Box + No.', viewW: 184, viewH: 96 },
+      { id: 'post-office-horn', label: 'Post Office Horn', desc: 'Double ring + horn', viewW: 156, viewH: 156 },
+      { id: 'dotted-1818', label: 'Dotted Ring', desc: '3-line vintage', viewW: 146, viewH: 146 },
+      { id: 'boxed-866', label: 'Boxed 866', desc: 'Hand-stamped box', viewW: 156, viewH: 86 },
+      { id: 'circled-t2', label: 'Circled T²', desc: 'Ring + superscript', viewW: 124, viewH: 118 },
+      { id: 'corner-kiss', label: 'Minimal Kiss', desc: 'Tiny corner arc', viewW: 180, viewH: 90 }
+    ];
+
+    const PLACEMENTS = [
+      { id: 'top-right', label: 'Top-Right', x: 84, y: 19, rot: -5 },
+      { id: 'top-left', label: 'Top-Left', x: 22, y: 24, rot: 5 },
+      { id: 'center-left', label: 'Center-Left', x: 18, y: 50, rot: -8 },
+      { id: 'bottom-right', label: 'Bottom-Right', x: 78, y: 76, rot: 4 },
+      { id: 'bottom-left', label: 'Bottom-Left', x: 22, y: 76, rot: -4 },
+      { id: 'upper-edge', label: 'Upper Edge', x: 52, y: 18, rot: -2 },
+      { id: 'side-kiss', label: 'Side Kiss', x: 82, y: 50, rot: 8 }
+    ];
+
+    const INK_COLORS = [
+      { id: 'terracotta', label: 'Terracotta #C3976E', hex: '#C3976E' },
+      { id: 'vermilion', label: 'Vermilion Clay', hex: '#b84d3a' },
+      { id: 'charcoal', label: 'Charcoal Black', hex: '#22211f' },
+      { id: 'sepia', label: 'Faded Sepia', hex: '#634832' },
+      { id: 'navy', label: 'Postal Navy', hex: '#243a54' }
+    ];
+
+    const state = {
+      selectedStampId: 1,
+      usedIds: new Set([1]),
+      style: 'registered-r',
+      placement: 'top-right',
+      x: 84,
+      y: 19,
+      scale: 28,
+      rotate: -5,
+      opacity: 0.78,
+      color: '#C3976E',
+      distressed: true,
+      showGuides: true,
+      cleanCapture: false,
+      clipPreview: false,
+      city: 'Fro',
+      date: 'MAY 68',
+      code: '866',
+      prefix: 'fc-btx-'
+    };
+
+    function escapeXml(str) {
+      return String(str).replace(/[<>&"']/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' }[c]));
+    }
+
+    function createStampImg(stamp) {
+      return `<img src="${stampRawUrl(stamp.file)}" alt="${escapeXml(stamp.title)}" class="w-full h-full object-contain select-none" loading="eager" crossorigin="anonymous" />`;
+    }
+
+    function clamp(val, min, max) {
+      return Math.max(min, Math.min(max, Math.round(val)));
+    }
+
+    function nudgeCoords(dx, dy) {
+      state.x = clamp(state.x + dx, 0, 100);
+      state.y = clamp(state.y + dy, 0, 100);
+      renderStage(false);
+      renderAutomat();
+    }
+
+    function createPostmarkSVG(opts = state, forExport = false) {
+      const color = opts.color;
+      const city = escapeXml(opts.city || 'Fro');
+      const date = escapeXml((opts.date || 'MAY 68').toUpperCase());
+      const code = escapeXml(opts.code || '866');
+      const filterId = forExport ? 'distressed-ink-export' : 'distressed-ink-preview';
+      const filterDefs = opts.distressed ? `
+        <defs>
+          <filter id="${filterId}" x="-10%" y="-10%" width="120%" height="120%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="3" seed="7" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+            <feColorMatrix in="noise" type="matrix"
+              values="0 0 0 0 0
+                      0 0 0 0 0
+                      0 0 0 0 0
+                      0 0 0 1.4 -0.24" result="maskAlpha" />
+            <feComposite in="displaced" in2="maskAlpha" operator="in" />
+          </filter>
+        </defs>` : '';
+      const filterAttr = opts.distressed ? `filter="url(#${filterId})"` : '';
+
+      switch (opts.style) {
+        case 'registered-r':
+          return `
+            <svg viewBox="0 0 184 96" width="184" height="96" xmlns="http://www.w3.org/2000/svg">
+              ${filterDefs}
+              <g fill="none" stroke="${color}" ${filterAttr}>
+                <rect x="10" y="10" width="164" height="64" stroke-width="3.2"/>
+                <line x1="42" y1="10" x2="42" y2="74" stroke-width="2.4"/>
+                <line x1="42" y1="28" x2="174" y2="28" stroke-width="1.8"/>
+                <line x1="42" y1="48" x2="174" y2="48" stroke-width="1.8"/>
+                <line x1="4" y1="84" x2="180" y2="84" stroke-width="2.4" stroke-linecap="round"/>
+                <text x="26" y="57" text-anchor="middle" fill="${color}" stroke="none" font-family="Inter, Arial, sans-serif" font-size="38" font-weight="700">R</text>
+                <text x="108" y="23" text-anchor="middle" fill="${color}" stroke="none" font-family="Courier New, monospace" font-size="9.5" font-weight="700" letter-spacing="0.6">Portland, Oregon</text>
+                <text x="108" y="42" text-anchor="middle" fill="${color}" stroke="none" font-family="Courier New, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8">${city} · ${date}</text>
+                <text x="64" y="67" text-anchor="middle" fill="${color}" stroke="none" font-family="Georgia, serif" font-size="15" font-weight="700">No.</text>
+                <text x="128" y="68" text-anchor="middle" fill="${color}" stroke="none" font-family="Courier New, monospace" font-size="22" font-weight="700" letter-spacing="1.5">${code}</text>
+              </g>
+            </svg>`;
+        case 'post-office-horn':
+          return `
+            <svg viewBox="0 0 156 156" width="156" height="156" xmlns="http://www.w3.org/2000/svg">
+              ${filterDefs}
+              <defs>
+                <path id="po-top-arc" d="M 28 78 A 50 50 0 0 1 128 78" />
+                <path id="po-bot-arc" d="M 26 78 A 52 52 0 0 0 130 78" />
+              </defs>
+              <g fill="none" stroke="${color}" ${filterAttr}>
+                <circle cx="78" cy="78" r="68" stroke-width="3.6" stroke-dasharray="92 8 64 6"/>
+                <circle cx="78" cy="78" r="40" stroke-width="2" stroke-dasharray="58 6 42 5"/>
+                <text fill="${color}" stroke="none" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.8">
+                  <textPath href="#po-top-arc" startOffset="50%" text-anchor="middle">Post Office</textPath>
+                </text>
+                <text fill="${color}" stroke="none" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" letter-spacing="1.8">
+                  <textPath href="#po-bot-arc" startOffset="50%" text-anchor="middle">Post Office</textPath>
+                </text>
+                <text x="27" y="83" text-anchor="middle" fill="${color}" stroke="none" font-family="Georgia, serif" font-size="18" font-weight="700">*</text>
+                <text x="129" y="83" text-anchor="middle" fill="${color}" stroke="none" font-family="Georgia, serif" font-size="18" font-weight="700">*</text>
+                <path d="M54 79 C58 92, 86 92, 92 78 C95 72, 101 69, 107 69 L104 82 C98 81, 94 79, 91 77" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="74" cy="78" r="10.5" stroke-width="3.8"/>
+              </g>
+            </svg>`;
+        case 'dotted-1818':
+          return `
+            <svg viewBox="0 0 146 146" width="146" height="146" xmlns="http://www.w3.org/2000/svg">
+              ${filterDefs}
+              <g fill="none" stroke="${color}" stroke-linecap="round" ${filterAttr}>
+                <circle cx="73" cy="73" r="61" stroke-width="5.2" stroke-dasharray="1 10.5"/>
+                <text x="73" y="45" text-anchor="middle" fill="${color}" stroke="none" font-family="Georgia, serif" font-size="25" font-weight="700" letter-spacing="2.5">${city}</text>
+                <text x="73" y="79" text-anchor="middle" fill="${color}" stroke="none" font-family="Georgia, serif" font-size="24" font-weight="700" letter-spacing="1.2">${date.slice(0, 7)}</text>
+                <text x="73" y="112" text-anchor="middle" fill="${color}" stroke="none" font-family="Georgia, serif" font-size="27" font-weight="700" letter-spacing="2">${code}</text>
+              </g>
+            </svg>`;
+        case 'boxed-866':
+          return `
+            <svg viewBox="0 0 156 86" width="156" height="86" xmlns="http://www.w3.org/2000/svg">
+              ${filterDefs}
+              <g fill="none" stroke="${color}" stroke-linejoin="miter" stroke-linecap="square" ${filterAttr}>
+                <path d="M12 16 L132 13 L128 70 L11 67 Z" stroke-width="5.2" />
+                <text x="70" y="57" text-anchor="middle" fill="${color}" stroke="none" font-family="Georgia, serif" font-size="48" font-weight="700" letter-spacing="1">${code}</text>
+                <text x="142" y="46" text-anchor="middle" fill="${color}" stroke="none" font-family="Courier New, monospace" font-size="8" font-weight="700" transform="rotate(90 142 46)" letter-spacing="1.5">Uni</text>
+              </g>
+            </svg>`;
+        case 'circled-t2':
+          return `
+            <svg viewBox="0 0 124 118" width="124" height="118" xmlns="http://www.w3.org/2000/svg">
+              ${filterDefs}
+              <g fill="none" stroke="${color}" ${filterAttr}>
+                <circle cx="54" cy="64" r="39" stroke-width="4.2"/>
+                <text x="54" y="84" text-anchor="middle" fill="${color}" stroke="none" font-family="Georgia, serif" font-size="56" font-weight="700">T</text>
+                <text x="101" y="34" text-anchor="middle" fill="${color}" stroke="none" font-family="Inter, Arial, sans-serif" font-size="30" font-weight="700">2</text>
+              </g>
+            </svg>`;
+        case 'corner-kiss':
+        default:
+          return `
+            <svg viewBox="0 0 180 90" width="180" height="90" xmlns="http://www.w3.org/2000/svg">
+              ${filterDefs}
+              <g fill="none" stroke="${color}" stroke-linecap="round" ${filterAttr}>
+                <circle cx="52" cy="45" r="34" stroke-width="2.2" stroke-dasharray="140 80"/>
+                <text x="52" y="42" text-anchor="middle" fill="${color}" stroke="none" font-family="Courier New, monospace" font-size="8.5" font-weight="700">${date}</text>
+                <text x="52" y="54" text-anchor="middle" fill="${color}" stroke="none" font-family="Courier New, monospace" font-size="7" letter-spacing="0.8">${city}</text>
+                <path d="M92 28 Q112 22 132 28 T172 28" stroke-width="1.8"/>
+                <path d="M92 38 Q112 32 132 38 T172 38" stroke-width="1.8"/>
+                <path d="M92 48 Q112 42 132 48 T172 48" stroke-width="1.8"/>
+                <path d="M92 58 Q112 52 132 58 T172 58" stroke-width="1.8"/>
+              </g>
+            </svg>`;
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(showToast._timer);
+      showToast._timer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2400);
+    }
+
+    function getOutputFilename(stamp) {
+      const prefix = (state.prefix || '').trim();
+      return `${prefix}${stamp.file}`;
+    }
+
+    async function downloadFlattenedPng() {
+      const stamp = STAMPS.find(s => s.id === state.selectedStampId);
+      const styleMeta = POSTMARK_STYLES.find(s => s.id === state.style) || POSTMARK_STYLES[0];
+
+      try {
+        const stampImg = await new Promise((resolve, reject) => {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => resolve(img);
+          img.onerror = () => reject(new Error('Could not load stamp image for export.'));
+          img.src = stampRawUrl(stamp.file);
+        });
+
+        const outW = stampImg.naturalWidth;
+        const outH = stampImg.naturalHeight;
+
+        const canvas = document.createElement('canvas');
+        canvas.width = outW;
+        canvas.height = outH;
+        const ctx = canvas.getContext('2d');
+
+        ctx.drawImage(stampImg, 0, 0, outW, outH);
+
+        const svgMarkup = createPostmarkSVG(state, true).trim();
+        const svgBlob = new Blob([svgMarkup], { type: 'image/svg+xml;charset=utf-8' });
+        const svgUrl = URL.createObjectURL(svgBlob);
+
+        try {
+          const markImg = await new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = () => reject(new Error('Could not render postmark SVG.'));
+            img.src = svgUrl;
+          });
+
+          const cx = (state.x / 100) * outW;
+          const cy = (state.y / 100) * outH;
+          const markW = (state.scale / 100) * outW;
+          const markH = markW * (styleMeta.viewH / styleMeta.viewW);
+
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.rotate((state.rotate * Math.PI) / 180);
+          ctx.globalAlpha = state.opacity;
+          ctx.drawImage(markImg, -markW / 2, -markH / 2, markW, markH);
+          ctx.restore();
+        } finally {
+          URL.revokeObjectURL(svgUrl);
+        }
+
+        canvas.toBlob((blob) => {
+          if (!blob) {
+            showToast('PNG export failed');
+            return;
+          }
+          const a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = getOutputFilename(stamp);
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+          showToast(`Saved ${getOutputFilename(stamp)}`);
+        }, 'image/png');
+      } catch (err) {
+        showToast(err.message || 'Could not export PNG');
+      }
+    }
+
+    function updateSafeZoneReadout() {
+      const half = state.scale / 2;
+      const spills =
+        state.x - half < -2 ||
+        state.x + half > 102 ||
+        state.y - half < -6 ||
+        state.y + half > 106;
+
+      const badge = document.getElementById('fit-badge');
+      const text = document.getElementById('fit-badge-text');
+      if (spills) {
+        badge.className = 'text-xs font-medium px-2.5 py-1 rounded-full bg-amber-950/70 text-amber-300 border border-amber-700/60 flex items-center gap-1.5';
+        text.textContent = 'Slightly over stamp edge';
+      } else {
+        badge.className = 'text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-950/70 text-emerald-300 border border-emerald-700/50 flex items-center gap-1.5';
+        text.textContent = 'Fits inside stamp bounds';
+      }
+    }
+
+    function renderControls() {
+      const styleGrid = document.getElementById('style-grid');
+      styleGrid.innerHTML = POSTMARK_STYLES.map(s => {
+        const active = state.style === s.id;
+        return `
+          <button data-style="${s.id}" class="p-2.5 rounded-xl border text-left transition ${
+            active
+              ? 'bg-[#2d3b3c] border-[#4a7c7e] text-white shadow-inner'
+              : 'bg-[#1b1b1b] border-[#333] hover:border-[#4a4a4a] text-[#c8c2b8]'
+          }">
+            <div class="text-xs font-semibold leading-tight">${s.label}</div>
+            <div class="text-[10px] text-[#8f8980] mt-0.5">${s.desc}</div>
+          </button>`;
+      }).join('');
+
+      styleGrid.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.style = btn.dataset.style;
+          renderAll(true);
+        });
+      });
+
+      const placeGrid = document.getElementById('placement-grid');
+      placeGrid.innerHTML = PLACEMENTS.map(p => {
+        const active = state.placement === p.id;
+        return `
+          <button data-place="${p.id}" class="px-2.5 py-2 rounded-lg border text-xs font-medium transition ${
+            active
+              ? 'bg-[#3d2d1d] border-[#c87a2e] text-[#f5d5b0]'
+              : 'bg-[#1b1b1b] border-[#333] hover:border-[#4a4a4a] text-[#c8c2b8]'
+          }">${p.label}</button>`;
+      }).join('');
+
+      placeGrid.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const p = PLACEMENTS.find(item => item.id === btn.dataset.place);
+          state.placement = p.id;
+          state.x = p.x;
+          state.y = p.y;
+          state.rotate = p.rot;
+          renderAll(true);
+        });
+      });
+
+      const swatches = document.getElementById('color-swatches');
+      swatches.innerHTML = INK_COLORS.map(c => {
+        const active = state.color === c.hex;
+        return `
+          <button data-color="${c.hex}" title="${c.label}" class="px-2.5 py-1.5 rounded-lg border text-[11px] flex items-center gap-1.5 transition ${
+            active ? 'border-[#c87a2e] bg-[#2e2e2e] text-white' : 'border-[#333] bg-[#1a1a1a] text-[#a8a298] hover:border-[#555]'
+          }">
+            <span class="w-3 h-3 rounded-full border border-white/20" style="background:${c.hex}"></span>
+            <span>${c.label.split(' ')[0]}</span>
+          </button>`;
+      }).join('');
+
+      swatches.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.color = btn.dataset.color;
+          renderAll(false);
+        });
+      });
+    }
+
+    function renderStage(animateThump = false) {
+      const stamp = STAMPS.find(s => s.id === state.selectedStampId);
+      const isUsed = state.usedIds.has(stamp.id);
+
+      document.getElementById('stage-num').textContent = stamp.code;
+      document.getElementById('stage-title').textContent = stamp.title;
+      document.getElementById('stage-denom').textContent = stamp.denom;
+      document.getElementById('stage-filename').textContent = stamp.file;
+      document.getElementById('output-filename-preview').textContent = getOutputFilename(stamp);
+      document.getElementById('stage-stamp-art').innerHTML = createStampImg(stamp);
+      document.getElementById('coords-readout').textContent = `${state.x}% , ${state.y}%`;
+      document.getElementById('val-scale').textContent = `${state.scale}%`;
+      document.getElementById('val-rotate').textContent = `${state.rotate}°`;
+      document.getElementById('val-opacity').textContent = `${Math.round(state.opacity * 100)}%`;
+
+      document.getElementById('stamp-btn-label').textContent = isUsed ? 'Re-Stamp It!' : 'Stamp It!';
+      document.getElementById('toggle-used-stage').textContent = isUsed ? 'Unmark Used' : 'Mark as Used';
+
+      const backdrop = document.getElementById('stage-backdrop');
+      const cleanBtn = document.getElementById('toggle-clean-capture-btn');
+      const cleanDot = document.getElementById('clean-capture-dot');
+
+      if (state.cleanCapture) {
+        backdrop.classList.remove('checkerboard', 'border-[#3a3a3a]');
+        backdrop.classList.add('clean-capture-bg', 'border-[#e5e5e5]');
+        cleanBtn.className = 'px-3.5 py-2 rounded-lg text-xs font-medium bg-[#2d3b3c] hover:bg-[#364748] border border-[#4a7c7e] text-white transition flex items-center gap-2';
+        cleanDot.className = 'w-2 h-2 rounded-full bg-[#4a7c7e]';
+      } else {
+        backdrop.classList.add('checkerboard', 'border-[#3a3a3a]');
+        backdrop.classList.remove('clean-capture-bg', 'border-[#e5e5e5]');
+        cleanBtn.className = 'px-3.5 py-2 rounded-lg text-xs font-medium bg-[#242424] hover:bg-[#2f2f2f] border border-[#3d3d3d] text-[#d6d1c8] transition flex items-center gap-2';
+        cleanDot.className = 'w-2 h-2 rounded-full bg-[#555]';
+      }
+
+      const showGuidesNow = state.showGuides && !state.cleanCapture;
+      document.getElementById('guide-outer').style.opacity = showGuidesNow ? '1' : '0';
+      document.getElementById('guide-inner').style.opacity = showGuidesNow ? '1' : '0';
+      document.getElementById('guide-dot').className = showGuidesNow
+        ? 'w-2 h-2 rounded-full bg-[#4a7c7e]'
+        : 'w-2 h-2 rounded-full bg-[#555]';
+
+      const layer = document.getElementById('postmark-stage-layer');
+      layer.className = state.clipPreview
+        ? 'absolute inset-0 z-30 pointer-events-none overflow-hidden'
+        : 'absolute inset-0 z-30 pointer-events-none overflow-visible';
+
+      const wrap = document.getElementById('postmark-wrapper');
+      wrap.style.left = `${state.x}%`;
+      wrap.style.top = `${state.y}%`;
+      wrap.style.width = `${state.scale}%`;
+      wrap.style.opacity = isUsed ? String(state.opacity) : '0.18';
+      wrap.style.setProperty('--stamp-rot', `${state.rotate}deg`);
+      wrap.style.setProperty('--stamp-opacity', String(state.opacity));
+      wrap.style.transform = `translate(-50%, -50%) rotate(${state.rotate}deg)`;
+      wrap.innerHTML = createPostmarkSVG(state, false);
+
+      const svgEl = wrap.querySelector('svg');
+      if (svgEl) {
+        svgEl.style.width = '100%';
+        svgEl.style.height = 'auto';
+      }
+
+      if (animateThump && isUsed) {
+        wrap.classList.remove('animate-thump');
+        void wrap.offsetWidth;
+        wrap.classList.add('animate-thump');
+      }
+
+      updateSafeZoneReadout();
+    }
+
+    function renderAutomat() {
+      const grid = document.getElementById('automat-grid');
+      grid.innerHTML = STAMPS.map(stamp => {
+        const selected = stamp.id === state.selectedStampId;
+        const used = state.usedIds.has(stamp.id);
+        return `
+          <div class="rounded-xl border transition overflow-hidden ${
+            selected ? 'border-[#c87a2e] bg-[#2a2722]' : 'border-[#353535] bg-[#1e1e1e] hover:border-[#4a4a4a]'
+          }">
+            <div class="flex items-center justify-between px-2.5 py-1.5 border-b border-[#2e2e2e]">
+              <button data-select="${stamp.id}" class="text-[11px] font-mono-postal font-bold text-[#c87a2e] hover:underline">
+                ${stamp.code}
+              </button>
+              <label class="inline-flex items-center gap-1.5 text-[11px] text-[#c8c2b8] cursor-pointer select-none">
+                <input type="checkbox" data-used="${stamp.id}" ${used ? 'checked' : ''} class="accent-[#4a7c7e] rounded cursor-pointer" />
+                <span>Used</span>
+              </label>
+            </div>
+            <button data-select="${stamp.id}" class="w-full p-2.5 checkerboard-sm flex items-center justify-center">
+              <div class="relative p-1.5 w-full aspect-[4/3] overflow-hidden flex items-center justify-center">
+                ${createStampImg(stamp)}
+                ${used ? `
+                  <div class="absolute pointer-events-none" style="left:${state.x}%; top:${state.y}%; width:${state.scale}%; opacity:${state.opacity}; transform: translate(-50%, -50%) rotate(${state.rotate}deg);">
+                    ${createPostmarkSVG(state, false)}
+                  </div>` : ''}
+              </div>
+            </button>
+            <div class="px-2.5 py-1.5 text-[11px] text-[#d6d1c8] truncate font-medium">
+              ${stamp.title}
+            </div>
+          </div>`;
+      }).join('');
+
+      grid.querySelectorAll('[data-select]').forEach(el => {
+        el.addEventListener('click', () => {
+          state.selectedStampId = Number(el.dataset.select);
+          renderAll(false);
+        });
+      });
+
+      grid.querySelectorAll('[data-used]').forEach(cb => {
+        cb.addEventListener('change', (e) => {
+          const id = Number(cb.dataset.used);
+          if (e.target.checked) state.usedIds.add(id);
+          else state.usedIds.delete(id);
+          renderAll(id === state.selectedStampId && e.target.checked);
+        });
+      });
+    }
+
+    function renderAll(animateThump = false) {
+      renderControls();
+      renderStage(animateThump);
+      renderAutomat();
+    }
+
+    document.querySelectorAll('[data-nudge-x]').forEach(btn => {
+      btn.addEventListener('click', () => nudgeCoords(Number(btn.dataset.nudgeX), 0));
+    });
+
+    document.querySelectorAll('[data-nudge-y]').forEach(btn => {
+      btn.addEventListener('click', () => nudgeCoords(0, Number(btn.dataset.nudgeY)));
+    });
+
+    document.getElementById('nudge-reset-btn').addEventListener('click', () => {
+      const p = PLACEMENTS.find(item => item.id === state.placement) || PLACEMENTS[0];
+      state.x = p.x;
+      state.y = p.y;
+      state.rotate = p.rot;
+      renderAll(false);
+    });
+
+    document.querySelectorAll('[data-scale-delta]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.scale = clamp(state.scale + Number(btn.dataset.scaleDelta), 18, 75);
+        renderStage(false);
+        renderAutomat();
+      });
+    });
+
+    document.querySelectorAll('[data-rot-delta]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.rotate = clamp(state.rotate + Number(btn.dataset.rotDelta), -45, 45);
+        renderStage(false);
+        renderAutomat();
+      });
+    });
+
+    document.querySelectorAll('[data-op-delta]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pct = clamp(Math.round(state.opacity * 100) + Number(btn.dataset.opDelta), 25, 95);
+        state.opacity = +(pct / 100).toFixed(2);
+        renderStage(false);
+        renderAutomat();
+      });
+    });
+
+    document.getElementById('toggle-distress').addEventListener('change', (e) => {
+      state.distressed = e.target.checked;
+      renderStage(false);
+    });
+
+    document.getElementById('toggle-clean-capture-btn').addEventListener('click', () => {
+      state.cleanCapture = !state.cleanCapture;
+      renderStage(false);
+    });
+
+    document.getElementById('toggle-guides-btn').addEventListener('click', () => {
+      state.showGuides = !state.showGuides;
+      if (state.showGuides && state.cleanCapture) state.cleanCapture = false;
+      renderStage(false);
+    });
+
+    document.getElementById('toggle-clip-preview').addEventListener('change', (e) => {
+      state.clipPreview = e.target.checked;
+      renderStage(false);
+    });
+
+    document.getElementById('stamp-it-btn').addEventListener('click', () => {
+      state.usedIds.add(state.selectedStampId);
+      renderAll(true);
+    });
+
+    document.getElementById('toggle-used-stage').addEventListener('click', () => {
+      if (state.usedIds.has(state.selectedStampId)) {
+        state.usedIds.delete(state.selectedStampId);
+      } else {
+        state.usedIds.add(state.selectedStampId);
+      }
+      renderAll(true);
+    });
+
+    document.getElementById('clear-all-used-btn').addEventListener('click', () => {
+      state.usedIds.clear();
+      renderAll(false);
+    });
+
+    document.getElementById('input-prefix').addEventListener('input', (e) => {
+      state.prefix = e.target.value;
+      renderStage(false);
+    });
+
+    document.getElementById('input-city').addEventListener('input', (e) => {
+      state.city = e.target.value;
+      renderStage(false);
+      renderAutomat();
+    });
+
+    document.getElementById('input-date').addEventListener('input', (e) => {
+      state.date = e.target.value;
+      renderStage(false);
+      renderAutomat();
+    });
+
+    document.querySelectorAll('[data-date-preset]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const val = btn.dataset.datePreset;
+        state.date = val;
+        document.getElementById('input-date').value = val;
+        renderStage(true);
+        renderAutomat();
+      });
+    });
+
+    document.getElementById('input-num').addEventListener('input', (e) => {
+      state.code = e.target.value;
+      renderStage(false);
+      renderAutomat();
+    });
+
+    document.getElementById('download-png-btn').addEventListener('click', downloadFlattenedPng);
+
+    renderAll(false);
+  </script>
+</body>
+</html>

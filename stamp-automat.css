@@ -852,7 +852,7 @@ input[type="text"]:focus {
 }
 
 /* --------------------------------------------------------------------------
-   10. Footer Bar: Flipped Row 1 & Dark Row 2
+10. Footer Bar: Flipped Row 1 & Dark Row 2
    -------------------------------------------------------------------------- */
 .footer-bar {
   margin: 28px -28px 0;
@@ -882,12 +882,14 @@ input[type="text"]:focus {
   background-color: #ffffff;
 }
 
+/* Line on right of left photo */
 .footer-wing--left {
   border-right: var(--rule-width) solid #b7a07c;
 }
 
+/* No line on left of right photo */
 .footer-wing--right {
-  border-left: var(--rule-width) solid #b7a07c;
+  border-left: none;
 }
 
 .footer-wing img {
@@ -904,7 +906,7 @@ input[type="text"]:focus {
   align-items: stretch;
 }
 
-/* White left middle: newt & toad portholes */
+/* White left middle: newt & toad (widest space) + line on right */
 .footer-portholes {
   flex: 1 1 auto;
   min-width: 0;
@@ -924,9 +926,27 @@ input[type="text"]:focus {
   display: block;
 }
 
-/* White right slot: hedgehog porthole (tan bar on left only, nothing on right) */
+/* Tan badge cell (middle): bird badge */
+.footer-badge-cell {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 24px;
+  background-color: var(--panel-tan);
+}
+
+.footer-badge-cell img {
+  display: block;
+  width: 88px;
+  height: 88px;
+  object-fit: contain;
+  opacity: 0.94;
+}
+
+/* White right slot: 26% wide, hedgehog centered, line on left only */
 .footer-hedgehog-cell {
-  flex: 1 1 auto;
+  flex: 0 0 var(--split-cell-width);
   min-width: 0;
   display: flex;
   align-items: center;
@@ -942,24 +962,6 @@ input[type="text"]:focus {
   height: 96px;
   object-fit: contain;
   display: block;
-}
-
-/* Tan badge cell (26%): Id Ipsum badge */
-.footer-badge-cell {
-  flex: 0 0 var(--split-cell-width);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 12px 16px;
-  background-color: var(--panel-tan);
-}
-
-.footer-badge-cell img {
-  display: block;
-  width: 88px;
-  height: 88px;
-  object-fit: contain;
-  opacity: 0.94;
 }
 
 /* Thin dark brown/black Row 2 holding all links */

@@ -27,92 +27,69 @@
       --orange: #e38328;
       --orange-hover: #c96f1b;
 
+      /* --- MAROON / REDWOOD SWATCH TOKENS (from screenshot) --- */
+      --redwood: #6b2d0f;
+      /* RGB 107, 45, 15 */
+      --dark-ebony: #4c1e06;
+      /* RGB 76, 30, 6 */
+
       /* --- ROW 1 FULL BANNER DIALS (Variation 5 live mockup) --- */
       --r1-height: 168px;
-      /* try: 148px, 168px, 184px */
       --r1-rule-width: 1px;
-      /* vertical divider rules between wings/cells */
       --r1-rule-color: var(--cahier);
-      /* #b7a07c */
       --r1-tan-bg: #e8e4dc;
-      /* muted warm ground on center-left panel */
       --r1-white-bg: #ffffff;
-      /* isolated white cell on right for frog */
       --r1-wing-left-zoom: 1.22;
-      /* zoom on automat-left.png */
       --r1-pad-y: 16px;
-      /* top/bottom padding inside tan panel */
       --r1-pad-x: 22px;
-      /* left/right padding inside tan panel */
       --r1-wallport-width: 72px;
-      /* frog porthole size */
       --r1-wallport-pad-x: 26px;
-      /* left/right breathing room in white cell */
       --r1-wallport-cc0-gap: 8px;
-      /* gap between frog and * CC0 4.0 */
+
+      /* --- HALFTONE DIALS --- */
+      --r1-halftone-opacity: 0.35;
+      --r1-halftone-size: 320px auto;
 
       /* --- TYPE DIALS: Line 1 (Stamp / Automat) --- */
-      --dial-font: Arial, Helvetica, sans-serif;
-      /* try: Tahoma, 'Trebuchet MS', Georgia */
-      --dial-size: 14px;
-      /* try: 13px, 14px, 15px, 16px, 18px */
+      --dial-font: trebuchet MS, Arial, Helvetica, sans-serif;
+      --dial-size: 16px;
       --dial-prefix-weight: 700;
-      /* 400 normal, 600 semibold, 700 bold */
-      --dial-machine-weight: 700;
-      /* 400 normal, 600 semibold, 700 bold */
+      --dial-machine-weight: 800;
       --dial-prefix-tracking: 0.4px;
-      /* space between letters in "Stamp" */
       --dial-machine-tracking: 0.6px;
-      /* space between letters in "Automat" */
       --dial-sep-color: var(--cahier);
-      /* dot/separator color on Variation 3 */
 
       /* --- COLOR DIALS: Variation 1 (Orange Stamp + Teal Automat) --- */
       --v1-stamp-white: var(--orange-hover);
-      /* #c96f1b */
       --v1-automat-white: var(--teal);
-      /* #4a7b7c */
       --v1-stamp-dark: var(--orange);
-      /* #e38328 */
       --v1-automat-dark: var(--teal-soft);
-      /* #5b8d8e */
 
       /* --- COLOR DIALS: Variation 2 (Brass Stamp + Deep Teal Automat) --- */
       --v2-stamp-white: var(--theme-btx);
-      /* #c3976e */
       --v2-automat-white: var(--teal-hover);
-      /* #3b6465 */
       --v2-stamp-dark: var(--cahier);
-      /* #b7a07c */
       --v2-automat-dark: var(--teal-soft);
-      /* #5b8d8e */
 
       /* --- COLOR DIALS: Variation 3 (Teal Stamp + Orange Automat) --- */
       --v3-stamp-white: var(--teal);
-      /* #4a7b7c */
       --v3-automat-white: var(--orange-hover);
-      /* #c96f1b */
       --v3-stamp-dark: var(--teal-soft);
-      /* #5b8d8e */
       --v3-automat-dark: var(--orange);
-      /* #e38328 */
 
       /* --- COLOR DIALS: Variation 4 & 5 (Pure Machine Anchor) --- */
       --v4-automat-white: var(--orange-hover);
-      /* #c96f1b */
       --v4-automat-dark: var(--orange);
-      /* #e38328 */
 
       /* --- LINE 1 EXTRAS & LINE 2 DIALS --- */
       --dial-star-size: 9px;
       --dial-free-size: 12px;
       --dial-line2-size: 14px;
-      --dial-rule-opacity: 0.95;
-      /* 0 = hidden, 1 = solid */
+      --dial-rule-opacity: 1.;
     }
 
     /* ==========================================================================
-       1. PAGE LAYOUT & SWATCH SHELL (usually no need to edit below)
+       1. PAGE LAYOUT & SWATCH SHELL
        ========================================================================== */
     *,
     *::before,
@@ -167,8 +144,43 @@
     }
 
     /* ==========================================================================
-       2. FULL ROW 1 MOCKUP (TAN PANEL + WHITE FROG CELL + AUTOMAT WINGS)
+       2. FULL ROW 1 MOCKUP (TAN PANEL + HALFTONE + MAROON PILLS + WINGS)
        ========================================================================== */
+
+
+    .automat-glow {
+      display: inline-block;
+      animation: automatPulse 3.8s ease-in-out infinite;
+    }
+
+    @keyframes automatPulse {
+
+      0%,
+      100% {
+        text-shadow:
+          0 0 2px rgba(217, 130, 43, 0.15),
+          0 0 6px rgba(217, 130, 43, 0.08);
+      }
+
+      50% {
+        text-shadow:
+          0 0 4px rgba(217, 130, 43, 0.42),
+          0 0 11px rgba(217, 130, 43, 0.22);
+      }
+    }
+
+    /* Respect users who prefer reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      .automat-glow {
+        animation: none;
+        text-shadow: 0 0 3px rgba(217, 130, 43, 0.2);
+      }
+    }
+
+
+
+
+
     .r1-preview-frame {
       margin: 0 -28px 28px;
       border-top: var(--r1-rule-width) solid var(--r1-rule-color);
@@ -223,6 +235,7 @@
     }
 
     .r1-main {
+      position: relative;
       flex: 1 1 auto;
       display: flex;
       flex-direction: column;
@@ -232,6 +245,26 @@
       padding: var(--r1-pad-y) var(--r1-pad-x);
       background-color: var(--r1-tan-bg);
       border-right: var(--r1-rule-width) solid var(--r1-rule-color);
+      overflow: hidden;
+    }
+
+    .r1-main::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: url("https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/halftone-automat.png");
+      background-repeat: no-repeat;
+      background-position: top left;
+      background-size: var(--r1-halftone-size);
+      opacity: var(--r1-halftone-opacity);
+      pointer-events: none;
+    }
+
+    .r1-main>* {
+      position: relative;
     }
 
     .r1-pills {
@@ -240,7 +273,9 @@
       gap: 16px;
       flex-wrap: wrap;
       font-size: 11px;
-      color: var(--orange-hover);
+      color: var(--redwood);
+      background-color: transparent;
+      padding: 6px 0 0;
     }
 
     .r1-pill {
@@ -256,8 +291,8 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background-color: var(--teal-soft);
-      border: 1px solid var(--teal-hover);
+      background-color: var(--redwood);
+      border: 1px solid var(--dark-ebony);
       color: var(--bright-white);
       font-family: 'Courier New', Courier, monospace;
       font-size: 10px;
@@ -398,7 +433,6 @@
       color: var(--teal-soft);
     }
 
-    /* Variation 1: Orange Stamp + Teal Automat (tight compound) */
     .v1-prefix {
       color: var(--v1-stamp-white);
       font-weight: var(--dial-prefix-weight);
@@ -419,7 +453,6 @@
       color: var(--v1-automat-dark);
     }
 
-    /* Variation 2: Brass Stamp + Deep Teal Automat (spaced cartridge) */
     .v2-prefix {
       color: var(--v2-stamp-white);
       font-weight: var(--dial-prefix-weight);
@@ -440,7 +473,6 @@
       color: var(--v2-automat-dark);
     }
 
-    /* Variation 3: Teal Stamp · Orange Automat (with hairline brass rule) */
     .v3-prefix {
       color: var(--v3-stamp-white);
       font-weight: var(--dial-prefix-weight);
@@ -474,7 +506,6 @@
       margin: 2px 0;
     }
 
-    /* Variation 4 & 5: Pure Machine Anchor — Automat (orange bold) */
     .v4-machine {
       color: var(--v4-automat-white);
       font-weight: var(--dial-machine-weight);
@@ -531,7 +562,7 @@
         dial in colors, sizes, tan panel ground, and banner proportions.</p>
     </header>
 
-    <div class="section-divider">LIVE ROW 1 PREVIEW — VARIATION 5 IN TAN PANEL + WHITE FROG CELL + WINGS</div>
+    <div class="section-divider">LIVE ROW 1 PREVIEW — VARIATION 5 IN TAN PANEL + HALFTONE + MAROON PILLS</div>
 
     <section class="r1-preview-frame" aria-label="Full Row 1 Preview">
       <div class="r1-top">
@@ -545,12 +576,20 @@
           <div class="r1-main">
             <div>
               <div class="line-1">
-                <span class="v4-machine">Automat</span>
+                <span class="automat-glow">Automat</span>
                 <span class="k-star">✦</span><span class="k-free">Stamps</span><span class="k-star">✦</span>
-                <span class="k-free">68% off equals free!</span><span class="k-star">✦</span>
+                <span class="k-free" style="font-weight: 500; color: var(--teal, #4a7b7c);">68% off is <i
+                    style="font-weight: 550; color: var(--teal-soft, #5b8d8e);">less</i> <i
+                    style="font-weight: 600; color: var(--teal-hover, #3b6465);">than</i> <span
+                    style="font-weight: 550; color: var(--teal-soft, #5b8d8e);">free!</span></span><span
+                  class="k-star">✦</span>
               </div>
               <h2 class="line-2"><span class="h-theme">Theme Btx</span><span class="h-colon">:</span> <span
                   class="h-series">A Beatrix Potter Style Stamp Set</span></h2>
+
+              <p></p><span style="color: #999999;">An A</span><span style="color: #8A8A8A;">u</span><span
+                style="color: #7B7B7B;">r</span><span style="color: #8A8A8A;">t</span><span
+                style="color: #999999;">istic Venture</span></p>
             </div>
 
             <div class="r1-pills">

@@ -63,9 +63,11 @@
   --wallport-width: 72px;
   --wallport-cc0-gap: 8px;
 
-  /* Halftone dials (Row 1) */
-  --r1-halftone-opacity: 0.40;
+  /* Halftone & Paper dials (Row 1, Cell 2) */
+  --r1-halftone-opacity: 0.26;
   --r1-halftone-size: 220px auto;
+  --r1-paper-bg: url("https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/Paper5.jpeg");
+  --r1-paper-opacity: 0.36;
 
   /* Automat ceiling-lamp gradient tokens */
   --automat-deep: #b85414;
@@ -237,21 +239,35 @@ body {
   overflow: visible;
 }
 
+.header-top-main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--r1-paper-bg);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: cover;
+  opacity: var(--r1-paper-opacity);
+  pointer-events: none;
+  z-index: 0;
+}
+
 .header-top-main::before {
   content: "";
   position: absolute;
   inset: 0;
-  background-image: url("https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/halftone-automat.png");
+  background-image: url("https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/halftone-automat-light.png");
   background-repeat: no-repeat;
   background-position: top left;
   background-size: var(--r1-halftone-size);
   opacity: var(--r1-halftone-opacity);
   pointer-events: none;
-  z-index: 0;
+  z-index: 1;
 }
 
 .header-top-main>* {
   position: relative;
+  z-index: 2;
 }
 
 .header-pills-row {
@@ -526,7 +542,7 @@ body {
   left: 0;
   margin-top: 0;
   width: min(440px, 90vw);
-  max-height: min(680px, 82vh);
+  max-height: min(760px, 88vh);
   overflow-y: auto;
   padding: 14px 16px;
   background: #171717;

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Automat — 2A Plaque + wallpaper2.gif + Bridged Teal Border</title>
+  <style>
+    :root {
+      --bright-white: #fcfcfc;
+      --link-silver: #d9d9d9;
+      --silver: #acacac;
+      --teal: #4a7b7c;
+      --teal-soft: #5b8d8e;
+      /* Bridge between palette teal (#4a7b7c) and wallpaper2.gif aqua/teal lines */
+      --teal-bridge: #549697;
+      --cahier: #b7a07c;
+      --theme-btx: #c3976e;
+      --panel-tan: #e8e4dc;
+      --brown-hz: #1f1f1d;
+      --alt-bg: #171717;
+      --canvas-black: #080808;
+      --orange: #e38328;
+      --orange-hover: #c96f1b;
+      --automat-deep: #b85414;
+      --automat-bright: #f5b55c;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 28px 18px 64px;
+      background-color: var(--canvas-black);
+      color: var(--link-silver);
+      font-family: Georgia, 'Times New Roman', serif;
+      line-height: 1.5;
+    }
+
+    .sheet {
+      max-width: 720px;
+      margin: 0 auto;
+      background-color: var(--alt-bg);
+      border: 1px solid var(--brown-hz);
+      padding: 24px 28px 32px;
+    }
+
+    .intro {
+      margin: 0 0 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--teal-bridge);
+    }
+
+    .intro h1 {
+      margin: 0 0 6px;
+      font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--cahier);
+      letter-spacing: 0.4px;
+    }
+
+    .intro p {
+      margin: 0;
+      font-size: 13px;
+      color: var(--silver);
+    }
+
+    .card {
+      background-color: var(--canvas-black);
+      border: 1px solid var(--brown-hz);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+      background-color: var(--alt-bg);
+      border-bottom: 1px solid var(--brown-hz);
+      font-family: 'Courier New', Courier, monospace;
+      font-size: 11px;
+      color: var(--teal-bridge);
+    }
+
+    /* Box background wired to wallpaper2.gif */
+    .stage {
+      background-color: var(--panel-tan);
+      background-image: url("wallpaper2.gif");
+      background-repeat: repeat;
+      background-size: 180px auto;
+      padding: 36px 24px;
+      border-bottom: 1px solid var(--teal-bridge);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 128px;
+    }
+
+    /* 2A Dark Plaque with bridged teal border */
+    .plaque-2a {
+      background-color: var(--alt-bg);
+      padding: 6px 14px 7px;
+      border: 1.5px solid var(--teal-bridge);
+      display: inline-flex;
+      align-items: center;
+      box-shadow: inset 0 1px 0 #ffffff14;
+    }
+
+    .automat-wrap {
+      position: relative;
+      display: inline-block;
+      font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      line-height: 1.1;
+    }
+
+    /* 1C #1f1f1d outline + 2A subtle white bevel underneath */
+    .automat-wrap::before {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      color: transparent;
+      -webkit-text-stroke: 0.9px var(--brown-hz);
+      text-shadow: 0 1px 0 #ffffff38;
+    }
+
+    /* 2A vertical orange ceiling-lamp gradient */
+    .automat-fill {
+      position: relative;
+      z-index: 1;
+      display: inline-block;
+      background-image: linear-gradient(to top,
+          var(--automat-deep) 0%,
+          var(--orange-hover) 32%,
+          var(--orange) 68%,
+          var(--automat-bright) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .kicker-rest {
+      font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
+      font-size: 13px;
+      color: var(--brown-hz);
+      background-color: #ffffffc9;
+      padding: 3px 8px;
+      border: 1px solid var(--teal-bridge);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .star {
+      color: var(--theme-btx);
+      font-size: 9px;
+    }
+
+    .notes {
+      padding: 12px 14px;
+      font-size: 12px;
+      color: var(--silver);
+    }
+
+    .swatch {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      vertical-align: middle;
+      border: 1px solid #ffffff40;
+      margin: 0 3px 1px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="sheet">
+    <div class="intro">
+      <h1>Automat — 2A Plaque on wallpaper2.gif</h1>
+      <p>Wires <code>wallpaper2.gif</code> into the box background, frames the <strong>2A</strong> dark plaque in
+        bridged teal (<code>#549697</code>), and applies the <strong>1C</strong> <code>0.9px #1f1f1d</code> outline.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <span>2A / Plaque · wallpaper2.gif</span>
+        <span>border: #549697 · stroke: 0.9px #1f1f1d</span>
+      </div>
+      <div class="stage">
+        <span class="plaque-2a">
+          <span class="automat-wrap" data-text="Automat"><span class="automat-fill">Automat</span></span>
+        </span>
+        <span class="kicker-rest"><span class="star">✦</span> Stamps</span>
+      </div>
+      <div class="notes">
+        Bridged border <span class="swatch" style="background:#549697;"></span><code>#549697</code> links your palette
+        teal <span class="swatch" style="background:#4a7b7c;"></span><code>#4a7b7c</code> to the aqua/teal strokes in
+        <code>wallpaper2.gif</code>.
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>

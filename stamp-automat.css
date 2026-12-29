@@ -3,7 +3,7 @@
    1. Root Tokens & Theme Variables
    2. Base Reset, Keyframes & Scrollbar
    3. Page Sheet & Header Shell
-   4. Header Row 1: Wings, Center Tan (Halftone) & 26% White Frog Cell
+   4. Header Row 1: Wings, Center Tan & White Frog Cell
    5. Header Row 2: Dark Strip (Wordmark & Seal)
    6. Title Block & Kicker
    7. Info Links & Popover Windows
@@ -47,6 +47,7 @@
   --orange-hover: #c96f1b;
   --teal-hover: #3b6465;
   --teal-soft: #5b8d8e;
+  --teal-lightest: #9ebec0;
   --pill-bg: #1f1f1d;
   --pill-border: #b7a07c;
   --star-muted: #5a5a5a;
@@ -56,18 +57,13 @@
   /* Divider rule width (change to 2px to widen hz & vert lines together) */
   --rule-width: 1px;
 
-  /* A2 side-cell width (locked to 26%) */
-  --split-cell-width: 26%;
-
   /* Wallport layout tokens */
   --wallport-width: 72px;
-  --wallport-cc0-gap: 8px;
+  --wallport-cc0-gap: 18px;
 
-  /* Halftone & Paper dials (Row 1, Cell 2) */
-  --r1-halftone-opacity: 0.26;
-  --r1-halftone-size: 220px auto;
+  /* Paper dial (Row 1, Cell 2) */
   --r1-paper-bg: url("https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/Paper5.jpeg");
-  --r1-paper-opacity: 0.36;
+  --r1-paper-opacity: 0.58;
 
   /* Automat ceiling-lamp gradient tokens */
   --automat-deep: #b85414;
@@ -165,7 +161,7 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   4. Header Row 1: Wings, Center Tan (Halftone) & 26% White Frog Cell
+   4. Header Row 1: Wings, Center Tan & White Frog Cell
    -------------------------------------------------------------------------- */
 .header-top {
   display: flex;
@@ -179,7 +175,8 @@ body {
 }
 
 .header-automat-wing {
-  flex: 0 0 auto;
+  flex: 0 0 140px;
+  width: 140px;
   height: 168px;
   background-color: #ffffff;
   overflow: hidden;
@@ -187,26 +184,26 @@ body {
 }
 
 .header-automat-wing--left {
-  border-right: var(--rule-width) solid #b7a07c;
+  border-right: none;
   border-bottom: none;
 }
 
 .header-automat-wing--right {
-  border-left: var(--rule-width) solid #b7a07c;
+  border-left: none;
   border-bottom: none;
 }
 
 .header-automat-wing img {
+  width: 100%;
   height: 100%;
-  width: auto;
   object-fit: cover;
   object-position: center;
   display: block;
 }
 
 .header-automat-wing--left img {
+  width: 100%;
   height: 100%;
-  width: auto;
   object-fit: cover;
   object-position: center 62%;
   transform: scale(1.22);
@@ -252,19 +249,6 @@ body {
   z-index: 0;
 }
 
-.header-top-main::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: url("https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/halftone-automat-light.png");
-  background-repeat: no-repeat;
-  background-position: top left;
-  background-size: var(--r1-halftone-size);
-  opacity: var(--r1-halftone-opacity);
-  pointer-events: none;
-  z-index: 1;
-}
-
 .header-top-main>* {
   position: relative;
   z-index: 2;
@@ -274,19 +258,20 @@ body {
   display: flex;
   align-items: flex-start;
   gap: 16px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   position: relative;
   z-index: 30;
 }
 
 .header-cypher-cell {
-  flex: 0 0 var(--split-cell-width);
+  flex: 0 0 136px;
+  width: 136px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: var(--wallport-cc0-gap);
-  padding: 8px 16px;
+  padding: 8px 12px;
   background-color: #ffffff;
 }
 
@@ -327,8 +312,8 @@ body {
 }
 
 .flourish-cc:hover {
-  color: #4a7b7c;
-  border-bottom-color: #4a7b7c;
+  color: #9ebec0;
+  border-bottom-color: #e38328;
 }
 
 /* --------------------------------------------------------------------------
@@ -465,6 +450,10 @@ body {
   color: var(--cahier);
 }
 
+.title-block h1 .h-bp {
+  font-weight: 500;
+}
+
 /* --------------------------------------------------------------------------
    7. Info Links & Popover Windows
    -------------------------------------------------------------------------- */
@@ -505,7 +494,7 @@ body {
   justify-content: center;
   box-sizing: border-box;
   background-color: var(--teal-soft);
-  border: 1px solid var(--bright-white);
+  border: 1.8px solid var(--bright-white);
   color: var(--bright-white);
   font-family: "Courier New", serif;
   font-size: 9px;
@@ -532,7 +521,7 @@ body {
 
 .bp-popover-wrap:hover .bp-more-info,
 .bp-popover-wrap:focus-within .bp-more-info {
-  color: #e38328;
+  color: #9ebec0;
   border-bottom-color: #e38328;
 }
 
@@ -540,13 +529,14 @@ body {
   position: absolute;
   top: 100%;
   left: 0;
+  right: auto;
   margin-top: 0;
   width: min(440px, 90vw);
   max-height: min(760px, 88vh);
   overflow-y: auto;
-  padding: 14px 16px;
+  padding: 16px 18px;
   background: #171717;
-  color: #d9d9d9;
+  color: var(--silver);
   border: 1px solid #b7a07c;
   box-shadow: 0 12px 32px #080808;
   font-size: 12px;
@@ -559,13 +549,18 @@ body {
   z-index: 1200;
 }
 
+.bp-popover-wrap--right .bp-popover {
+  left: auto;
+  right: 0;
+}
+
 .bp-popover::before {
   content: "";
   position: absolute;
-  top: -14px;
+  top: -16px;
   left: 0;
   right: 0;
-  height: 14px;
+  height: 16px;
 }
 
 .bp-popover-wrap:hover .bp-popover,
@@ -578,6 +573,13 @@ body {
 
 .bp-popover p {
   margin: 0 0 10px;
+}
+
+.bp-popover p:first-child:not(.bp-cc-title) {
+  color: var(--teal-lightest);
+  font-weight: 500;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--cahier);
 }
 
 .bp-popover p:last-child {
@@ -597,8 +599,8 @@ body {
 }
 
 .bp-popover a:hover {
-  color: var(--orange);
-  border-bottom-color: var(--orange);
+  color: #9ebec0;
+  border-bottom-color: #e38328;
 }
 
 .bp-popover ol {
@@ -643,6 +645,72 @@ body {
   font-size: 10px;
   color: var(--text-muted);
   font-style: italic;
+}
+
+.bp-popover--cc {
+  width: min(360px, 90vw);
+}
+
+.bp-cc-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+
+.bp-cc-head img {
+  height: 24px;
+  width: auto;
+  display: block;
+  flex-shrink: 0;
+}
+
+.bp-cc-head .bp-cc-title {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dark);
+  line-height: 1.2;
+}
+
+.bp-cc-head .bp-cc-sub {
+  margin: 2px 0 0;
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.2;
+}
+
+.bp-popover .bp-cc-link {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+}
+
+.bp-stz-lead {
+  color: var(--link-silver);
+}
+
+.bp-stz-mark {
+  display: inline-block;
+  height: 2.4em;
+  width: auto;
+  vertical-align: -0.55em;
+  margin-right: 6px;
+}
+
+/* Lead-in first line of the toad monotropism popover */
+.bp-popover .bp-toad-lead {
+  color: var(--teal-lightest);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  padding-bottom: 10px;
+  margin: 0 0 12px 0;
+  border-bottom: 1px solid #b7a07c;
 }
 
 /* --------------------------------------------------------------------------
@@ -736,16 +804,16 @@ body {
 }
 
 .btn-primary {
-  background-color: var(--orange);
-  border-color: var(--orange-hover);
+  background-color: var(--cahier);
+  border-color: var(--border-strong);
   color: var(--canvas-black);
   font-weight: 700;
 }
 
 .btn-primary:hover {
-  background-color: var(--orange-hover);
-  border-color: var(--automat-bright);
-  color: var(--bright-white);
+  background-color: var(--theme-btx);
+  border-color: var(--bright-white);
+  color: var(--canvas-black);
 }
 
 .btn.full-width {
@@ -889,10 +957,7 @@ body {
   height: 170px;
   padding: 10px;
   background-color: var(--bright-white);
-  border-bottom: 1px solid var(--border);
-  box-shadow:
-    inset 0 2px 6px var(--brown-hz),
-    inset 0 0 0 1px var(--cahier);
+  border: 1px solid var(--cahier);
   cursor: pointer;
   overflow: hidden;
 }
@@ -1016,8 +1081,8 @@ body {
 }
 
 .footer-meta-row a:hover {
-  color: var(--orange);
-  border-bottom-color: var(--orange);
+  color: #9ebec0;
+  border-bottom-color: #e38328;
 }
 
 /* --------------------------------------------------------------------------
@@ -1252,4 +1317,62 @@ body {
   .lb-stage {
     padding: 14px 42px;
   }
+}
+
+/* Monotropic mind infographic zoom trigger */
+.bp-popover img[src*="monotropic-mind"] {
+  cursor: zoom-in;
+  transition: transform 0.15s ease, outline-color 0.15s ease;
+}
+
+.bp-popover img[src*="monotropic-mind"]:hover {
+  transform: scale(1.015);
+  outline: 1px solid #b7a07c;
+  outline-offset: 2px;
+}
+
+/* Click-to-zoom lightbox overlay */
+#img-lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background-color: #080808;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  cursor: zoom-out;
+}
+
+#img-lightbox.is-open {
+  display: flex;
+}
+
+#img-lightbox-img {
+  max-width: 94vw;
+  max-height: 92vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border: 1px solid #b7a07c;
+  background-color: #ffffff;
+  cursor: default;
+}
+
+#img-lightbox-close {
+  position: fixed;
+  top: 16px;
+  right: 20px;
+  z-index: 10000;
+  background-color: #171717;
+  color: #e8e4dc;
+  border: 1px solid #b7a07c;
+  padding: 6px 12px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+#img-lightbox-close:hover {
+  background-color: #b7a07c;
+  color: #080808;
 }

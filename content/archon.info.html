@@ -1,0 +1,215 @@
+<!-- ==========================================================================
+     ARCHON NODE CONTENT MODULE (content/archon.info.html)
+     Project: fluidCymatics.dev
+     Structural Alignment: Clean Top Headline // Native Vector Layout
+     ========================================================================== -->
+
+<article class="bloc-article">
+  <header class="article-header">
+    <h1 class="bloc-title">Archon: The Origin Vector</h1>
+    <p class="bloc-desc">A visual study exploring the geometric proportions, circles, and harmonic ratios that inspired the studio's layout.</p>
+  </header>
+  <!-- Archival Visual Artifact: Studio Portrait -->
+  <figure class="article-figure" style="margin: 1.5rem auto 2rem auto;">
+    <img 
+      src="assets/archon.png" 
+      alt="Manuscript study of geometric proportions and harmonic ratios" 
+      aria-describedby="bonestell-photo-desc"
+      style="max-width: 100%; height: auto; display: block; border-radius: 4px; border: 1px solid #3E444C;"
+    >
+    <figcaption style="font-size: 0.78rem; color: #8E8D88; margin-top: 0.65rem; line-height: 1.45;">
+      Geometric manuscript plate detailing historical proportions and construction lines.
+
+      <details id="bonestell-photo-desc" style="margin-top: 0.6rem; cursor: pointer;">
+        <summary style="color: #B7A07C; outline: none; font-size: 0.75rem;">Extended Image Description</summary>
+        <div style="margin-top: 0.6rem; text-align: left; background: #12161D; border: 1px solid #232D3B; border-left: 2px solid #B7A07C; border-radius: 3px; padding: 10px 12px; color: #C4B9A7; font-size: 0.75rem; line-height: 1.55;">
+          <p style="margin-bottom: 0;">This plate features an ink and construction-line study on aged paper, illustrating foundational geometric diagrams, intersecting circles, and an inscribed triangular matrix. Scholastic handwriting accompanies the diagrams, detailing proportional divisions and harmonic ratios.</p>
+        </div>
+      </details>
+    </figcaption>
+  </figure>
+  <div class="article-body">
+    <p class="bloc-prose">
+      Positioned at the root of the studio's visual taxonomy, this plate documents a traditional drafting lineage—mapping how classical monochord ratios and secant projections translate into spatial structure.
+    </p>
+
+    <h2>The Master Geometric Cipher</h2>
+    <p>
+      The plate articulates a formal proportional grammar synthesized from historical mathematical traditions. Rather than serving as an active computational grid, it represents a study in spatial construction across three core threads:
+    </p>
+
+    <!-- Head-On Orthographic Schematic Inline Preview -->
+    <figure class="article-figure" style="margin: 1.5rem auto 2rem auto;">
+      <div 
+        class="archon-vector-figure" 
+        tabindex="0"
+        role="button"
+        aria-haspopup="dialog"
+        aria-label="Inspect enlarged orthographic projection"
+        style="padding: 1rem; background: #0E1217; border: 1px solid #1E252E; border-radius: 4px; display: flex; flex-direction: column; align-items: center; cursor: zoom-in;"
+        onclick="const d = document.getElementById('archon-lightbox-dialog'); if(d) d.showModal();"
+        onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); const d = document.getElementById('archon-lightbox-dialog'); if(d) d.showModal(); }">
+        
+        <svg viewBox="0 0 400 440" width="100%" height="auto" style="max-width: 100%; display: block; overflow: visible; font-family: monospace;">
+          <defs>
+            <marker id="archon-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#B7A07C"/>
+            </marker>
+            <marker id="origin-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 2 L 6 5 L 0 8 z" fill="#3A5668"/>
+            </marker>
+          </defs>
+
+          <!-- Unit Cylinder Base Guides -->
+          <circle cx="200" cy="220" r="140" fill="none" stroke="#222B35" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <circle cx="200" cy="150" r="70" fill="none" stroke="#2D3A47" stroke-width="1.4"/>
+          <circle cx="200" cy="290" r="70" fill="none" stroke="#2D3A47" stroke-width="1.4"/>
+
+          <!-- Inscribed Equilateral Triangle (Apex -> C -> D) -->
+          <polygon points="200,80 139.38,185 260.62,185" fill="none" stroke="#5C6B5A" stroke-width="1.6"/>
+
+          <!-- Primary Vertical Baseline: A -> B -> Apex -->
+          <line x1="200" y1="360" x2="200" y2="76" stroke="#B7A07C" stroke-width="2.0" marker-end="url(#archon-arrow)"/>
+
+          <!-- Tangential Secants & Angular Chords from Origin A -->
+          <line x1="200" y1="360" x2="139.38" y2="185" stroke="#3A5668" stroke-width="1.4" stroke-dasharray="4 2"/>
+          <line x1="200" y1="360" x2="260.62" y2="185" stroke="#3A5668" stroke-width="1.4" stroke-dasharray="4 2"/>
+          <line x1="200" y1="360" x2="79.38" y2="150" stroke="#3A5668" stroke-width="1.2" marker-end="url(#origin-arrow)"/>
+          <line x1="200" y1="360" x2="320.62" y2="150" stroke="#3A5668" stroke-width="1.2" marker-end="url(#origin-arrow)"/>
+          <line x1="200" y1="360" x2="150.5" y2="105" stroke="#9E4E18" stroke-width="1.2"/>
+          <line x1="200" y1="360" x2="249.5" y2="105" stroke="#9E4E18" stroke-width="1.2"/>
+
+          <!-- Angular Arc Sweep Annotations -->
+          <path d="M 182 332 A 32 32 0 0 1 218 332" fill="none" stroke="#B7A07C" stroke-width="1.0"/>
+          <path d="M 172 315 A 52 52 0 0 1 228 315" fill="none" stroke="#3A5668" stroke-width="0.8" stroke-dasharray="2 2"/>
+
+          <!-- Node Origin A (0,0,0) -->
+          <circle cx="200" cy="360" r="4.5" fill="#EDE4D0" stroke="#0E1217" stroke-width="1.5"/>
+          <text x="212" y="365" fill="#EDE4D0" font-size="12" font-weight="bold">A (Datum)</text>
+          <text x="104" y="380" fill="#3A5668" font-size="9">θ_origin = 0.0 rad [Static Pole]</text>
+
+          <!-- Intersections -->
+          <circle cx="200" cy="220" r="3.5" fill="#B7A07C"/>
+          <text x="210" y="224" fill="#B7A07C" font-size="11">B (baseline)</text>
+
+          <circle cx="200" cy="80" r="3.5" fill="#B7A07C"/>
+          <text x="210" y="84" fill="#B7A07C" font-size="11">Apex</text>
+
+          <circle cx="139.38" cy="185" r="3.0" fill="#5C6B5A"/>
+          <text x="122" y="195" fill="#5C6B5A" font-size="10">C</text>
+
+          <circle cx="260.62" cy="185" r="3.0" fill="#5C6B5A"/>
+          <text x="268" y="195" fill="#5C6B5A" font-size="10">D</text>
+
+          <!-- Secants -->
+          <text x="60" y="142" fill="#3A5668" font-size="9">secant ∠E [α = 38.2°]</text>
+          <text x="275" y="142" fill="#3A5668" font-size="9">secant ∠G [β = 141.8°]</text>
+          <text x="115" y="95" fill="#9E4E18" font-size="9">chord k_harm</text>
+          <text x="228" y="95" fill="#9E4E18" font-size="9">chord k_harm</text>
+        </svg>
+
+        <span style="font-family: 'Proza Libre', sans-serif; font-size: 0.76rem; color: #5C6B5A; margin-top: 0.65rem;">Click to inspect projection</span>
+      </div>
+      <figcaption style="font-size: 0.78rem; color: #8E8D88; margin-top: 0.65rem; line-height: 1.45;">
+        Geometric construction analysis showing secants, chordal subdivisions, and structural baselines.
+      </figcaption>
+    </figure>
+
+    <!-- Top-Layer Native Lightbox Dialog -->
+    <dialog 
+      id="archon-lightbox-dialog" 
+      onclick="if(event.target === this) this.close();"
+      style="margin: auto; padding: 1.25rem 1.5rem; background: #0E1217; border: 1px solid #1E252E; border-radius: 4px; box-shadow: 0 16px 48px #050709; max-width: min(92vw, 760px); width: 100%; color: #EDE4D0;">
+      
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid #1E252E; padding-bottom: 0.65rem;">
+        <span style="font-family: 'Proza Libre', sans-serif; font-size: 0.84rem; color: #B7A07C;">Orthographic projection // Polar datum</span>
+        <button 
+          type="button" 
+          onclick="document.getElementById('archon-lightbox-dialog').close();"
+          aria-label="Close dialog"
+          style="background: #151B22; border: 1px solid #2D3A47; color: #B7A07C; font-family: 'Proza Libre', sans-serif; font-size: 0.76rem; font-weight: 500; padding: 0.35rem 0.85rem; cursor: pointer; border-radius: 2px; transition: border-color 0.15s ease, color 0.15s ease;"
+          onmouseover="this.style.borderColor='#B7A07C'; this.style.color='#EDE4D0';"
+          onmouseout="this.style.borderColor='#2D3A47'; this.style.color='#B7A07C';"
+          onfocus="this.style.borderColor='#B7A07C'; this.style.outline='none';"
+          onblur="this.style.borderColor='#2D3A47';">
+          Close esc
+        </button>
+      </div>
+
+      <div style="display: flex; justify-content: center; align-items: center; background: #090C0F; padding: 1.25rem; border: 1px solid #1E252E; border-radius: 3px;">
+        <svg viewBox="0 0 400 440" width="100%" height="auto" style="max-width: 660px; display: block; overflow: visible; font-family: monospace;">
+          <defs>
+            <marker id="modal-archon-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#B7A07C"/>
+            </marker>
+            <marker id="modal-origin-arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+              <path d="M 0 2 L 6 5 L 0 8 z" fill="#3A5668"/>
+            </marker>
+          </defs>
+
+          <!-- Unit Cylinder Base Guides -->
+          <circle cx="200" cy="220" r="140" fill="none" stroke="#222B35" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <circle cx="200" cy="150" r="70" fill="none" stroke="#2D3A47" stroke-width="1.4"/>
+          <circle cx="200" cy="290" r="70" fill="none" stroke="#2D3A47" stroke-width="1.4"/>
+
+          <!-- Inscribed Equilateral Triangle (Apex -> C -> D) -->
+          <polygon points="200,80 139.38,185 260.62,185" fill="none" stroke="#5C6B5A" stroke-width="1.6"/>
+
+          <!-- Primary Vertical Baseline: A -> B -> Apex -->
+          <line x1="200" y1="360" x2="200" y2="76" stroke="#B7A07C" stroke-width="2.0" marker-end="url(#modal-archon-arrow)"/>
+
+          <!-- Tangential Secants & Angular Chords from Origin A -->
+          <line x1="200" y1="360" x2="139.38" y2="185" stroke="#3A5668" stroke-width="1.4" stroke-dasharray="4 2"/>
+          <line x1="200" y1="360" x2="260.62" y2="185" stroke="#3A5668" stroke-width="1.4" stroke-dasharray="4 2"/>
+          <line x1="200" y1="360" x2="79.38" y2="150" stroke="#3A5668" stroke-width="1.2" marker-end="url(#modal-origin-arrow)"/>
+          <line x1="200" y1="360" x2="320.62" y2="150" stroke="#3A5668" stroke-width="1.2" marker-end="url(#modal-origin-arrow)"/>
+          <line x1="200" y1="360" x2="150.5" y2="105" stroke="#9E4E18" stroke-width="1.2"/>
+          <line x1="200" y1="360" x2="249.5" y2="105" stroke="#9E4E18" stroke-width="1.2"/>
+
+          <!-- Angular Arc Sweep Annotations -->
+          <path d="M 182 332 A 32 32 0 0 1 218 332" fill="none" stroke="#B7A07C" stroke-width="1.0"/>
+          <path d="M 172 315 A 52 52 0 0 1 228 315" fill="none" stroke="#3A5668" stroke-width="0.8" stroke-dasharray="2 2"/>
+
+          <!-- Node Origin A (0,0,0) -->
+          <circle cx="200" cy="360" r="4.5" fill="#EDE4D0" stroke="#0E1217" stroke-width="1.5"/>
+          <text x="212" y="365" fill="#EDE4D0" font-size="12" font-weight="bold">A (Datum)</text>
+          <text x="104" y="380" fill="#3A5668" font-size="9">θ_origin = 0.0 rad [Static Pole]</text>
+
+          <!-- Intersections -->
+          <circle cx="200" cy="220" r="3.5" fill="#B7A07C"/>
+          <text x="210" y="224" fill="#B7A07C" font-size="11">B (baseline)</text>
+
+          <circle cx="200" cy="80" r="3.5" fill="#B7A07C"/>
+          <text x="210" y="84" fill="#B7A07C" font-size="11">Apex</text>
+
+          <circle cx="139.38" cy="185" r="3.0" fill="#5C6B5A"/>
+          <text x="122" y="195" fill="#5C6B5A" font-size="10">C</text>
+
+          <circle cx="260.62" cy="185" r="3.0" fill="#5C6B5A"/>
+          <text x="268" y="195" fill="#5C6B5A" font-size="10">D</text>
+
+          <!-- Secants -->
+          <text x="60" y="142" fill="#3A5668" font-size="9">secant ∠E [α = 38.2°]</text>
+          <text x="275" y="142" fill="#3A5668" font-size="9">secant ∠G [β = 141.8°]</text>
+          <text x="115" y="95" fill="#9E4E18" font-size="9">chord k_harm</text>
+          <text x="228" y="95" fill="#9E4E18" font-size="9">chord k_harm</text>
+        </svg>
+      </div>
+    </dialog>
+
+    <h2>Geometric Mechanics</h2>
+    <p>
+      The plate illustrates three foundational methods of historical spatial organization:
+    </p>
+    <ul>
+      <li><strong>Harmonic Proportions &amp; Tuning Ratios:</strong> The visual mapping of Pythagorean monochord divisions ($1:2, 2:3, 3:4$), translating acoustic and musical intervals directly into proportional spatial lengths.</li>
+      <li><strong>Euclidean Construction &amp; Projection:</strong> The use of inscribed simplexes, secants, and chordal subdivisions as standard drafting tools to establish baseline symmetry across structural layouts.</li>
+      <li><strong>Harmonic Geometry &amp; Proportional Fields:</strong> The translation of intersecting circles and radial chords into cohesive geometric fields, establishing proportional relationships rather than static shapes.</li>
+    </ul>
+
+    <h2>Historical Lineage</h2>
+    <p>
+      Reflecting the drafting practices found in Renaissance and early kinematics plates, this diagram serves as an enduring reference for how simple geometric rules generate complex spatial harmony.
+    </p>
+  </div>
+</article>

@@ -63,7 +63,7 @@
 
   /* Paper dial (Row 1, Cell 2) */
   --r1-paper-bg: url("https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/Paper5.jpeg");
-  --r1-paper-opacity: 0.58;
+  --r1-paper-opacity: 0.48;
 
   /* Automat ceiling-lamp gradient tokens */
   --automat-deep: #b85414;
@@ -399,6 +399,7 @@ body {
 .title-block .kicker {
   font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
   font-size: 14px;
+  font-weight: 600;
   letter-spacing: 0.4px;
   margin-bottom: 6px;
   display: flex;
@@ -437,7 +438,7 @@ body {
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.8px;
-  color: var(--teal);
+  color: #76A5B0;
 }
 
 .title-block h1 .h-dash-1 {
@@ -447,7 +448,7 @@ body {
 .title-block h1 .h-series {
   font-size: 14px;
   font-weight: normal;
-  color: var(--cahier);
+  color: #7d635c;
 }
 
 .title-block h1 .h-bp {
@@ -654,6 +655,17 @@ body {
   width: min(360px, 90vw);
 }
 
+.bp-popover--cc ul {
+  margin: 4px 0 8px;
+  padding-left: 16px;
+}
+
+.bp-popover--cc li {
+  margin-bottom: 3px;
+  font-size: 11px;
+  line-height: 1.38;
+}
+
 .bp-cc-head {
   display: flex;
   align-items: center;
@@ -716,7 +728,7 @@ body {
 .bp-popover .bp-toad-lead {
   color: var(--teal-lightest);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.35;
   letter-spacing: 0.01em;
   padding-bottom: 10px;

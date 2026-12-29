@@ -1,0 +1,99 @@
+/* =========================================================================
+   SYS // 7. TRUMPS & HIGH-SPECIFICITY OVERRIDES
+   File: css/7-trumps.css
+   Direct Typographic Enforcements // Master Variable Binds
+   5K Retina Architectural Overrides & Post-Bloom HUD Transitions
+   ========================================================================= */
+
+/* Enforce Proza Libre across dynamic drawer prose, headings, and lists */
+#inspector-panel,
+#inspector-panel *,
+#inspector-content,
+#inspector-content *,
+.bloc-article,
+.bloc-article * {
+  font-family: var(--font-sans);
+}
+
+/* Enforce Title Case across all drawer headings regardless of DOM depth */
+#inspector-panel h1,
+#inspector-panel h2,
+#inspector-panel h3,
+#inspector-panel h4,
+#inspector-panel .bloc-header h3,
+#inspector-content h1,
+#inspector-content h2,
+#inspector-content h3,
+#inspector-content h4,
+#inspector-content .bloc-header h3 {
+  text-transform: none !important;
+  border-left: none !important;
+  padding-left: 0 !important;
+}
+
+/* Guard code blocks and pre elements against sans-serif cascade */
+#inspector-panel code,
+#inspector-panel pre,
+#inspector-panel pre code,
+#inspector-content code,
+#inspector-content pre,
+#inspector-content pre code,
+.bloc-article code,
+.bloc-article pre,
+.bloc-article pre code {
+  font-family: var(--font-mono) !important;
+}
+
+/* Guard KaTeX math elements against sans-serif cascade */
+#inspector-panel .katex,
+#inspector-panel .katex *,
+#inspector-content .katex,
+#inspector-content .katex *,
+.bloc-article .katex,
+.bloc-article .katex * {
+  font-family: KaTeX_Main, 'Times New Roman', serif !important;
+}
+
+/* =========================================================================
+   POST-BLOOM HUD LABEL TRANSITION RIG
+   Labels remain suppressed during physical spring scale expansion,
+   gliding into full crystalline visibility only upon spring rest.
+   ========================================================================= */
+.node-label {
+  opacity: 0;
+  pointer-events: none;
+  background: transparent !important;
+  background-color: transparent !important;
+  transition: opacity 0.45s cubic-bezier(0.16, 1.0, 0.3, 1.0);
+  will-change: transform, opacity;
+}
+
+.node-label.settled {
+  pointer-events: auto;
+}
+
+/* =========================================================================
+   TRUMP OVERRIDE // 27" 5K RETINA (5120x2880 physical / 2560px+ viewport)
+   Preserves crisp 1:1 hardware density without compositor GPU blur stalling
+   ========================================================================= */
+@media screen and (-webkit-min-device-pixel-ratio: 2) and (min-width: 2560px),
+       screen and (min-resolution: 192dpi) and (min-width: 2560px) {
+
+  .node-label {
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    padding: 3px 9px;
+    border: none !important;
+    background: transparent !important;
+    background-color: transparent !important;
+  }
+
+  .node-label.active {
+    box-shadow: none !important;
+  }
+
+  #spatial-calibration-hud {
+    width: 380px;
+    background-color: #1A1A1AEB;
+  }
+}

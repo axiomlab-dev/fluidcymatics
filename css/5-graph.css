@@ -1,0 +1,393 @@
+/* =========================================================================
+   SYS // 5. GRAPH HUD & 3D NODE OVERLAY LABELS
+   File: css/5-graph.css
+   Functional Constructivist Screen-Space Anchors // Natural DOM Stacking
+   Strict Minimal Baseline: Pure Typographic Floating Labels // Zero Background
+   High-Contrast Optical Shadow // Displacement Baseline Bump
+   Two-Stage Hover Underline: Dotted Flash -> Dashed Lock
+   Spatial Calibration Control HUD Docked Flush Left Below Archon Asset
+   ========================================================================= */
+
+/* --- HUD OVERLAY CONTAINER --- */
+#labels-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#labels-container.labels-delayed-hidden {
+  display: none;
+}
+
+/* Maintain persistent visibility across all 14 nodes; dim unselected rather than zeroing */
+#labels-container.has-active-selection .node-label:not(.active):not(.adjacent) {
+  opacity: 0.35 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  transition: opacity 0.25s var(--ease-out);
+}
+
+/* --- TWO-STAGE HOVER UNDERLINE KEYFRAMES (PURE WHITE DOTTED -> DASHED) --- */
+@keyframes label-underline-snap {
+  0%, 45% {
+    border-bottom: 2px dotted #FCFCFC;
+  }
+  46%, 100% {
+    border-bottom: 2px dashed #FCFCFC;
+  }
+}
+
+/* --- DISCRETE NODE 2D SCREEN-SPACE LABEL --- */
+.node-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+
+  /* Master Typography Tokens */
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: var(--label-letter-spacing);
+  color: #F4EFEA;
+  line-height: 1;
+
+  /* Crisp performant drop shadow: eliminates paint thrashing */
+  text-shadow: 0 1px 3px #000000,
+               0 0 6px #000000;
+
+  background: transparent !important;
+  background-color: transparent !important;
+  border-top: none;
+  border-left: none;
+  border-right: none;
+  border-bottom: 0px dotted transparent;
+  border-radius: 0;
+  padding: 3px 6px;
+
+  transition: color var(--duration-fast) var(--ease-out),
+              font-weight var(--duration-fast) var(--ease-out),
+              opacity 0.45s var(--ease-out);
+  will-change: transform, opacity;
+}
+
+/* --- PROGRESSIVE DISCOVERY / FOG-OF-WAR TRANSITION STATES (ZERO CSS BLUR) --- */
+.node-label.unrevealed {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  visibility: hidden;
+}
+
+.node-label.revealed-active {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* --- HOVER INTERACTION (TACTILE BUMP + DOTTED-TO-DASHED SNAP) --- */
+.node-label:hover,
+.node-label.hovered {
+  --label-lift: -2px;
+  color: var(--bright-white);
+  font-weight: 500;
+  border-bottom: 2px dashed #FCFCFC;
+  animation: label-underline-snap 0.22s steps(1, end) forwards;
+  text-shadow: 0 1px 3px #000000,
+               0 0 6px #FCFCFC66;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* --- ACTIVE FOCAL SELECTION --- */
+.node-label.active {
+  color: var(--bright-white);
+  font-weight: 600;
+  animation: none;
+  border-bottom: 2px solid var(--bright-white);
+  text-shadow: 0 1px 3px #000000,
+               0 0 8px #FCFCFC88;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* --- ADJACENT 1ST-DEGREE NEIGHBOR --- */
+.node-label.adjacent {
+  color: #F4EEDF;
+  font-weight: 500;
+  border-bottom: 1.5px dashed #E5DEC9;
+  text-shadow: 0 1px 2px #080808;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* =========================================================================
+   SECTION 5.1: MOBILE & TABLET DRAWER CLOSE BAR (TAP TO DISMISS)
+   Calibrated for touch viewports up to 1024px
+   ========================================================================= */
+.inspector-mobile-bar {
+  display: none;
+  width: 100%;
+  height: 38px;
+  background: #111111;
+  border-bottom: 1px solid var(--cahier-master);
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 16px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.inspector-mobile-bar__title {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--cahier-master);
+  text-transform: uppercase;
+}
+
+.inspector-mobile-bar__btn {
+  background: transparent;
+  border: 1px solid #B7A07C66;
+  color: var(--bright-white);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+  .inspector-mobile-bar {
+    display: flex;
+  }
+}
+
+/* =========================================================================
+   SECTION 5.2: SPATIAL CALIBRATION CONTROL HUD
+   Position Fixed to Viewport Glass // Left: 0px Exact Flush
+   Directly Beneath the Archon Manuscript Plate
+   ========================================================================= */
+
+#spatial-calibration-hud {
+  position: fixed !important;
+  top: var(--header-height) !important;
+  left: 0 !important;
+  right: auto !important;
+  bottom: auto !important;
+  width: 185px !important;
+  height: auto !important;
+  max-height: fit-content !important;
+  margin: 0 !important;
+  background: #080808F5 !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-right: 1px solid var(--cahier-master);
+  border-bottom: 1px solid var(--cahier-master);
+  border-top: none;
+  border-left: none;
+  padding: 8px 10px;
+  z-index: 9999 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 10px 24px #000000E6, 0 0 8px #B7A07C1A;
+  transition: transform 0.25s var(--ease-out), opacity 0.25s var(--ease-out);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Strict Hard-Hidden Clamp: Unconditionally eliminates visual bleed and hit occlusion */
+#spatial-calibration-hud.hud-hidden {
+  display: none !important;
+  visibility: hidden !important;
+  transform: translateY(-100%) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.cal-hud-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--vlink-grey);
+  padding-bottom: 4px;
+}
+
+.cal-hud-title {
+  font-family: var(--font-mono);
+  font-size: 8px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--cahier-master);
+  text-transform: none;
+}
+
+.cal-hud-header-right {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cal-hud-node-badge {
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  font-weight: 600;
+  color: var(--bright-white);
+  background: var(--callout-hz);
+  padding: 1px 4px;
+  border: 1px solid #B7A07C4D;
+}
+
+/* Tactile HUD Header Dismiss Button */
+.cal-hud-close-btn {
+  background: transparent;
+  border: 1px solid #B7A07C66;
+  color: var(--bright-white);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  line-height: 1;
+  padding: 2px 5px;
+  cursor: pointer;
+  outline: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.cal-hud-close-btn:hover,
+.cal-hud-close-btn:active {
+  background: #B7A07C33;
+  border-color: var(--cahier-master);
+  color: var(--bright-white);
+}
+
+.cal-hud-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.cal-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cal-label-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  font-weight: 500;
+  color: var(--text-silver);
+}
+
+.cal-val-readout {
+  color: var(--bright-white);
+  font-variant-numeric: tabular-nums;
+}
+
+.cal-slider-line {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.cal-slider-line input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1 1 auto;
+  height: 3px;
+  background: var(--copyright-line);
+  outline: none;
+  cursor: pointer;
+  padding: 0;
+  margin: 0;
+}
+
+.cal-slider-line input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 8px;
+  height: 8px;
+  background: var(--cahier-master);
+  cursor: pointer;
+  border-radius: 1px;
+}
+
+.cal-slider-line input[type="range"]::-moz-range-thumb {
+  width: 8px;
+  height: 8px;
+  background: var(--cahier-master);
+  border: none;
+  cursor: pointer;
+  border-radius: 1px;
+}
+
+.cal-slider-line input[type="number"] {
+  width: 42px;
+  background: var(--alt-bg);
+  border: 1px solid #B7A07C59;
+  color: var(--bright-white);
+  font-family: var(--font-mono);
+  font-size: 8px;
+  padding: 1px 2px;
+  text-align: right;
+  outline: none;
+}
+
+.cal-slider-line input[type="number"]:focus {
+  border-color: var(--cahier-master);
+}
+
+.cal-hud-actions {
+  display: flex;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.cal-btn {
+  background: var(--canvas-bg);
+  border: 1px solid var(--contrast-hi);
+  color: var(--bright-white);
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 3px 5px;
+  cursor: pointer;
+  flex: 1 1 auto;
+  text-align: center;
+  outline: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.cal-btn:hover {
+  background: #B7A07C2E;
+  border-color: var(--cahier-master);
+  color: var(--cahier-master);
+}
+
+.cal-btn:active {
+  background: var(--contrast-hi);
+  color: var(--bright-white);
+}
+
+/* Touch & Mobile Viewport Constraints */
+@media (max-width: 1024px) {
+  #spatial-calibration-hud {
+    width: min(195px, 75vw) !important;
+    top: calc(var(--header-height-shrink, 70px) + 8px) !important;
+  }
+}

@@ -1,0 +1,165 @@
+/* =========================================================
+   3. FRAME LAYOUT SHELLS (Macro C-Frame Architecture)
+   File: css/3-frame-layout.css
+   Restricted Exclusively to #inspector-panel (No Tag Collisions)
+   Prevents Nested Dossier <aside> Callout Cards From Breaking Drawer
+   Zero Multiply Compositing // Clean Hardware Presentation
+   ========================================================= */
+
+#layer-star-engine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#starfield-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Header Shell */
+#ui-header {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--header-height);
+  background-color: var(--canvas-bg);
+  border-bottom: 1px solid var(--link-white);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--header-padding-right) 0 0;
+  transition: height var(--duration-header-shrink) var(--ease-out-expo);
+}
+
+#ui-header.shrink {
+  height: var(--header-height-shrink);
+}
+
+/* Aside Inspector Panel Shell - Isolated strictly to #inspector-panel ID */
+#inspector-panel {
+  position: absolute;
+  top: calc(var(--header-height) - 1px);
+  bottom: calc(var(--footer-height-base) - 1px);
+  right: 0;
+  width: var(--aside-width);
+  background: var(--canvas-bg);
+  border-left: 1px solid var(--text-silver);
+  padding: 0px 36px 12px 36px;
+  transform: translateX(100%);
+  transition: transform var(--duration-drawer) var(--ease-in-drawer);
+  will-change: transform;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  overflow-y: auto;
+}
+
+body[data-app-state="1"] #inspector-panel,
+#inspector-panel.open {
+  transform: translateX(0);
+  transition: transform var(--duration-drawer) var(--ease-out-drawer);
+}
+
+/* Internal article wrapper spacing */
+#inspector-content {
+  padding-top: 0;
+  margin-top: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =========================================================
+   BLACK HULL CHOREOGRAPHY: STAGED ENTRY & GROUPED FADE EXIT
+   Entry: Drawer slides in as an empty #080808 hull first; once docked,
+   1) .article-header floats in (.title-settled)
+   2) .kernel-bloc & .article-body float in (.body-settled)
+   Exit (.hull-exiting): Grouped title & body fade out to opacity 0
+   in 0.2s BEFORE the empty #080808 hull slides off-screen.
+   ========================================================= */
+#inspector-content.hull-staged .inspector-mobile-bar,
+#inspector-content.hull-staged .article-header,
+#inspector-content.hull-staged .bloc-article > header,
+#inspector-content.hull-staged > h1,
+#inspector-content.hull-staged > header {
+  opacity: 0;
+  transform: translate3d(0, 8px, 0);
+  transition: opacity var(--duration-normal) var(--ease-out-expo),
+              transform var(--duration-normal) var(--ease-out-expo);
+  will-change: opacity, transform;
+}
+
+#inspector-content.hull-staged.title-settled .inspector-mobile-bar,
+#inspector-content.hull-staged.title-settled .article-header,
+#inspector-content.hull-staged.title-settled .bloc-article > header,
+#inspector-content.hull-staged.title-settled > h1,
+#inspector-content.hull-staged.title-settled > header {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+#inspector-content.hull-staged .kernel-bloc,
+#inspector-content.hull-staged .article-body,
+#inspector-content.hull-staged .bloc-article > :not(.article-header):not(header),
+#inspector-content.hull-staged > :not(.inspector-mobile-bar):not(h1):not(header):not(.bloc-article) {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition: opacity var(--duration-slow) var(--ease-out-expo),
+              transform var(--duration-slow) var(--ease-out-expo);
+  will-change: opacity, transform;
+}
+
+#inspector-content.hull-staged.body-settled .kernel-bloc,
+#inspector-content.hull-staged.body-settled .article-body,
+#inspector-content.hull-staged.body-settled .bloc-article > :not(.article-header):not(header),
+#inspector-content.hull-staged.body-settled > :not(.inspector-mobile-bar):not(h1):not(header):not(.bloc-article) {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Rapid Grouped Exit Fade: Disappears in place before hull slides out */
+#inspector-content.hull-staged.hull-exiting .inspector-mobile-bar,
+#inspector-content.hull-staged.hull-exiting .article-header,
+#inspector-content.hull-staged.hull-exiting .bloc-article > header,
+#inspector-content.hull-staged.hull-exiting > h1,
+#inspector-content.hull-staged.hull-exiting > header,
+#inspector-content.hull-staged.hull-exiting .kernel-bloc,
+#inspector-content.hull-staged.hull-exiting .article-body,
+#inspector-content.hull-staged.hull-exiting .bloc-article > :not(.article-header):not(header),
+#inspector-content.hull-staged.hull-exiting > :not(.inspector-mobile-bar):not(h1):not(header):not(.bloc-article) {
+  opacity: 0 !important;
+  transform: translate3d(0, -4px, 0) !important;
+  transition: opacity var(--duration-micro) var(--ease-in),
+              transform var(--duration-micro) var(--ease-in) !important;
+  pointer-events: none !important;
+}
+
+/* Footer Shell */
+#ui-footer,
+footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--footer-height-base);
+  background-color: var(--canvas-bg);
+  border-top: 1px solid var(--text-silver);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  gap: 16px;
+  pointer-events: auto;
+}
+
+/* Top acetate veil and multiply overlays completely removed */
+#layer-acetate-veil {
+  display: none !important;
+}

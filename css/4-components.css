@@ -1,0 +1,1080 @@
+/* =========================================================================
+   SYS // 4. DISCRETE UI COMPONENTS
+   File: css/4-components.css
+   Archon Banner, Deck Typography, Footer Ticker, Dialog & Inspector Controls
+   Flush Right Quote Alignment Locked to 660px Aside Drawer Border
+   Nav Dialog Pinned to Bottom-Left Control Flank
+   Strict Hex Color Standard (#RRGGBB / #RRGGBBAA) // Zero RGB/RGBA Leaks
+   ========================================================================= */
+
+/* --- ROOT DIALS FOR ARCHON AMBIENT BREATHE --- */
+:root {
+  --archon-breathe-min: 0.86;
+  --archon-breathe-max: 0.94;
+  --archon-breathe-sat: 1.22;
+  --archon-breathe-duration: 14s;
+
+  --archon-active-brightness: 0.92;
+  --archon-hover-brightness: 1.04;
+
+  /* Mando único de duración para la atenuación lenta al retirar el cursor */
+  --archon-ease-out-duration: 5.8s;
+}
+
+/* =========================================================================
+   SECTION 4.1: ARCHON BANNER ASSET (UPPER LEFT C-FRAME)
+   Fixed parchment block displaying the illuminated manuscript asset.
+   Cycles across State 0 (Resting 3-Tier Breathe), State 1 (Open), and State 2.
+   Zero external box glow — all radiance isolated to the image contour.
+   ========================================================================= */
+
+/* --- 3-TIER LIGHT SHOW KEYFRAMES (IMAGE SILHOUETTE ONLY) --- */
+@keyframes archon-breathe {
+  0%, 100% {
+    filter: brightness(var(--archon-breathe-min)) 
+            contrast(1.10) 
+            saturate(var(--archon-breathe-sat))
+            drop-shadow(0 0 2px #B7A07C33);
+  }
+  50% {
+    filter: brightness(var(--archon-breathe-max)) 
+            contrast(1.15) 
+            saturate(1.36)
+            drop-shadow(0 0 8px #E28C4866)
+            drop-shadow(0 0 18px #B7A07C55);
+  }
+}
+
+.banner-left-asset {
+  position: relative;
+  height: 100%;
+  align-self: stretch;
+  width: auto;
+  max-width: none;
+  display: flex;
+  align-items: stretch;
+  flex-shrink: 0;
+  /* Matches Archon parchment tone to eliminate dark edge aliasing during scaling */
+  background-color: #9E8258;
+  border-right: 1px solid var(--link-white);
+  cursor: pointer;
+  pointer-events: auto;
+  overflow: visible;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* Base Rest State (State 0: 3-Tier Image Pulse Active) */
+.banner-img,
+.banner-left-asset img {
+  height: 100%;
+  width: auto;
+  object-fit: contain;
+  object-position: left center;
+  display: block;
+  animation: archon-breathe var(--archon-breathe-duration) ease-in-out infinite;
+  /* Atenuación exponencial de salida gobernada por la variable raíz */
+  transition: filter var(--archon-ease-out-duration) var(--ease-out-expo);
+  will-change: filter;
+}
+
+/* Hover State: Instant Tactile Ignition strictly within the image silhouette */
+.banner-left-asset:hover .banner-img,
+.banner-left-asset:hover img {
+  animation: none;
+  filter: brightness(var(--archon-hover-brightness)) 
+          contrast(1.18) 
+          saturate(1.42)
+          drop-shadow(0 0 10px #E28C48AA)
+          drop-shadow(0 0 24px #B7A07C99) !important;
+  /* Velocidad de encendido táctil al entrar con el ratón */
+  transition: filter 0.18s ease-out;
+}
+
+/* Active State 1: Archon Dossier Active & Open */
+body[data-app-state="1"] .banner-left-asset:not(:hover) .banner-img,
+body[data-app-state="1"] .banner-left-asset:not(:hover) img {
+  animation: none;
+  filter: brightness(var(--archon-active-brightness)) 
+          contrast(1.12) 
+          saturate(1.16)
+          drop-shadow(0 0 10px #4A7B7C66);
+  transition: filter var(--archon-ease-out-duration) var(--ease-out-expo);
+}
+
+/* Active State 2: Sun Active / Dossier Closed */
+body[data-app-state="2"] .banner-left-asset:not(:hover) .banner-img,
+body[data-app-state="2"] .banner-left-asset:not(:hover) img {
+  filter: brightness(var(--archon-breathe-min)) 
+          contrast(1.10) 
+          saturate(var(--archon-breathe-sat));
+  transition: filter var(--archon-ease-out-duration) var(--ease-out-expo);
+}
+
+.banner-left-asset:focus,
+.banner-left-asset:focus-visible {
+  outline: none;
+}
+
+
+/* =========================================================================
+   SECTION 4.2: HEADER & DECK TYPOGRAPHY
+   Branding lockup and typographic metadata decks in the top band.
+   ========================================================================= */
+
+#ui-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.brand-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-left: 16px;
+  margin-right: auto;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+.brand-assets-lockup {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  flex-shrink: 0;
+}
+
+/* Logomark SVG Sizing (Wordmark sized so Capone 'o' matches 27px height) */
+.brand-logo-img {
+  height: var(--brand-logo-height);
+  width: auto;
+  max-height: 100%;
+  object-fit: contain;
+  flex-shrink: 0;
+  transition: height var(--duration-header-shrink) var(--ease-out-expo);
+}
+
+/* Shrunk height for compact viewports/scrolled state */
+#ui-header.shrink .brand-logo-img {
+  height: var(--brand-logo-height-shrink);
+}
+
+/* Standalone Ominode / omicron mark: scales directly to the 'o' height */
+.brand-ominode-img {
+  height: var(--brand-ominode-height);
+  width: auto;
+  max-height: 100%;
+  object-fit: contain;
+  flex-shrink: 0;
+  transform: translateY(var(--ominode-offset-y));
+  transition: height var(--duration-header-shrink) var(--ease-out-expo);
+}
+
+#ui-header.shrink .brand-ominode-img {
+  height: var(--brand-ominode-height-shrink);
+}
+
+.deck-text-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+  overflow: hidden;
+  transform: translateY(var(--deck-offset-y));
+}
+
+.deck-1 {
+  color: var(--contrast-hi);
+  font-size: var(--deck-1-font-size);
+  line-height: 1.2;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  opacity: 0.95;
+  display: inline-block;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-transform: none !important;
+  flex-shrink: 0;
+}
+
+.deck-sub-group {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.deck-2 {
+  color: var(--text-silver);
+  font-size: var(--deck-sub-font-size);
+  line-height: 1.2;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.deck-3 {
+  color: var(--text-silver);
+  font-size: var(--deck-sub-font-size);
+  white-space: pre;
+  flex-shrink: 0;
+}
+
+.deck-4 {
+  color: var(--cahier-master);
+  font-size: var(--deck-sub-font-size);
+  line-height: 1.2;
+  opacity: var(--deck-sub-opacity);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#ui-header.shrink .deck-sub-group {
+  display: none;
+}
+
+
+/* =========================================================================
+   SECTION 4.3: FOOTER QUOTE TICKER
+   Rotating citation feed flush-right at the 660px vertical aside boundary.
+   ========================================================================= */
+
+.footer-quote-ticker {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+  /* Offsets the quote ticker boundary to dock flush with the 660px aside border */
+  margin-right: calc(var(--aside-width) - 20px);
+}
+
+.footer-quote-ticker__item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 1.2s ease-in-out, visibility 1.2s ease-in-out;
+}
+
+.footer-quote-ticker__item.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.footer-quote-ticker__text {
+  color: var(--text-silver);
+  font-size: 10.5px;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  opacity: 0.85;
+  text-align: right;
+}
+
+.footer-quote-ticker__author {
+  color: var(--cahier-master);
+  font-weight: 500;
+  font-size: 10.5px;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+
+/* =========================================================================
+   SECTION 4.4: FOOTER SYSTEM LABELS
+   Static system markers and copyright notices.
+   ========================================================================= */
+
+.footer-copyright {
+  color: var(--copyright-line);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-transform: none !important;
+}
+
+
+/* =========================================================================
+   SECTION 4.5: FOOTER ACTION CLUSTER
+   Interactive buttons on bottom left with Terpstra wipe hover effect
+   ========================================================================= */
+
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.footer-actions button,
+.btn-toggle,
+.btn-reset,
+#btn-toggle-sun-audio,
+#btn-toggle-nav,
+#btn-toggle-intro,
+#btn-toggle-labels,
+#btn-toggle-hud,
+#btn-graph-reset {
+  background-color: var(--canvas-bg);
+  background-image: linear-gradient(
+    to right,
+    color-mix(in srgb, var(--cahier-master) 18%, var(--canvas-bg)) 50%,
+    var(--canvas-bg) 50%
+  );
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  border: 1px solid var(--contrast-hi);
+  box-shadow: 0 0 8px #4A7B7C73;
+  color: var(--bright-white);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: none !important;
+  padding: 5px 12px;
+  height: 28px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 3px;
+  outline: none;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: background-position 0.24s cubic-bezier(0.25, 1, 0.5, 1),
+              border-color 0.2s var(--ease-out-expo),
+              color 0.2s var(--ease-out-expo),
+              box-shadow 0.2s var(--ease-out-expo),
+              opacity 0.2s var(--ease-out-expo);
+}
+
+.footer-actions button:hover,
+.btn-toggle:hover,
+.btn-reset:hover,
+#btn-toggle-sun-audio:hover,
+#btn-toggle-nav:hover,
+#btn-toggle-intro:hover,
+#btn-toggle-labels:hover,
+#btn-toggle-hud:hover,
+#btn-graph-reset:hover {
+  background-position: 0 0;
+  border-color: var(--cahier-master);
+  box-shadow: 0 0 10px #B7A07C8C;
+  color: var(--bright-white);
+}
+
+.footer-actions button:active,
+.btn-toggle.active,
+#btn-toggle-sun-audio.active,
+#btn-toggle-intro.active {
+  background-image: none;
+  background-color: var(--contrast-hi);
+  border-color: var(--bright-white);
+  color: var(--bright-white);
+  box-shadow: 0 0 10px #FCFCFC59;
+}
+
+#btn-toggle-labels.off,
+#btn-toggle-hud.off {
+  border-color: var(--vlink-grey);
+  color: var(--text-silver);
+  box-shadow: none;
+  opacity: 0.45;
+}
+
+#btn-toggle-labels.off:hover,
+#btn-toggle-hud.off:hover {
+  opacity: 0.85;
+  border-color: var(--text-silver);
+  box-shadow: none;
+  color: var(--bright-white);
+}
+
+#btn-graph-reset {
+  border-color: var(--bright-white);
+  letter-spacing: 0.06em;
+  padding: 5px 10px;
+}
+
+#btn-graph-reset .btn-icon,
+.btn-reset .btn-icon {
+  width: 14px;
+  height: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  stroke: currentColor;
+  transition: transform 0.3s var(--ease-out-expo);
+}
+
+#btn-graph-reset:hover .btn-icon,
+.btn-reset:hover .btn-icon {
+  transform: rotate(-136deg);
+  color: var(--bright-white);
+}
+
+.btn-system {
+  background: #FFFFFF08;
+  border: 1px solid var(--text-silver);
+  color: var(--text-silver);
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: none !important;
+  padding: 6px 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  touch-action: manipulation;
+  border-radius: 2px;
+  transition: background-color 0.2s var(--ease-out-expo),
+              border-color 0.2s var(--ease-out-expo),
+              color 0.2s var(--ease-out-expo),
+              transform 0.1s ease;
+}
+
+.btn-system:hover {
+  background: #4A7B7C26;
+  border-color: var(--contrast-hi);
+  color: #FFFFFF;
+}
+
+.btn-system:hover .btn-icon {
+  transform: rotate(-90deg);
+}
+
+/* --- SOLAR AUDIO FOOTER TRIGGER & FLYOUT DOSSIER --- */
+.footer-solar-audio-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.audio-wave-icon {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  width: 11px;
+  height: 9px;
+  margin-right: 2px;
+}
+
+/* Crisp 2px integer line width: eliminates subpixel raster disparity */
+.audio-wave-bar {
+  display: inline-block;
+  width: 2px;
+  height: 2px;
+  background-color: var(--cahier-master);
+  transition: height 0.2s var(--ease-out);
+}
+
+#btn-toggle-sun-audio.active .audio-wave-bar.bar-1 {
+  background-color: var(--cahier-master);
+  animation: solar-bar-pulse 1.1s ease-in-out infinite alternate;
+}
+
+#btn-toggle-sun-audio.active .audio-wave-bar.bar-2 {
+  background-color: var(--cahier-master);
+  animation: solar-bar-pulse 0.85s ease-in-out infinite alternate 0.18s;
+}
+
+#btn-toggle-sun-audio.active .audio-wave-bar.bar-3 {
+  background-color: var(--cahier-master);
+  animation: solar-bar-pulse 1.35s ease-in-out infinite alternate 0.35s;
+}
+
+@keyframes solar-bar-pulse {
+  0% { height: 2px; }
+  100% { height: 9px; }
+}
+
+/* Expanded by 20% (310px -> 372px) to accommodate full uncompressed prose */
+.solar-audio-popover {
+  position: absolute;
+  bottom: calc(100% + 10px);
+  right: 0;
+  width: 372px;
+  max-width: calc(100vw - 32px);
+  background: #080808F5;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--cahier-master);
+  box-shadow: 0 16px 36px #000000E6, 0 0 10px #B7A07C26;
+  border-radius: 2px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  z-index: 9999;
+}
+
+.solar-audio-popover[hidden] {
+  display: none !important;
+}
+
+/* Auto-dismiss popover whenever any aside inspector panel is active */
+body.panel-open .solar-audio-popover,
+body[data-app-state="1"] .solar-audio-popover,
+#inspector-panel.open ~ #ui-footer .solar-audio-popover {
+  display: none !important;
+}
+
+.popover-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--vlink-grey);
+  padding-bottom: 5px;
+}
+
+.popover-tag {
+  font-family: var(--font-mono);
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--cahier-master);
+  text-transform: none;
+}
+
+.popover-close-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-silver);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1;
+  padding: 1px 4px;
+  cursor: pointer;
+  outline: none;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.popover-close-btn:hover {
+  color: var(--bright-white);
+  border-color: var(--cahier-master);
+}
+
+.popover-description {
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--text-silver);
+  margin: 0;
+}
+
+/* --- SOLAR VOLUME CONTROL SLIDER --- */
+.popover-volume-control {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--callout-hz);
+  border: 1px solid #B7A07C4D;
+  padding: 6px 8px;
+  border-radius: 2px;
+  margin: 2px 0;
+}
+
+.popover-volume-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--font-mono);
+  font-size: 8px;
+  color: var(--text-silver);
+}
+
+.vol-label-tag {
+  color: var(--cahier-master);
+  font-weight: 600;
+}
+
+.vol-label-val {
+  color: var(--bright-white);
+  font-variant-numeric: tabular-nums;
+}
+
+.popover-volume-control input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 3px;
+  background: var(--copyright-line);
+  outline: none;
+  cursor: pointer;
+  padding: 0;
+  margin: 2px 0 0 0;
+}
+
+.popover-volume-control input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 8px;
+  height: 8px;
+  background: var(--cahier-master);
+  cursor: pointer;
+  border-radius: 1px;
+}
+
+.popover-volume-control input[type="range"]::-moz-range-thumb {
+  width: 8px;
+  height: 8px;
+  background: var(--cahier-master);
+  border: none;
+  cursor: pointer;
+  border-radius: 1px;
+}
+
+.popover-links {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  border-top: 1px solid #5A5A5A40;
+  padding-top: 6px;
+}
+
+.popover-source-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--cahier-master);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.popover-source-link:hover {
+  color: var(--bright-white);
+  text-decoration: underline;
+}
+
+.popover-source-link .external-icon {
+  stroke: currentColor;
+  flex-shrink: 0;
+}
+
+
+/* =========================================================================
+   SECTION 4.6: SPATIAL NAVIGATION MODAL DIALOG
+   Pinned overlay displaying controls and key mappings.
+   Anchored directly above the bottom-left controls cluster.
+   ========================================================================= */
+
+dialog#nav-dialog {
+  position: fixed !important;
+  top: auto !important;
+  left: 20px !important;
+  right: auto !important;
+  bottom: calc(var(--footer-height-base) + 12px) !important;
+  margin: 0 !important;
+  padding: 0;
+  width: 320px;
+  max-width: calc(100vw - 40px);
+  background: #080808F0;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--contrast-hi);
+  box-shadow: 0 16px 36px #000000E6, 0 0 12px #4A7B7C33;
+  border-radius: 2px;
+  color: var(--text-silver);
+  z-index: 9999;
+  outline: none;
+}
+
+dialog#nav-dialog:focus,
+dialog#nav-dialog:focus-visible {
+  outline: none;
+  box-shadow: 0 16px 36px #000000E6, 0 0 12px #4A7B7C33;
+}
+
+dialog#nav-dialog::backdrop {
+  background: #00000073;
+}
+
+.nav-dialog-inner {
+  padding: 14px 16px;
+  font-family: var(--font-mono);
+}
+
+.nav-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--vlink-grey);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+}
+
+.nav-dialog-title {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--cahier-master);
+  text-transform: none !important;
+}
+
+.btn-dialog-close {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  color: var(--text-silver);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1;
+  padding: 2px 6px;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  transition: color var(--duration-fast) var(--ease-out),
+              border-color var(--duration-fast) var(--ease-out),
+              background-color var(--duration-fast) var(--ease-out);
+}
+
+.btn-dialog-close:focus,
+.btn-dialog-close:focus-visible {
+  outline: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.btn-dialog-close:hover {
+  color: var(--bright-white);
+  border-color: var(--cahier-master);
+  background-color: color-mix(in srgb, var(--cahier-master) 18%, var(--canvas-bg));
+}
+
+.nav-dialog-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 10.5px;
+}
+
+.nav-dialog-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.nav-key-binding {
+  color: var(--text-silver);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-key-action {
+  color: var(--bright-white);
+  text-align: right;
+  font-weight: 400;
+}
+
+.nav-dialog-grid kbd {
+  background: var(--callout-hz);
+  border: 1px solid var(--vlink-grey);
+  color: var(--cahier-master);
+  padding: 2px 6px;
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  border-radius: 2px;
+}
+
+
+/* =========================================================================
+   SECTION 4.7: PER-NODE INSPECTOR CONTROLS & CALLOUTS
+   Sliders, dropdown selectors, and metadata callouts in the aside drawer.
+   ========================================================================= */
+
+.inspector-node-controls {
+  background: var(--callout-hz);
+  border: 1px solid var(--cahier-master);
+  padding: 14px 16px;
+  margin: 16px 0 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.inspector-node-controls__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #B7A07C40;
+  padding-bottom: 6px;
+}
+
+.inspector-node-controls__title {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: none !important;
+  letter-spacing: 0;
+}
+
+
+/* =========================================================================
+   SECTION 4.8: UNIVERSAL GRAPHIC LIGHTBOX DIALOG STAGE (TWO-COLUMN EDITORIAL SPREAD)
+   Left Column: Perfectly proportioned visual media (image/SVG) preserving aspect ratio
+   Right Column: Scrollable full editorial dossier & multi-paragraph typography
+   ========================================================================= */
+dialog#graphic-lightbox-dialog {
+  position: fixed !important;
+  inset: 0 !important;
+  margin: auto !important;
+  padding: 0;
+  width: min(94vw, 1540px);
+  height: min(88vh, 900px);
+  min-width: 680px;
+  min-height: 480px;
+  max-width: 98vw;
+  max-height: 96vh;
+  resize: both;
+  background: #080808F8;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--cahier-master);
+  box-shadow: 0 24px 64px #000000FA, 0 0 24px #B7A07C2E;
+  border-radius: 4px;
+  color: var(--text-silver);
+  z-index: 10005;
+  outline: none;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+/* Authentic Cahier-toned corner resize grip */
+dialog#graphic-lightbox-dialog::-webkit-resizer {
+  background-color: #171717;
+  background-image: radial-gradient(circle, #B7A07C 1.5px, transparent 1.5px);
+  background-size: 5px 5px;
+  border-top: 1px solid #B7A07C59;
+  border-left: 1px solid #B7A07C59;
+}
+
+dialog#graphic-lightbox-dialog::backdrop {
+  background: #000000CC;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.lightbox-dialog-inner {
+  display: flex;
+  flex-direction: column;
+  padding: 20px 28px 24px 28px;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.lightbox-dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid var(--vlink-grey);
+  padding-bottom: 12px;
+  flex-shrink: 0;
+}
+
+.lightbox-header-left {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.lightbox-tag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--contrast-hi);
+  text-transform: uppercase;
+}
+
+.lightbox-title {
+  font-family: var(--font-sans);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--bright-white);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* Two-Column Editorial Spread Container */
+.lightbox-canvas-stage {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(320px, 44fr) minmax(380px, 56fr);
+  gap: 24px;
+  background: #040404;
+  border: 1px solid #1F1F1D;
+  border-radius: 3px;
+  padding: 20px;
+  overflow: hidden;
+  box-sizing: border-box;
+  align-items: stretch;
+}
+
+/* Left Column: Visual Asset Frame (Preserves true aspect ratio) */
+.lightbox-visual-pane {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #080808;
+  border: 1px solid #5A5A5A40;
+  border-radius: 2px;
+  padding: 12px;
+  overflow: hidden;
+  height: 100%;
+}
+
+.lightbox-visual-pane svg {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.lightbox-visual-pane img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Right Column: Scrollable Editorial Prose Pane */
+.lightbox-editorial-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 4px 12px 4px 4px;
+  overflow-y: auto;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  line-height: 1.65;
+  color: var(--text-silver);
+  box-sizing: border-box;
+  height: 100%;
+}
+
+.lightbox-editorial-pane h4 {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--bright-white);
+  margin: 0 0 0.35rem 0;
+}
+
+.lightbox-editorial-pane p {
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  margin: 0 0 0.85rem 0;
+}
+
+.lightbox-editorial-pane strong {
+  color: var(--bright-white);
+  font-weight: 600;
+}
+
+/* Lightbox Editorial Pane Hyperlinks (Brett Terpstra Gradient Wipe) */
+.lightbox-editorial-pane a {
+  color: var(--cahier-master);
+  text-decoration: underline;
+  text-decoration-color: #B7A07C66;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  padding: 0.05em 0.2em;
+  margin: -0.05em -0.2em;
+  border-radius: 2px;
+  background-image: linear-gradient(
+    to right,
+    var(--cahier-master) 50%,
+    transparent 50%
+  );
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  transition: 
+    background-position 0.22s cubic-bezier(0.25, 1, 0.5, 1),
+    color 0.16s ease-in-out,
+    text-decoration-color 0.16s ease-in-out;
+}
+
+.lightbox-editorial-pane a:hover,
+.lightbox-editorial-pane a:focus-visible {
+  background-position: 0 0;
+  color: var(--canvas-bg);
+  text-decoration-color: transparent;
+  outline: none;
+}
+
+/* Custom scrollbar for editorial pane */
+.lightbox-editorial-pane::-webkit-scrollbar,
+.lightbox-dialog-caption::-webkit-scrollbar {
+  width: 4px;
+}
+
+.lightbox-editorial-pane::-webkit-scrollbar-track,
+.lightbox-dialog-caption::-webkit-scrollbar-track {
+  background: #080808;
+}
+
+.lightbox-editorial-pane::-webkit-scrollbar-thumb,
+.lightbox-dialog-caption::-webkit-scrollbar-thumb {
+  background: var(--vlink-grey);
+  border-radius: 2px;
+}
+
+/* Deprecated single-stage fallback container rules */
+.lightbox-dialog-caption {
+  display: none !important;
+}
+
+/* Cursor affordance for inspectable figures */
+#inspector-panel figure.bloc-figure,
+#inspector-panel figure.article-figure {
+  cursor: zoom-in;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#inspector-panel figure.bloc-figure:hover,
+#inspector-panel figure.article-figure:hover {
+  border-color: var(--cahier-master) !important;
+  box-shadow: 0 0 10px #B7A07C33;
+}

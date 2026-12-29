@@ -1,0 +1,401 @@
+<!-- Index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>fluidCymatics studio</title>
+
+  <!-- High-Priority Font Preconnect & Preload Interlock (Eliminates FOUT / Font Pop) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Proza+Libre:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Proza+Libre:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicons/favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/favicons/favicon-96x96.png?v=2">
+  <link rel="shortcut icon" href="assets/favicons/favicon.ico?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicons/apple-touch-icon.png">
+
+  <!-- KaTeX Mathematical Typesetting Engine -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  
+  <!-- Production Stylesheet -->
+  <link rel="stylesheet" href="css/main.css">
+
+  <!-- Unified Three.js r128 Library Import Map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+
+  <!-- =======================================================================
+       LAYER 1: Base Diorama Space Background
+       ======================================================================= -->
+  <div id="layer-diorama-bg" class="layer pass-through"></div>
+
+  <!-- =======================================================================
+       LAYER 1.5: 2D Painted Nebula Backdrop Flat
+       ======================================================================= -->
+  <div id="layer-nebula-flat" class="layer pass-through">
+    <img src="assets/nebula-layer.jpeg" alt="Celestial Nebula Backdrop" id="nebula-flat-img">
+  </div>
+
+  <!-- =======================================================================
+       LAYER 2: Star Engine Background (HTML5 2D Canvas)
+       ======================================================================= -->
+  <div id="layer-star-engine" class="layer pass-through">
+    <canvas id="starfield-canvas"></canvas>
+  </div>
+
+  <!-- =======================================================================
+       LAYER 4: 3D Graph WebGL Canvas Shell + Foreground Sun Hit Trigger
+       ======================================================================= -->
+  <div id="layer-3d-graph" class="layer interactive">
+    <canvas id="graph-canvas"></canvas>
+    <div id="labels-container"></div>
+    <div id="sun-hit-trigger" role="button" tabindex="0" aria-label="Toggle Solar Arc Breakdown Inspector Drawer"></div>
+  </div>
+
+  <!-- =======================================================================
+       LAYER 5: Primary C-Frame Header (Bilateral Structural Lockup)
+       ======================================================================= -->
+  <header id="ui-header" class="interactive">
+    <!-- Left Cell: Tactile Archon Plate -->
+    <div class="banner-left-asset" role="button" tabindex="0" aria-label="Toggle Archon Manuscript Dossier">
+      <img src="assets/archon.png" alt="Archon Anchor" class="banner-img">
+    </div>
+
+    <!-- Active Bilateral Span across Black Void -->
+    <div class="brand-wrapper">
+      <!-- Stage Left Anchor: Unified Logomark (Wordmark + Ominode Mark) -->
+      <div class="brand-assets-lockup">
+        <img src="assets/FluidCymaticsStudioLogomark.svg" alt="fluidCymatics studio" class="brand-logo-img">
+      </div>
+
+      <!-- Stage Right Anchor: Scaled Typographic Deck Flank (Exact Verbatim Copy) -->
+      <div class="deck-text-block">
+        <span class="deck-1">Front-End Spatial &amp; Structural Dynamics</span>
+        <div class="deck-sub-group">
+          <span class="deck-2">Knowledge Architecture</span>
+          <span class="deck-3">&bull;</span>
+          <span class="deck-4">Modeling fluid information interfaces through field geometry and material logic</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       LAYER 6: 2D Footer Controls
+       ======================================================================= -->
+  <footer id="ui-footer" class="interactive">
+    <div class="footer-actions">
+      <button class="btn-reset" id="btn-graph-reset" type="button" aria-label="Reset Spatial Lattice Orientation">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+          <path d="M3 3v5h5"/>
+        </svg>
+        Reset
+      </button>
+
+      <button class="btn-toggle" id="btn-toggle-labels" type="button" aria-label="Toggle Node Labels">
+        Labels
+      </button>
+
+      <button class="btn-toggle" id="btn-toggle-nav" type="button" aria-label="Toggle Spatial Navigation Guide" onclick="const d=document.getElementById('nav-dialog'); if(d.open){d.close();}else{d.showModal();d.focus();}">
+        Nav
+      </button>
+
+      <button class="btn-toggle" id="btn-toggle-intro" type="button" aria-label="Toggle Studio Intro Dossier">
+        Intro
+      </button>
+
+      <!-- Proscenium Plate Attribution Hook -->
+      <button class="btn-toggle" id="btn-toggle-proscenium" type="button" aria-label="Toggle Proscenium Attribution Dossier">
+        Chesley Bonestell
+      </button>
+
+      <!-- SOHO Solar Audio Trigger & Flyout Dossier -->
+      <div class="footer-solar-audio-wrap">
+        <button class="btn-toggle" id="btn-toggle-sun-audio" type="button" aria-expanded="false" aria-controls="solar-audio-popover" aria-label="Toggle Sun sounds">
+          <span class="audio-wave-icon" aria-hidden="true">
+            <span class="audio-wave-bar bar-1"></span>
+            <span class="audio-wave-bar bar-2"></span>
+            <span class="audio-wave-bar bar-3"></span>
+          </span>
+          Sun sounds
+        </button>
+
+        <!-- Native Audio Element referencing Three Modes (Twice as Slow) Chord Asset -->
+        <audio id="solar-audio" preload="auto" loop src="assets/audio/three_modes_f2.mp3"></audio>
+
+        <aside id="solar-audio-popover" class="solar-audio-popover" hidden aria-hidden="true">
+          <div class="popover-header">
+            <span class="popover-tag">Solar Helioseismology</span>
+            <button id="btn-close-solar-popover" type="button" class="popover-close-btn" aria-label="Close solar audio info">&times;</button>
+          </div>
+          <p class="popover-description">
+            Deep beneath the photosphere, violent convective turbulence sets up resonant acoustic pressure waves that ring throughout the solar interior. The Michelson Doppler Imager (MDI) aboard SOHO continuously recorded forty days of these low-frequency surface oscillations. Transposed approximately 42,000 times to scale them out of the infrasonic range (~3.3 mHz), they become audible here as an acoustic chord of the star’s fundamental resonant modes.
+          </p>
+
+          <!-- Precision Solar Volume Slider Module (Calibrated to 68% Baseline) -->
+          <div class="popover-volume-control">
+            <div class="popover-volume-labels">
+              <span class="vol-label-tag">Output Gain</span>
+              <span id="solar-vol-readout" class="vol-label-val">68%</span>
+            </div>
+            <input id="solar-volume-slider" type="range" min="0" max="1" step="0.01" value="0.68" aria-label="Solar sound volume">
+          </div>
+
+          <div class="popover-links">
+            <a href="https://solar-center.stanford.edu/singing/SOUNDS/" target="_blank" rel="noopener noreferrer" class="popover-source-link">
+              <span>Dr. Alexander Kosovichev (Stanford Solar Center)</span>
+              <svg class="external-icon" viewBox="0 0 12 12" width="9" height="9" aria-hidden="true">
+                <path d="M3 1h8v8M11 1L1 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <a href="https://www.nasa.gov/solar-system/sounds-of-the-sun/" target="_blank" rel="noopener noreferrer" class="popover-source-link">
+              <span>SOHO / MDI (ESA &amp; NASA Goddard)</span>
+              <svg class="external-icon" viewBox="0 0 12 12" width="9" height="9" aria-hidden="true">
+                <path d="M3 1h8v8M11 1L1 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+
+    <div class="footer-copyright">
+      &copy; fluidCymatics
+    </div>
+
+    <div class="footer-quote-ticker" id="footer-ticker">
+      <div class="footer-quote-ticker__item active">
+        <span class="footer-quote-ticker__text">&ldquo;Active white space is an essential structural element.&rdquo;</span>
+        <span class="footer-quote-ticker__author">&mdash; Jan Tschichold</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       SPATIAL NAVIGATION MODAL DIALOG
+       ======================================================================= -->
+  <dialog id="nav-dialog" class="nav-dialog-box" tabindex="-1" onclick="if(event.target===this)this.close()">
+    <div class="nav-dialog-inner">
+      <header class="nav-dialog-header">
+        <span class="nav-dialog-title">#SPATIAL // NAVIGATION CONTROLS</span>
+        <button type="button" class="btn-dialog-close" onclick="document.getElementById('nav-dialog').close()" aria-label="Close">✕</button>
+      </header>
+      <div class="nav-dialog-grid">
+        <div class="nav-dialog-row">
+          <span class="nav-key-binding"><kbd>Left Click</kbd> + Drag</span>
+          <span class="nav-key-action">Orbit &amp; tilt lattice</span>
+        </div>
+        <div class="nav-dialog-row">
+          <span class="nav-key-binding"><kbd>Right Click</kbd> + Drag</span>
+          <span class="nav-key-action">Pan camera plane</span>
+        </div>
+        <div class="nav-dialog-row">
+          <span class="nav-key-binding"><kbd>Scroll</kbd></span>
+          <span class="nav-key-action">Dolly depth distance</span>
+        </div>
+        <div class="nav-dialog-row">
+          <span class="nav-key-binding"><kbd>Left Click</kbd> Node</span>
+          <span class="nav-key-action">Inspect &amp; focal lock</span>
+        </div>
+        <div class="nav-dialog-row">
+          <span class="nav-key-binding"><kbd>Reset</kbd></span>
+          <span class="nav-key-action">Reset view</span>
+        </div>
+        <div class="nav-dialog-row">
+          <span class="nav-key-binding"><kbd>Reset</kbd> Shift</span>
+          <span class="nav-key-action">Start over</span>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =======================================================================
+       UNIVERSAL GRAPHIC LIGHTBOX DIALOG (FULL-STAGE INSPECTION)
+       ======================================================================= -->
+  <dialog id="graphic-lightbox-dialog" class="lightbox-dialog-box" tabindex="-1" onclick="if(event.target===this)this.close()">
+    <div class="lightbox-dialog-inner">
+      <header class="lightbox-dialog-header">
+        <div class="lightbox-header-left">
+          <span class="lightbox-tag">Analytical Vector Schematic</span>
+          <h3 id="lightbox-dialog-title" class="lightbox-title">Schematic Inspector</h3>
+        </div>
+        <button type="button" class="btn-dialog-close" id="btn-close-lightbox" onclick="document.getElementById('graphic-lightbox-dialog').close()" aria-label="Close dialog">Close ✕</button>
+      </header>
+      <div id="lightbox-mount-target" class="lightbox-canvas-stage">
+        <!-- Enlarged SVG mounts here dynamically -->
+      </div>
+      <footer id="lightbox-caption-target" class="lightbox-dialog-caption"></footer>
+    </div>
+  </dialog>
+
+  <!-- =======================================================================
+       LAYER 7: 2D Slideout Sidebar
+       ======================================================================= -->
+  <aside id="inspector-panel" class="interactive">
+    <div id="inspector-content"></div>
+  </aside>
+
+  <!-- =======================================================================
+       TOP ACETATE VEIL (FULL-BLEED MASTER OPTICAL UNIFIER)
+       ======================================================================= -->
+  <div id="layer-acetate-veil" class="layer pass-through"></div>
+
+  <!-- =======================================================================
+       CORE APPLICATION SCRIPTS
+       ======================================================================= -->
+  <script src="js/_starfield.app.js" defer></script>
+  <script src="js/_quote.app.js" defer></script>
+
+  <!-- High-Fidelity Solar Audio & Studio Intro Dossier Controller -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Studio Intro Dossier Injection Template
+      const introBtn = document.getElementById('btn-toggle-intro');
+      const inspectorPanel = document.getElementById('inspector-panel');
+      const inspectorContent = document.getElementById('inspector-content');
+
+      const INTRO_DOSSIER_HTML = `
+        <article class="bloc-article">
+          <div class="inspector-mobile-bar" onclick="document.body.removeAttribute('data-app-state'); document.getElementById('inspector-panel').classList.remove('open');">
+            <span class="inspector-mobile-bar__title">#STUDIO // ORIENTATION</span>
+            <button type="button" class="inspector-mobile-bar__btn">✕</button>
+          </div>
+          <header class="article-header">
+            <span class="dossier-eyebrow">#PROSPECTUS // KNOWLEDGE ARCHITECTURE</span>
+            <h1 class="dossier-title">fluidCymatics studio</h1>
+            <p class="dossier-lead">Modeling fluid information interfaces through field geometry, orbital spatial graph lattices, and acoustic material logic.</p>
+          </header>
+          <div class="article-body">
+            <h2>Front-End Spatial &amp; Structural Dynamics</h2>
+            <p>Traditional two-dimensional interfaces flatten knowledge into hierarchical menus, linear scrolls, and disconnected panes. <strong>fluidCymatics</strong> approaches interface design as physical architecture: a continuous spatial volume where information structures behave like celestial bodies and resonating substrates governed by immutable mechanical laws.</p>
+            
+            <p>Every orbital body in this scene graph anchors a discrete conceptual node—ranging from Bach&rsquo;s algorithmic polyphony and Xenakis&rsquo;s ruled hyperbolic geometry to the mid-century hard vacuum aesthetics of Chesley Bonestell. The lattice dynamically balances tension, gravity, and inertial momentum to keep relationships legible across infinite depth.</p>
+            
+            <h2>Navigation &amp; Investigation</h2>
+            <p>The coordinate plane responds to direct spatial manipulation. Orbit, pan, and dolly using the primary mouse bindings or open the <strong>Nav</strong> guide below for key mappings. Selecting any node draws it into focal lock, pulling the corresponding theoretical dossier into this hull.</p>
+
+            <div class="bloc-card">
+              <h4>Active Engineering Laboratory</h4>
+              <p>This database is an active engineering laboratory. Every file, module, and structural brick is currently subject to random, unannounced edits and structural fragmentation as the system aligns to a shifting landscape.</p>
+            </div>
+          </div>
+        </article>
+      `;
+
+      if (introBtn && inspectorPanel && inspectorContent) {
+        introBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+
+          const isOpen = inspectorPanel.classList.contains('open') && introBtn.classList.contains('active');
+
+          if (isOpen) {
+            document.body.removeAttribute('data-app-state');
+            inspectorPanel.classList.remove('open');
+            introBtn.classList.remove('active');
+          } else {
+            // Dismiss active buttons
+            document.querySelectorAll('.footer-actions button').forEach(b => b.classList.remove('active'));
+
+            introBtn.classList.add('active');
+            inspectorContent.innerHTML = INTRO_DOSSIER_HTML;
+            inspectorContent.className = 'hull-staged';
+
+            document.body.setAttribute('data-app-state', '1');
+            inspectorPanel.classList.add('open');
+
+            // Trigger black hull choreography
+            requestAnimationFrame(() => {
+              inspectorContent.classList.add('title-settled');
+              setTimeout(() => {
+                inspectorContent.classList.add('body-settled');
+              }, 160);
+            });
+          }
+        });
+      }
+
+      // Audio Controller
+      const audio = document.getElementById('solar-audio');
+      const btn = document.getElementById('btn-toggle-sun-audio');
+      const popover = document.getElementById('solar-audio-popover');
+      const closeBtn = document.getElementById('btn-close-solar-popover');
+      const volSlider = document.getElementById('solar-volume-slider');
+      const volReadout = document.getElementById('solar-vol-readout');
+
+      if (!audio || !btn) return;
+
+      // Initialize default volume calibrated to 68%
+      audio.volume = 0.68;
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+
+        if (audio.paused) {
+          const playPromise = audio.play();
+
+          btn.classList.add('active');
+          btn.setAttribute('aria-expanded', 'true');
+          if (popover) {
+            popover.removeAttribute('hidden');
+            popover.setAttribute('aria-hidden', 'false');
+          }
+
+          if (playPromise !== undefined) {
+            playPromise.catch((err) => {
+              console.warn('Playback error (check assets/audio/three_modes_f2.mp3 path):', err);
+            });
+          }
+        } else {
+          audio.pause();
+          btn.classList.remove('active');
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Volume slider binding
+      if (volSlider && volReadout) {
+        volSlider.addEventListener('input', (e) => {
+          const val = parseFloat(e.target.value);
+          audio.volume = val;
+          volReadout.textContent = Math.round(val * 100) + '%';
+        });
+      }
+
+      if (closeBtn && popover) {
+        closeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          popover.setAttribute('hidden', '');
+          popover.setAttribute('aria-hidden', 'true');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!popover.contains(e.target) && e.target !== btn) {
+            popover.setAttribute('hidden', '');
+            popover.setAttribute('aria-hidden', 'true');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+    });
+  </script>
+  
+  <!-- Modular 3D ES Graph Engine (Busted Cache to v=1039) -->
+  <script type="module" src="js/graph.main.js?v=1039"></script>
+
+</body>
+</html>

@@ -285,18 +285,21 @@ body {
 
 .header-watermark {
   width: var(--wallport-width);
-  height: auto;
+  height: var(--wallport-width);
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
   background-color: #ffffff;
   opacity: 1;
   border: 0;
   padding: 0;
+  object-position: center;
   border-radius: 50%;
   transition: box-shadow 180ms ease, filter 180ms ease;
   display: block;
 }
 
 .header-watermark:hover {
-  box-shadow: 0 0 0 1.5px var(--cahier);
+  box-shadow: 0 0 0 3px var(--link-silver);
 }
 
 .flourish-cc {
@@ -343,7 +346,7 @@ body {
 }
 
 .header-seal:hover {
-  box-shadow: 0 0 0 1.5px var(--cahier);
+  box-shadow: 0 0 0 2px var(--silver);
 }
 
 .header-wordmark {

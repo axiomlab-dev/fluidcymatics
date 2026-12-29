@@ -385,7 +385,7 @@ body {
   font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
   font-size: 14px;
   font-weight: 600;
-  letter-spacing: 1.4px;
+  letter-spacing: 1.1px;
   line-height: 1.1;
 }
 
@@ -545,7 +545,9 @@ body {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.15s ease, visibility 0.15s ease;
+  font-weight: 500;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease, visibility 0.35s ease;
   z-index: 1200;
 }
 
@@ -569,6 +571,7 @@ body {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+  transform: translateY(0);
 }
 
 .bp-popover p {
@@ -701,10 +704,18 @@ body {
   margin-right: 6px;
 }
 
+.omitamza660 {
+  display: block;
+  height: 12.0em;
+  width: auto;
+  margin: 0 auto;
+}
+
+
 /* Lead-in first line of the toad monotropism popover */
 .bp-popover .bp-toad-lead {
   color: var(--teal-lightest);
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.35;
   letter-spacing: 0.01em;

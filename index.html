@@ -1,567 +1,401 @@
-
+<!-- Index.html -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>fluidCymatics.dev</title>
-  
-  <link rel="stylesheet" href="styles.css">
+  <title>fluidCymatics studio</title>
 
+  <!-- High-Priority Font Preconnect & Preload Interlock (Eliminates FOUT / Font Pop) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Proza+Libre:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Proza+Libre:ital,wght@0,400;0,600;0,700;1,400&display=swap">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicons/favicon.svg?v=2">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/favicons/favicon-96x96.png?v=2">
+  <link rel="shortcut icon" href="assets/favicons/favicon.ico?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicons/apple-touch-icon.png">
+
+  <!-- KaTeX Mathematical Typesetting Engine -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+  
+  <!-- Production Stylesheet -->
+  <link rel="stylesheet" href="css/main.css">
+
+  <!-- Unified Three.js r128 Library Import Map -->
   <script type="importmap">
     {
       "imports": {
-        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
-        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+        "three": "https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.module.js"
       }
     }
   </script>
-
-  <!-- High-DPI PNG Icon -->
-  <link rel="icon" type="image/png" sizes="96x96" href="/assets/ominode/ominode-96.png">
-
-  <!-- Legacy ICO Fallback -->
-  <link rel="icon" type="image/x-icon" href="/assets/ominode/ominode.ico">
-
-  <!-- Apple Touch Icon -->
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/ominode/apple-touch-ominode.png">
 </head>
 <body>
 
-  <!-- WebGL Render Canvas Target -->
-  <div id="scene-container"></div>
+  <!-- =======================================================================
+       LAYER 1: Base Diorama Space Background
+       ======================================================================= -->
+  <div id="layer-diorama-bg" class="layer pass-through"></div>
 
-  <!-- HTML Labels Projected from 3D Space -->
-  <div id="labels-container"></div>
-
-  <!-- Persistent Header Banner -->
-  <header id="ui-header">
-    <div class="banner-left-asset">
-      <img src="assets/book200.png" alt="Historical parchment manuscript displaying a classic Euclidean geometric proof with intersecting circles and an inscribed triangle matrix. Annotations written in original Latin cursive script detail proportional spatial relationships and chord projections across the vesica field. Serves as a historical precursor to modern field geometry, illustrating early human mapping of spatial dynamics long before digital WebGL rendering." class="banner-img">
-    </div>
-
-<div class="brand-wrapper">
-  <img src="assets/fluidCymatics-Studio202-black.png" alt="fluidCymatics Logo" class="brand-logo-img">
-  <div class="brand-text-block">
-    <div class="brand-line-2">Front-End Spatial &amp; Structural Dynamics</div>
-    <div class="brand-line-3">
-      <span style="color: var(--color-text-white);">Knowledge Architect &mdash;</span> Modeling fluid information interfaces through field geometry and material logic
-    </div>
+  <!-- =======================================================================
+       LAYER 1.5: 2D Painted Nebula Backdrop Flat
+       ======================================================================= -->
+  <div id="layer-nebula-flat" class="layer pass-through">
+    <img src="assets/nebula-layer.jpeg" alt="Celestial Nebula Backdrop" id="nebula-flat-img">
   </div>
-</div>
 
-    <div class="header-controls">
-      <button id="btn-reset-graph" class="btn-system" title="Reset Camera & Graph Field">
-        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+  <!-- =======================================================================
+       LAYER 2: Star Engine Background (HTML5 2D Canvas)
+       ======================================================================= -->
+  <div id="layer-star-engine" class="layer pass-through">
+    <canvas id="starfield-canvas"></canvas>
+  </div>
+
+  <!-- =======================================================================
+       LAYER 4: 3D Graph WebGL Canvas Shell + Foreground Sun Hit Trigger
+       ======================================================================= -->
+  <div id="layer-3d-graph" class="layer interactive">
+    <canvas id="graph-canvas"></canvas>
+    <div id="labels-container"></div>
+    <div id="sun-hit-trigger" role="button" tabindex="0" aria-label="Toggle Solar Arc Breakdown Inspector Drawer"></div>
+  </div>
+
+  <!-- =======================================================================
+       LAYER 5: Primary C-Frame Header (Bilateral Structural Lockup)
+       ======================================================================= -->
+  <header id="ui-header" class="interactive">
+    <!-- Left Cell: Tactile Archon Plate -->
+    <div class="banner-left-asset" role="button" tabindex="0" aria-label="Toggle Archon Manuscript Dossier">
+      <img src="assets/archon.png" alt="Archon Anchor" class="banner-img">
+    </div>
+
+    <!-- Active Bilateral Span across Black Void -->
+    <div class="brand-wrapper">
+      <!-- Stage Left Anchor: Unified Logomark (Wordmark + Ominode Mark) -->
+      <div class="brand-assets-lockup">
+        <img src="assets/FluidCymaticsStudioLogomark.svg" alt="fluidCymatics studio" class="brand-logo-img">
+      </div>
+
+      <!-- Stage Right Anchor: Scaled Typographic Deck Flank (Exact Verbatim Copy) -->
+      <div class="deck-text-block">
+        <span class="deck-1">Front-End Spatial &amp; Structural Dynamics</span>
+        <div class="deck-sub-group">
+          <span class="deck-2">Knowledge Architecture</span>
+          <span class="deck-3">&bull;</span>
+          <span class="deck-4">Modeling fluid information interfaces through field geometry and material logic</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =======================================================================
+       LAYER 6: 2D Footer Controls
+       ======================================================================= -->
+  <footer id="ui-footer" class="interactive">
+    <div class="footer-actions">
+      <button class="btn-reset" id="btn-graph-reset" type="button" aria-label="Reset Spatial Lattice Orientation">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
           <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
           <path d="M3 3v5h5"/>
         </svg>
-        <span>reset</span>
+        Reset
       </button>
+
+      <button class="btn-toggle" id="btn-toggle-labels" type="button" aria-label="Toggle Node Labels">
+        Labels
+      </button>
+
+      <button class="btn-toggle" id="btn-toggle-nav" type="button" aria-label="Toggle Spatial Navigation Guide" onclick="const d=document.getElementById('nav-dialog'); if(d.open){d.close();}else{d.showModal();d.focus();}">
+        Nav
+      </button>
+
+      <button class="btn-toggle" id="btn-toggle-intro" type="button" aria-label="Toggle Studio Intro Dossier">
+        Intro
+      </button>
+
+      <!-- Proscenium Plate Attribution Hook -->
+      <button class="btn-toggle" id="btn-toggle-proscenium" type="button" aria-label="Toggle Proscenium Attribution Dossier">
+        Chesley Bonestell
+      </button>
+
+      <!-- SOHO Solar Audio Trigger & Flyout Dossier -->
+      <div class="footer-solar-audio-wrap">
+        <button class="btn-toggle" id="btn-toggle-sun-audio" type="button" aria-expanded="false" aria-controls="solar-audio-popover" aria-label="Toggle Sun sounds">
+          <span class="audio-wave-icon" aria-hidden="true">
+            <span class="audio-wave-bar bar-1"></span>
+            <span class="audio-wave-bar bar-2"></span>
+            <span class="audio-wave-bar bar-3"></span>
+          </span>
+          Sun sounds
+        </button>
+
+        <!-- Native Audio Element referencing Three Modes (Twice as Slow) Chord Asset -->
+        <audio id="solar-audio" preload="auto" loop src="assets/audio/three_modes_f2.mp3"></audio>
+
+        <aside id="solar-audio-popover" class="solar-audio-popover" hidden aria-hidden="true">
+          <div class="popover-header">
+            <span class="popover-tag">Solar Helioseismology</span>
+            <button id="btn-close-solar-popover" type="button" class="popover-close-btn" aria-label="Close solar audio info">&times;</button>
+          </div>
+          <p class="popover-description">
+            Deep beneath the photosphere, violent convective turbulence sets up resonant acoustic pressure waves that ring throughout the solar interior. The Michelson Doppler Imager (MDI) aboard SOHO continuously recorded forty days of these low-frequency surface oscillations. Transposed approximately 42,000 times to scale them out of the infrasonic range (~3.3 mHz), they become audible here as an acoustic chord of the star’s fundamental resonant modes.
+          </p>
+
+          <!-- Precision Solar Volume Slider Module (Calibrated to 68% Baseline) -->
+          <div class="popover-volume-control">
+            <div class="popover-volume-labels">
+              <span class="vol-label-tag">Output Gain</span>
+              <span id="solar-vol-readout" class="vol-label-val">68%</span>
+            </div>
+            <input id="solar-volume-slider" type="range" min="0" max="1" step="0.01" value="0.68" aria-label="Solar sound volume">
+          </div>
+
+          <div class="popover-links">
+            <a href="https://solar-center.stanford.edu/singing/SOUNDS/" target="_blank" rel="noopener noreferrer" class="popover-source-link">
+              <span>Dr. Alexander Kosovichev (Stanford Solar Center)</span>
+              <svg class="external-icon" viewBox="0 0 12 12" width="9" height="9" aria-hidden="true">
+                <path d="M3 1h8v8M11 1L1 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </a>
+            <a href="https://www.nasa.gov/solar-system/sounds-of-the-sun/" target="_blank" rel="noopener noreferrer" class="popover-source-link">
+              <span>SOHO / MDI (ESA &amp; NASA Goddard)</span>
+              <svg class="external-icon" viewBox="0 0 12 12" width="9" height="9" aria-hidden="true">
+                <path d="M3 1h8v8M11 1L1 11" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </a>
+          </div>
+        </aside>
+      </div>
     </div>
 
-  </header>
+    <div class="footer-copyright">
+      &copy; fluidCymatics
+    </div>
 
-  <!-- Persistent Footer Bar -->
-  <footer id="ui-footer">
-    <p class="footer-quote">
-      "Technical progress is only valid if it serves the spiritual evolution of mankind... We must transform sound into something that opens new dimensions of consciousness." 
-      <span>&mdash; Karlheinz Stockhausen</span>
-    </p>
+    <div class="footer-quote-ticker" id="footer-ticker">
+      <div class="footer-quote-ticker__item active">
+        <span class="footer-quote-ticker__text">&ldquo;Active white space is an essential structural element.&rdquo;</span>
+        <span class="footer-quote-ticker__author">&mdash; Jan Tschichold</span>
+      </div>
+    </div>
   </footer>
 
-  <!-- Slide-out Node Inspector Reading Trough (720px) -->
-  <div id="inspector-panel">
-    <div class="panel-header">
-      <span class="panel-title" id="panel-node-title">Node Metadata</span>
-      <span class="close-btn" id="panel-close">&times;</span>
+  <!-- =======================================================================
+       SPATIAL NAVIGATION MODAL DIALOG
+       ======================================================================= -->
+  <dialog id="nav-dialog" class="nav-dialog-box" tabindex="-1" onclick="if(event.target===this)this.close()">
+    <div class="nav-dialog-inner">
+      <header class="nav-dialog-header">
+        <span class="nav-dialog-title">#SPATIAL // NAVIGATION CONTROLS</span>
+        <button type="button" class="btn-dialog-close" onclick="document.getElementById('nav-dialog').close()" aria-label="Close">✕</button>
+      </header>
+      <div class="nav-dialog-grid">
+        <div class="nav-dialog-row">
+          <span class="nav-key-binding"><kbd>Left Click</kbd> + Drag</span>
+          <span class="nav-key-action">Orbit &amp; tilt lattice</span>
+        </div>
+        <div class="nav-dialog-row">
+          <span class="nav-key-binding"><kbd>Right Click</kbd> + Drag</span>
+          <span class="nav-key-action">Pan camera plane</span>
+        </div>
+        <div class="nav-dialog-row">
+          <span class="nav-key-binding"><kbd>Scroll</kbd></span>
+          <span class="nav-key-action">Dolly depth distance</span>
+        </div>
+        <div class="nav-dialog-row">
+          <span class="nav-key-binding"><kbd>Left Click</kbd> Node</span>
+          <span class="nav-key-action">Inspect &amp; focal lock</span>
+        </div>
+        <div class="nav-dialog-row">
+          <span class="nav-key-binding"><kbd>Reset</kbd></span>
+          <span class="nav-key-action">Reset view</span>
+        </div>
+        <div class="nav-dialog-row">
+          <span class="nav-key-binding"><kbd>Reset</kbd> Shift</span>
+          <span class="nav-key-action">Start over</span>
+        </div>
+      </div>
     </div>
-    <div class="panel-body" id="panel-node-content">
-      Select a node within the Isotropic Vector Matrix to inspect structural coordinates and phase transition dynamics.
+  </dialog>
+
+  <!-- =======================================================================
+       UNIVERSAL GRAPHIC LIGHTBOX DIALOG (FULL-STAGE INSPECTION)
+       ======================================================================= -->
+  <dialog id="graphic-lightbox-dialog" class="lightbox-dialog-box" tabindex="-1" onclick="if(event.target===this)this.close()">
+    <div class="lightbox-dialog-inner">
+      <header class="lightbox-dialog-header">
+        <div class="lightbox-header-left">
+          <span class="lightbox-tag">Analytical Vector Schematic</span>
+          <h3 id="lightbox-dialog-title" class="lightbox-title">Schematic Inspector</h3>
+        </div>
+        <button type="button" class="btn-dialog-close" id="btn-close-lightbox" onclick="document.getElementById('graphic-lightbox-dialog').close()" aria-label="Close dialog">Close ✕</button>
+      </header>
+      <div id="lightbox-mount-target" class="lightbox-canvas-stage">
+        <!-- Enlarged SVG mounts here dynamically -->
+      </div>
+      <footer id="lightbox-caption-target" class="lightbox-dialog-caption"></footer>
     </div>
-  </div>
+  </dialog>
 
-  <script type="module">
-    import * as THREE from 'three';
-    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-    import { DragControls } from 'three/addons/controls/DragControls.js';
+  <!-- =======================================================================
+       LAYER 7: 2D Slideout Sidebar
+       ======================================================================= -->
+  <aside id="inspector-panel" class="interactive">
+    <div id="inspector-content"></div>
+  </aside>
 
-    /* =========================================================================
-       DYNAMIC HEADER HEIGHT TRACKING (Seamless 1px Border Overlap)
-       ========================================================================= */
-    const headerEl = document.getElementById('ui-header');
-    
-    function syncHeaderHeight() {
-      if (headerEl) {
-        const headerHeight = headerEl.offsetHeight;
-        document.documentElement.style.setProperty('--header-height', `${headerHeight}px`);
+  <!-- =======================================================================
+       TOP ACETATE VEIL (FULL-BLEED MASTER OPTICAL UNIFIER)
+       ======================================================================= -->
+  <div id="layer-acetate-veil" class="layer pass-through"></div>
+
+  <!-- =======================================================================
+       CORE APPLICATION SCRIPTS
+       ======================================================================= -->
+  <script src="js/_starfield.app.js" defer></script>
+  <script src="js/_quote.app.js" defer></script>
+
+  <!-- High-Fidelity Solar Audio & Studio Intro Dossier Controller -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Studio Intro Dossier Injection Template
+      const introBtn = document.getElementById('btn-toggle-intro');
+      const inspectorPanel = document.getElementById('inspector-panel');
+      const inspectorContent = document.getElementById('inspector-content');
+
+      const INTRO_DOSSIER_HTML = `
+        <article class="bloc-article">
+          <div class="inspector-mobile-bar" onclick="document.body.removeAttribute('data-app-state'); document.getElementById('inspector-panel').classList.remove('open');">
+            <span class="inspector-mobile-bar__title">#STUDIO // ORIENTATION</span>
+            <button type="button" class="inspector-mobile-bar__btn">✕</button>
+          </div>
+          <header class="article-header">
+            <span class="dossier-eyebrow">#PROSPECTUS // KNOWLEDGE ARCHITECTURE</span>
+            <h1 class="dossier-title">fluidCymatics studio</h1>
+            <p class="dossier-lead">Modeling fluid information interfaces through field geometry, orbital spatial graph lattices, and acoustic material logic.</p>
+          </header>
+          <div class="article-body">
+            <h2>Front-End Spatial &amp; Structural Dynamics</h2>
+            <p>Traditional two-dimensional interfaces flatten knowledge into hierarchical menus, linear scrolls, and disconnected panes. <strong>fluidCymatics</strong> approaches interface design as physical architecture: a continuous spatial volume where information structures behave like celestial bodies and resonating substrates governed by immutable mechanical laws.</p>
+            
+            <p>Every orbital body in this scene graph anchors a discrete conceptual node—ranging from Bach&rsquo;s algorithmic polyphony and Xenakis&rsquo;s ruled hyperbolic geometry to the mid-century hard vacuum aesthetics of Chesley Bonestell. The lattice dynamically balances tension, gravity, and inertial momentum to keep relationships legible across infinite depth.</p>
+            
+            <h2>Navigation &amp; Investigation</h2>
+            <p>The coordinate plane responds to direct spatial manipulation. Orbit, pan, and dolly using the primary mouse bindings or open the <strong>Nav</strong> guide below for key mappings. Selecting any node draws it into focal lock, pulling the corresponding theoretical dossier into this hull.</p>
+
+            <div class="bloc-card">
+              <h4>Active Engineering Laboratory</h4>
+              <p>This database is an active engineering laboratory. Every file, module, and structural brick is currently subject to random, unannounced edits and structural fragmentation as the system aligns to a shifting landscape.</p>
+            </div>
+          </div>
+        </article>
+      `;
+
+      if (introBtn && inspectorPanel && inspectorContent) {
+        introBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+
+          const isOpen = inspectorPanel.classList.contains('open') && introBtn.classList.contains('active');
+
+          if (isOpen) {
+            document.body.removeAttribute('data-app-state');
+            inspectorPanel.classList.remove('open');
+            introBtn.classList.remove('active');
+          } else {
+            // Dismiss active buttons
+            document.querySelectorAll('.footer-actions button').forEach(b => b.classList.remove('active'));
+
+            introBtn.classList.add('active');
+            inspectorContent.innerHTML = INTRO_DOSSIER_HTML;
+            inspectorContent.className = 'hull-staged';
+
+            document.body.setAttribute('data-app-state', '1');
+            inspectorPanel.classList.add('open');
+
+            // Trigger black hull choreography
+            requestAnimationFrame(() => {
+              inspectorContent.classList.add('title-settled');
+              setTimeout(() => {
+                inspectorContent.classList.add('body-settled');
+              }, 160);
+            });
+          }
+        });
       }
-    }
 
-    syncHeaderHeight();
-    window.addEventListener('resize', syncHeaderHeight);
+      // Audio Controller
+      const audio = document.getElementById('solar-audio');
+      const btn = document.getElementById('btn-toggle-sun-audio');
+      const popover = document.getElementById('solar-audio-popover');
+      const closeBtn = document.getElementById('btn-close-solar-popover');
+      const volSlider = document.getElementById('solar-volume-slider');
+      const volReadout = document.getElementById('solar-vol-readout');
 
-    /* =========================================================================
-       MODULE 1: SCENE SETUP, LIGHTING & CAMERA INERTIA ENGINE (BLOC 1)
-       ========================================================================= */
-    const container = document.getElementById('scene-container');
-    const labelsContainer = document.getElementById('labels-container');
-    
-    const scene = new THREE.Scene();
+      if (!audio || !btn) return;
 
-    const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 1000);
-    camera.position.set(0, 0, 18);
+      // Initialize default volume calibrated to 68%
+      audio.volume = 0.68;
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-    renderer.setSize(window.innerWidth, window.innerHeight);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-    container.appendChild(renderer.domElement);
-
-    /* Smooth Obsidian-Style Camera Damping Controls */
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = true;
-    controls.dampingFactor = 0.025; // Soft weighted inertia
-    controls.rotateSpeed = 0.7;
-    controls.zoomSpeed = 0.8;
-    controls.panSpeed = 0.7;
-
-    const ambientLight = new THREE.AmbientLight(0x777777, 0.7);
-    scene.add(ambientLight);
-
-    const keyLight = new THREE.DirectionalLight(0xffffff, 1.3);
-    keyLight.position.set(12, 18, 15);
-    scene.add(keyLight);
-
-    const rimLight = new THREE.DirectionalLight(0xD9D9D9, 0.6);
-    rimLight.position.set(-10, -10, -10);
-    scene.add(rimLight);
-
-    /* =========================================================================
-       MODULE 2: STARFIELD BACKGROUND PARTICLE SYSTEM
-       ========================================================================= */
-    function createSoftStarTexture() {
-      const canvas = document.createElement('canvas');
-      canvas.width = 64;
-      canvas.height = 64;
-      const ctx = canvas.getContext('2d');
-
-      const grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-      grad.addColorStop(0, 'rgba(255, 255, 255, 1.0)');
-      grad.addColorStop(0.25, 'rgba(183, 160, 124, 0.5)');
-      grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 64, 64);
-
-      const tex = new THREE.CanvasTexture(canvas);
-      tex.needsUpdate = true;
-      return tex;
-    }
-
-    const starCount = 800;
-    const starGeo = new THREE.BufferGeometry();
-    const starPositions = new Float32Array(starCount * 3);
-
-    for (let i = 0; i < starCount * 3; i += 3) {
-      starPositions[i]     = (Math.random() - 0.5) * 120;
-      starPositions[i + 1] = (Math.random() - 0.5) * 120;
-      starPositions[i + 2] = (Math.random() - 0.5) * 120;
-    }
-
-    starGeo.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
-    const starMat = new THREE.PointsMaterial({ 
-      color: 0xACACAC, 
-      size: 0.4, 
-      map: createSoftStarTexture(),
-      transparent: true, 
-      opacity: 0.45,
-      depthWrite: false,
-      blending: THREE.AdditiveBlending
-    });
-    const starField = new THREE.Points(starGeo, starMat);
-    scene.add(starField);
-
-    /* =========================================================================
-       MODULE 3: DATA MATRIX GRAPH & MATERIALS (CONTENT DECOUPLED)
-       ========================================================================= */
-    const graphGroup = new THREE.Group();
-    graphGroup.position.x = -6.0;
-    scene.add(graphGroup);
-
-    const nodeDataBlocks = [
-      { id: 'n1', label: 'ENGAGE - Esoteric Code', pos: [-4, 3, 1], url: 'content/n1-esoteric-code.html' },
-      { id: 'n2', label: 'SYNTHESIS - Esoteric Portal', pos: [-1, 3, 2], url: 'content/n2-esoteric-portal.html' },
-      { id: 'n3', label: 'ARTIFACT - Operation Aids', pos: [2, 3, 0], url: 'content/n3-operation-aids.html' },
-      { id: 'n4', label: 'SYSTEM - Primary Locus', pos: [5, 3, -1], url: 'content/n4-primary-locus.html' },
-      { id: 'n5', label: 'ENGAGE - Acoustic Prime', pos: [-3, 1.5, 3], url: 'content/n5-acoustic-prime.html' },
-      { id: 'n6', label: 'SYNTHESIS - Optical Mirror', pos: [0, 1.5, 1], url: 'content/n6-optical-mirror.html' },
-      { id: 'n7', label: 'ARTIFACT - TET Matrix', pos: [3, 1.5, 2], url: 'content/n7-tet-matrix.html' },
-      { id: 'n8', label: 'SYSTEM - Tactical Threshold', pos: [6, 1.5, 0], url: 'content/n8-tactical-threshold.html' },
-      { id: 'n9', label: 'ENGAGE - Octahedron Node', pos: [-5, 0, 0], url: 'content/n9-octahedron-node.html' },
-      { id: 'n10', label: 'SYNTHESIS - Vessel Vector', pos: [-2, 0, -2], url: 'content/n10-vessel-vector.html' },
-      { id: 'n11', label: 'ARTIFACT - Resistance Core', pos: [1, 0, -1], url: 'content/n11-resistance-core.html' },
-      { id: 'n12', label: 'SYSTEM - Void Blade', pos: [4, 0, 1], url: 'content/n12-void-blade.html' },
-      { id: 'n13', label: 'ENGAGE - Chladni Lattice', pos: [-3, -1.5, 2], url: 'content/n13-chladni-lattice.html' },
-      { id: 'n14', label: 'SYNTHESIS - Wavelet Generator', pos: [0, -1.5, -1], url: 'content/n14-wavelet-generator.html' },
-      { id: 'n15', label: 'ARTIFACT - Enclosure Core', pos: [3, -1.5, -2], url: 'content/n15-enclosure-core.html' },
-      { id: 'n16', label: 'SYSTEM - Null Shift', pos: [5.5, -1.5, 0], url: 'content/n16-null-shift.html' },
-      { id: 'n17', label: 'ENGAGE - Resonant Anchor', pos: [-4, -3, -1], url: 'content/n17-resonant-anchor.html' },
-      { id: 'n18', label: 'SYNTHESIS - Phase Intercept', pos: [-1, -3, 1], url: 'content/n18-phase-intercept.html' },
-      { id: 'n19', label: 'ARTIFACT - Null Shield', pos: [2, -3, 0], url: 'content/n19-null-shield.html' },
-      { id: 'n20', label: 'SYSTEM - Force Threshold', pos: [6.5, -0.5, 2], url: 'content/n20-force-threshold.html' }
-    ];
-
-    const visibleGeo = new THREE.SphereGeometry(0.16, 32, 32);
-    const hitTargetGeo = new THREE.SphereGeometry(0.9, 16, 16);
-    const hitTargetMat = new THREE.MeshBasicMaterial({ visible: false });
-
-    const matRegular = new THREE.MeshStandardMaterial({ color: 0xACACAC, roughness: 0.25, metalness: 0.3 });
-    const matHover   = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, emissive: 0x443015, roughness: 0.1, metalness: 0.2 });
-    const matAdjacent= new THREE.MeshStandardMaterial({ color: 0xB7A07C, emissive: 0x1a1208, roughness: 0.2, metalness: 0.3 });
-
-    const lineMatRegular   = new THREE.LineBasicMaterial({ color: 0x5A5A5A, transparent: true, opacity: 0.4 });
-    const lineMatHighlight = new THREE.LineBasicMaterial({ color: 0xB78942, transparent: true, opacity: 0.95 });
-
-    const nodeParents = [];
-    const nodeMeshes = [];
-    const hitTargets = [];
-    const labelElements = [];
-    const edges = [];
-
-    nodeDataBlocks.forEach(data => {
-      const nodeParent = new THREE.Group();
-      nodeParent.position.set(...data.pos);
-
-      const visibleMesh = new THREE.Mesh(visibleGeo, matRegular.clone());
-      visibleMesh.userData = data;
-      nodeParent.add(visibleMesh);
-
-      const hitMesh = new THREE.Mesh(hitTargetGeo, hitTargetMat);
-      hitMesh.userData = { parentMesh: visibleMesh, data: data };
-      nodeParent.add(hitMesh);
-
-      graphGroup.add(nodeParent);
-
-      nodeParents.push(nodeParent);
-      nodeMeshes.push(visibleMesh);
-      hitTargets.push(hitMesh);
-
-      const label = document.createElement('div');
-      label.className = 'node-label';
-      label.textContent = data.label;
-      label.dataset.id = data.id;
-      labelsContainer.appendChild(label);
-
-      label.addEventListener('click', (e) => {
+      btn.addEventListener('click', (e) => {
         e.stopPropagation();
-        openInspector(data);
-      });
 
-      label.addEventListener('dblclick', (e) => {
-        e.stopPropagation();
-        label.style.display = 'none';
-        visibleMesh.visible = false;
-      });
+        if (audio.paused) {
+          const playPromise = audio.play();
 
-      labelElements.push({ element: label, mesh: visibleMesh });
-    });
+          btn.classList.add('active');
+          btn.setAttribute('aria-expanded', 'true');
+          if (popover) {
+            popover.removeAttribute('hidden');
+            popover.setAttribute('aria-hidden', 'false');
+          }
 
-    for (let i = 0; i < nodeMeshes.length; i++) {
-      for (let j = i + 1; j < nodeMeshes.length; j++) {
-        const posA = new THREE.Vector3();
-        const posB = new THREE.Vector3();
-        nodeMeshes[i].getWorldPosition(posA);
-        nodeMeshes[j].getWorldPosition(posB);
-
-        const dist = posA.distanceTo(posB);
-        if (dist < 4.2) {
-          const localA = graphGroup.worldToLocal(posA.clone());
-          const localB = graphGroup.worldToLocal(posB.clone());
-
-          const lineGeo = new THREE.BufferGeometry().setFromPoints([localA, localB]);
-          const line = new THREE.Line(lineGeo, lineMatRegular.clone());
-          
-          graphGroup.add(line);
-          edges.push({ 
-            line: line, 
-            nodeA: nodeMeshes[i], 
-            nodeB: nodeMeshes[j],
-            parentA: nodeParents[i],
-            parentB: nodeParents[j]
-          });
-        }
-      }
-    }
-
-    /* =========================================================================
-       MODULE 4: DRAG CONTROLS & GRAPH RESET ENGINE (BLOC 4)
-       ========================================================================= */
-    const dragControls = new DragControls(nodeParents, camera, renderer.domElement);
-    let isDragging = false;
-
-    dragControls.addEventListener('dragstart', function () {
-      controls.enabled = false;
-      isDragging = true;
-    });
-
-    dragControls.addEventListener('dragend', function () {
-      controls.enabled = true;
-      isDragging = false;
-    });
-
-    function updateEdgeLines() {
-      const posA = new THREE.Vector3();
-      const posB = new THREE.Vector3();
-
-      edges.forEach(edge => {
-        edge.nodeA.getWorldPosition(posA);
-        edge.nodeB.getWorldPosition(posB);
-
-        const localA = graphGroup.worldToLocal(posA.clone());
-        const localB = graphGroup.worldToLocal(posB.clone());
-
-        edge.line.geometry.setFromPoints([localA, localB]);
-        edge.line.geometry.attributes.position.needsUpdate = true;
-      });
-    }
-
-    /* Save original default node positions for reset action */
-    const initialNodePositions = nodeDataBlocks.map(data => ({
-      id: data.id,
-      pos: new THREE.Vector3(...data.pos)
-    }));
-
-    /* Bind controls globally so reset button can access them */
-    window.controls = controls;
-
-    /* GRAPH RESET BUTTON ACTION */
-    const resetBtn = document.getElementById('btn-reset-graph');
-
-    if (resetBtn) {
-      resetBtn.addEventListener('click', () => {
-        // 1. Reset Camera position and controls
-        controls.reset();
-        camera.position.set(0, 0, 18);
-        controls.target.set(0, 0, 0);
-        controls.update();
-
-        // 2. Reset Graph rotation back to default orientation
-        graphGroup.rotation.set(0, 0, 0);
-
-        // 3. Snap dragged nodes back to initial structural grid
-        nodeParents.forEach((parentGroup, index) => {
-          const initPos = initialNodePositions[index].pos;
-          parentGroup.position.copy(initPos);
-        });
-
-        // 4. Unhide any hidden nodes/labels (from double-clicks)
-        nodeMeshes.forEach(mesh => {
-          mesh.visible = true;
-        });
-        labelElements.forEach(item => {
-          item.element.style.display = 'block';
-          item.element.style.visibility = 'visible';
-        });
-
-        // 5. Close inspector panel and clear highlights
-        if (typeof closeInspector === 'function') closeInspector();
-        if (typeof clearHighlights === 'function') clearHighlights();
-
-        // 6. Recalculate edge connections
-        updateEdgeLines();
-      });
-    }
-
-    /* =========================================================================
-       MODULE 5: INSPECTOR PANEL CONTROL & DYNAMIC CONTENT FETCH
-       ========================================================================= */
-    const panel = document.getElementById('inspector-panel');
-    const panelTitle = document.getElementById('panel-node-title');
-    const panelContent = document.getElementById('panel-node-content');
-    const panelClose = document.getElementById('panel-close');
-
-    async function openInspector(data) {
-      if (!data) return;
-      
-      panelTitle.textContent = data.label || 'Node Metadata';
-      panelContent.innerHTML = '<div style="opacity: 0.5;">Loading node parameters...</div>';
-      panel.classList.add('open');
-
-      if (data.url) {
-        try {
-          const response = await fetch(data.url);
-          if (!response.ok) throw new Error('File not found');
-          const htmlText = await response.text();
-          panelContent.innerHTML = htmlText;
-        } catch (err) {
-          panelContent.innerHTML = `<p style="color: var(--color-cahier);">Initial parameters pending configuration for node: <strong>${data.label}</strong>.</p>`;
-        }
-      } else if (data.desc) {
-        panelContent.textContent = data.desc;
-      }
-    }
-
-    function closeInspector() {
-      panel.classList.remove('open');
-    }
-
-    if (panelClose) {
-      panelClose.addEventListener('click', closeInspector);
-    }
-
-    /* =========================================================================
-       MODULE 6: RAYCASTING & HIGHLIGHT ENGINE
-       ========================================================================= */
-    const raycaster = new THREE.Raycaster();
-    const mouse = new THREE.Vector2(-1000, -1000);
-    let hoveredHitTarget = null;
-
-    window.addEventListener('mousemove', (e) => {
-      mouse.x = (e.clientX / window.innerWidth) * 2 - 1;
-      mouse.y = -(e.clientY / window.innerHeight) * 2 + 1;
-    });
-
-    function clearHighlights() {
-      nodeMeshes.forEach(m => m.material = matRegular);
-      labelElements.forEach(l => {
-        l.element.classList.remove('active', 'adjacent');
-      });
-      edges.forEach(e => e.line.material = lineMatRegular);
-    }
-
-    function applyAdjacentHighlights(targetMesh) {
-      clearHighlights();
-
-      targetMesh.material = matHover;
-      const activeLabel = labelElements.find(l => l.mesh === targetMesh);
-      if (activeLabel) activeLabel.element.classList.add('active');
-
-      edges.forEach(edge => {
-        if (edge.nodeA === targetMesh || edge.nodeB === targetMesh) {
-          edge.line.material = lineMatHighlight;
-          
-          const neighbor = (edge.nodeA === targetMesh) ? edge.nodeB : edge.nodeA;
-          neighbor.material = matAdjacent;
-
-          const neighborLabel = labelElements.find(l => l.mesh === neighbor);
-          if (neighborLabel) neighborLabel.element.classList.add('adjacent');
-        }
-      });
-    }
-
-    window.addEventListener('click', (e) => {
-      if (e.target.closest('#ui-header') || e.target.closest('#ui-footer') || e.target.closest('#inspector-panel')) return;
-
-      raycaster.setFromCamera(mouse, camera);
-      const intersects = raycaster.intersectObjects(hitTargets.filter(t => t.userData.parentMesh.visible));
-      if (intersects.length > 0) {
-        openInspector(intersects[0].object.userData.data);
-      } else {
-        closeInspector();
-      }
-    });
-
-    window.addEventListener('dblclick', (e) => {
-      if (e.target.closest('#ui-header') || e.target.closest('#ui-footer') || e.target.closest('#inspector-panel')) return;
-
-      raycaster.setFromCamera(mouse, camera);
-      const intersects = raycaster.intersectObjects(hitTargets.filter(t => t.userData.parentMesh.visible));
-      if (intersects.length > 0) {
-        const parentMesh = intersects[0].object.userData.parentMesh;
-        parentMesh.visible = false;
-        
-        const labelObj = labelElements.find(l => l.mesh === parentMesh);
-        if (labelObj) labelObj.element.style.display = 'none';
-      }
-    });
-
-/* =========================================================================
-       MODULE 7: 3D-TO-2D SCREEN PROJECTION & PROXIMITY L.O.D. ENGINE (BLOC 7)
-       ========================================================================= */
-    const tempV = new THREE.Vector3();
-    const cameraPos = new THREE.Vector3();
-
-    function updateNetworkLOD() {
-      camera.getWorldPosition(cameraPos);
-
-      labelElements.forEach(item => {
-        if (!item.mesh.visible) return;
-
-        item.mesh.getWorldPosition(tempV);
-        const distance = cameraPos.distanceTo(tempV);
-
-        // 1. Label Opacity Fadeout: Fades to 0 opacity when pulling camera back
-        const labelOpacity = THREE.MathUtils.clamp((26 - distance) / 14, 0, 1.0);
-        item.element.style.opacity = labelOpacity;
-
-        // 2. Hide label completely when invisible to keep viewport clean
-        if (labelOpacity <= 0.02) {
-          item.element.style.visibility = 'hidden';
+          if (playPromise !== undefined) {
+            playPromise.catch((err) => {
+              console.warn('Playback error (check assets/audio/three_modes_f2.mp3 path):', err);
+            });
+          }
         } else {
-          item.element.style.visibility = 'visible';
-        }
-
-        // 3. Node scale response based on camera distance
-        const lodScale = THREE.MathUtils.clamp(1.6 - (distance / 22), 0.35, 1.1);
-        item.mesh.scale.setScalar(lodScale);
-
-        // 4. Screen space 3D-to-2D label projection
-        tempV.project(camera);
-        const x = (tempV.x *  .5 + .5) * window.innerWidth;
-        const y = (tempV.y * -.5 + .5) * window.innerHeight;
-
-        item.element.style.left = `${x}px`;
-        item.element.style.top = `${y}px`;
-
-        if (tempV.z > 1) {
-          item.element.style.visibility = 'hidden';
+          audio.pause();
+          btn.classList.remove('active');
+          btn.setAttribute('aria-expanded', 'false');
         }
       });
-    }
 
-    window.addEventListener('resize', () => {
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
+      // Volume slider binding
+      if (volSlider && volReadout) {
+        volSlider.addEventListener('input', (e) => {
+          const val = parseFloat(e.target.value);
+          audio.volume = val;
+          volReadout.textContent = Math.round(val * 100) + '%';
+        });
+      }
+
+      if (closeBtn && popover) {
+        closeBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          popover.setAttribute('hidden', '');
+          popover.setAttribute('aria-hidden', 'true');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+
+        document.addEventListener('click', (e) => {
+          if (!popover.contains(e.target) && e.target !== btn) {
+            popover.setAttribute('hidden', '');
+            popover.setAttribute('aria-hidden', 'true');
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
     });
-
-    /* =========================================================================
-       MODULE 8: ANIMATION LOOP
-       ========================================================================= */
-    function animate() {
-      requestAnimationFrame(animate);
-
-      controls.update();
-
-      raycaster.setFromCamera(mouse, camera);
-      const intersects = raycaster.intersectObjects(hitTargets.filter(t => t.userData.parentMesh.visible));
-
-      if (intersects.length > 0) {
-        const hitObject = intersects[0].object;
-        if (hoveredHitTarget !== hitObject) {
-          hoveredHitTarget = hitObject;
-          applyAdjacentHighlights(hitObject.userData.parentMesh);
-          document.body.style.cursor = 'pointer';
-        }
-      } else {
-        if (hoveredHitTarget) {
-          hoveredHitTarget = null;
-          clearHighlights();
-          document.body.style.cursor = 'default';
-        }
-      }
-
-      if (!isDragging) {
-        graphGroup.rotation.y += 0.0003;
-      }
-      starField.rotation.y += 0.0001;
-
-      updateEdgeLines();
-      updateNetworkLOD();
-      renderer.render(scene, camera);
-    }
-
-    animate();
   </script>
+  
+  <!-- Modular 3D ES Graph Engine (Busted Cache to v=1039) -->
+  <script type="module" src="js/graph.main.js?v=1039"></script>
+
 </body>
 </html>

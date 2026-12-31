@@ -1,2 +1,2 @@
 # fluidcymatics
-Knowledge Systems Architect | Dynamic context routing, cymatic vectors, &amp; fluid structural interfaces.
+Knowledge Systems Architecture | Dynamic context routing, cymatic vectors, &amp; fluid structural interfaces.

@@ -6,15 +6,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Northstar Recovery Dharma — Co-Host Chat Posts</title>
   <style>
-    /* 1. Root Tokens & fluidCymatics Dark Palette */
+    /* 1. Root Tokens & fluidCymatics Dark Palette (Tan-dominant, no orange) */
     :root {
       --bright-white: #fcfcfc;
-      --footer-dot-bg: #f5f5f5;
       --link-silver: #d9d9d9;
       --silver: #acacac;
-      --grey-vlink: #5a5a5a;
       --teal: #4a7b7c;
-      --teal-bridge: #549697;
       --teal-hover: #3b6465;
       --teal-soft: #5b8d8e;
       --teal-lightest: #9ebec0;
@@ -23,18 +20,14 @@
       --brown-hz: #1f1f1d;
       --alt-bg: #171717;
       --canvas-black: #080808;
-      --orange: #e38328;
-      --orange-hover: #c96f1b;
 
       --bg: #080808;
       --surface: #171717;
       --border: #1f1f1d;
-      --border-strong: #5a5a5a;
       --border-hover: #b7a07c;
       --text: #d9d9d9;
       --text-dark: #fcfcfc;
       --text-muted: #acacac;
-      --pill-bg: #1f1f1d;
       --rule-width: 1px;
     }
 
@@ -84,33 +77,44 @@
       max-width: 820px;
       margin: 0 auto;
       background-color: var(--surface);
-      border: 1px solid var(--border);
+      border: 1px solid var(--cahier);
       padding: 0 28px 24px;
     }
 
     .header {
       margin: 0 -28px 20px;
-      padding: 20px 28px 16px;
       background-color: var(--canvas-black);
       border-bottom: var(--rule-width) solid var(--cahier);
     }
 
-    .kicker {
-      font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.4px;
-      color: var(--teal-soft);
-      margin: 0 0 4px;
+    .header-banner {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-bottom: var(--rule-width) solid var(--brown-hz);
+    }
+
+    .header-inner {
+      padding: 20px 28px 18px;
     }
 
     .header h1 {
-      margin: 0 0 6px;
+      margin: 0 0 4px;
       font-family: Georgia, 'Times New Roman', serif;
-      font-size: 24px;
+      font-size: 26px;
       font-weight: 600;
-      color: var(--bright-white);
+      color: var(--cahier);
       line-height: 1.25;
+    }
+
+    .header-sub {
+      margin: 0 0 8px;
+      font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      color: var(--teal-lightest);
+      line-height: 1.3;
     }
 
     .subtitle {
@@ -137,7 +141,7 @@
     }
 
     .post-card:hover {
-      border-color: var(--border-hover);
+      border-color: var(--cahier);
     }
 
     .post-header {
@@ -225,7 +229,7 @@
 
     .post-body a:hover {
       color: var(--teal-lightest);
-      border-bottom-color: var(--teal-lightest);
+      border-bottom-color: var(--cahier);
     }
 
     /* 4. How-To Section & Footer */
@@ -236,7 +240,7 @@
     }
 
     .howto-section h2 {
-      margin: 0 0 10px;
+      margin: 0 0 12px;
       font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
       font-size: 15px;
       font-weight: 700;
@@ -244,14 +248,23 @@
     }
 
     .howto-section ol {
-      margin: 0 0 14px;
+      margin: 0 0 16px;
       padding-left: 20px;
       color: var(--text);
       font-size: 14px;
     }
 
     .howto-section li {
-      margin-bottom: 6px;
+      margin-bottom: 16px;
+    }
+
+    .howto-img {
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      display: block;
+      margin: 10px 0 4px;
+      border: 1px solid var(--cahier);
     }
 
     .closing-note {
@@ -318,6 +331,9 @@
 
       .header {
         margin: 0 -14px 16px;
+      }
+
+      .header-inner {
         padding: 16px 14px 12px;
       }
 
@@ -341,19 +357,22 @@
 <body>
   <main class="sheet">
     <header class="header">
-      <p class="kicker">🪷 Northstar Recovery Dharma</p>
-      <h1>⟦ʀᴅ⟧ Co-Host Chat Posts</h1>
-      <p class="subtitle">Contents formatted for copy and paste into Zoom's chat window with formatting intact.</p>
+      <img class="header-banner" src="./NorthstarRDBanner89c.gif" alt="Northstar Recovery Dharma pulsating star banner">
+      <div class="header-inner">
+        <h1>🪷 Northstar Recovery Dharma</h1>
+        <p class="header-sub">⟦ʀᴅ⟧ Co-Host Chat Posts</p>
+        <p class="subtitle">Contents formatted for copy and paste into Zoom's chat window with formatting intact.</p>
+      </div>
     </header>
 
     <p class="helper-note">Welcome Post: Post at the start, and then PIN to the top of chat box. [see HOW-TO below]</p>
 
     <section class="post-card">
       <div class="post-header">
-        <h2 class="post-title">1. Meeting Welcome</h2>
-        <button type="button" class="copy-btn" data-target="post-1">Copy post</button>
+        <h2 class="post-title">Meeting Welcome</h2>
+        <button type="button" class="copy-btn" data-target="post-welcome">Copy post</button>
       </div>
-      <div class="post-body" id="post-1">
+      <div class="post-body" id="post-welcome">
         <p>🪷 ⟦ʀᴅ⟧ Welcome to Northstar Recovery Dharma. 🙏<br>We are here 7 nights a week at 8 pm Pacific time.</p>
       </div>
     </section>
@@ -362,10 +381,10 @@
 
     <section class="post-card">
       <div class="post-header">
-        <h2 class="post-title">2. Reading Transition Post</h2>
-        <button type="button" class="copy-btn" data-target="post-2">Copy post</button>
+        <h2 class="post-title">Reading Transition Post</h2>
+        <button type="button" class="copy-btn" data-target="post-transition">Copy post</button>
       </div>
-      <div class="post-body" id="post-2">
+      <div class="post-body" id="post-transition">
         <p>🪷 ⟦ʀᴅ⟧ We are here 7 nights a week at 8 pm Pacific time.<br>🪷 ⟦ʀᴅ⟧ Thank you for holding space. 🙏</p>
       </div>
     </section>
@@ -374,10 +393,10 @@
 
     <section class="post-card">
       <div class="post-header">
-        <h2 class="post-title">4. Community Resources</h2>
-        <button type="button" class="copy-btn" data-target="post-4">Copy post</button>
+        <h2 class="post-title">Community Resources</h2>
+        <button type="button" class="copy-btn" data-target="post-community">Copy post</button>
       </div>
-      <div class="post-body" id="post-4">
+      <div class="post-body" id="post-community">
         <p>🪷 ⟦ʀᴅ⟧ A collection of resources that members of our community find helpful.<br>🙏 <a
             href="https://linktr.ee/northstar.recovery.dharma?utm_source=linktree_profile_share&amp;ltsid=5017e7a7-9710-4153-b61c-98afcf399149">@northstar.recovery.dharma
             | Linktree</a></p>
@@ -386,10 +405,10 @@
 
     <section class="post-card">
       <div class="post-header">
-        <h2 class="post-title">5. Recovery Dharma Web Links</h2>
-        <button type="button" class="copy-btn" data-target="post-5">Copy post</button>
+        <h2 class="post-title">Recovery Dharma Web Links</h2>
+        <button type="button" class="copy-btn" data-target="post-links">Copy post</button>
       </div>
-      <div class="post-body" id="post-5">
+      <div class="post-body" id="post-links">
         <p>🪷 ⟦ʀᴅ⟧ SITE LINKS: 🙏</p>
         <ul>
           <li>RD Website: <a href="https://recoverydharma.org/">https://recoverydharma.org/</a></li>
@@ -415,10 +434,10 @@
 
     <section class="post-card">
       <div class="post-header">
-        <h2 class="post-title">6. Safety &amp; Outreach Notice</h2>
-        <button type="button" class="copy-btn" data-target="post-6">Copy post</button>
+        <h2 class="post-title">Safety &amp; Outreach Notice</h2>
+        <button type="button" class="copy-btn" data-target="post-safety">Copy post</button>
       </div>
-      <div class="post-body" id="post-6">
+      <div class="post-body" id="post-safety">
         <p>🪷 ⟦ʀᴅ⟧ We are here to support each other and may reach out to each other outside the sangha. 🙏 However, if
           someone makes you feel uncomfortable or is being unskillful with communication, please let a facilitator know
           or email northstar.recovery.dharma@gmail.com</p>
@@ -427,20 +446,20 @@
 
     <section class="post-card">
       <div class="post-header">
-        <h2 class="post-title">7. Screen Name Changes</h2>
-        <button type="button" class="copy-btn" data-target="post-7">Copy post</button>
+        <h2 class="post-title">Screen Name Changes</h2>
+        <button type="button" class="copy-btn" data-target="post-screenname">Copy post</button>
       </div>
-      <div class="post-body" id="post-7">
+      <div class="post-body" id="post-screenname">
         <p>🪷 ⟦ʀᴅ⟧ If you would like your screen name changed, please DM me your preferred name. 👀</p>
       </div>
     </section>
 
     <section class="post-card">
       <div class="post-header">
-        <h2 class="post-title">8. Zoom Quick Guide</h2>
-        <button type="button" class="copy-btn" data-target="post-8">Copy post</button>
+        <h2 class="post-title">Zoom Quick Guide</h2>
+        <button type="button" class="copy-btn" data-target="post-zoomguide">Copy post</button>
       </div>
-      <div class="post-body" id="post-8">
+      <div class="post-body" id="post-zoomguide">
         <p>🪷 ⟦ʀᴅ⟧ One of our Sangha members has created a short zoom guide to using the chat and raising your virtual
           hand:<br>📔 <a
             href="https://drive.google.com/file/d/1w6-pBaU_LzPFD0R65R1XiGV2Ah6ewjw7/view?usp=sharing">Zoom-Quick-How-To.pdf</a>
@@ -450,10 +469,10 @@
 
     <section class="post-card">
       <div class="post-header">
-        <h2 class="post-title">9. Chat Etiquette During Sharing</h2>
-        <button type="button" class="copy-btn" data-target="post-9">Copy post</button>
+        <h2 class="post-title">Chat Etiquette During Sharing</h2>
+        <button type="button" class="copy-btn" data-target="post-etiquette">Copy post</button>
       </div>
-      <div class="post-body" id="post-9">
+      <div class="post-body" id="post-etiquette">
         <p>🪷 ⟦ʀᴅ⟧ Please refrain from using the group chat while others are sharing. It can be distracting to both the
           person sharing and those of us who are listening. Feel free to DM others, as this is a way we share contact
           information.<br>🙏</p>
@@ -462,30 +481,30 @@
 
     <section class="post-card">
       <div class="post-header">
-        <h2 class="post-title">10. Dana (Donations)</h2>
-        <button type="button" class="copy-btn" data-target="post-10">Copy post</button>
+        <h2 class="post-title">Dana (Donations)</h2>
+        <button type="button" class="copy-btn" data-target="post-dana">Copy post</button>
       </div>
-      <div class="post-body" id="post-10">
+      <div class="post-body" id="post-dana">
         <p>🪷 ⟦ʀᴅ⟧ Dana (generosity) @Northstar-RD via Venmo if you’d like to donate to our Sangha. 🙏</p>
       </div>
     </section>
 
     <section class="post-card">
       <div class="post-header">
-        <h2 class="post-title">11. Attendance Verification</h2>
-        <button type="button" class="copy-btn" data-target="post-11">Copy post</button>
+        <h2 class="post-title">Attendance Verification</h2>
+        <button type="button" class="copy-btn" data-target="post-attendance">Copy post</button>
       </div>
-      <div class="post-body" id="post-11">
+      <div class="post-body" id="post-attendance">
         <p>🪷 ⟦ʀᴅ⟧ If you need meeting verification, please DM the facilitator your name and email. 👀</p>
       </div>
     </section>
 
     <section class="post-card">
       <div class="post-header">
-        <h2 class="post-title">12. Summit Announcement</h2>
-        <button type="button" class="copy-btn" data-target="post-12">Copy post</button>
+        <h2 class="post-title">Summit Announcement</h2>
+        <button type="button" class="copy-btn" data-target="post-summit">Copy post</button>
       </div>
-      <div class="post-body" id="post-12">
+      <div class="post-body" id="post-summit">
         <p>🪷 ⟦ʀᴅ⟧ Recovery Dharma Global 2027 Summit: <em>Rooted in Refuge</em></p>
         <p>⦿ July 22nd thru July 25th, 2027, Oakland, California.</p>
         <p>⦿ Early bird tickets available now ($125 in-person or online; $150 hybrid ticket).</p>
@@ -501,10 +520,20 @@
     <section class="howto-section">
       <h2>ℹ️ HOW-TO: Pinning your chat post to the top of the chat window</h2>
       <ol>
-        <li>Select the 3-dot menu on the post you are pinning and choose “Pin for everyone”.</li>
-        <li>The pinned post turns brown, and with new posts, will scroll up <em>and under</em> the pinned version of
-          itself.</li>
-        <li>Unpinning a post is the same process with a different button name, “Unpin for everyone”.</li>
+        <li>
+          Select the 3-dot menu on the post you are pinning and choose “Pin for everyone”.
+          <img class="howto-img" src="./pin-for-everyone.png" alt="Zoom chat 3-dot menu showing Pin for everyone">
+        </li>
+        <li>
+          The pinned post turns brown, and with new posts, will scroll up <em>and under</em> the pinned version of
+          itself.
+          <img class="howto-img" src="./pinned-example.png"
+            alt="Pinned Zoom chat post turned brown at the top of the chat window">
+        </li>
+        <li>
+          Unpinning a post is the same process with a different button name, “Unpin for everyone”.
+          <img class="howto-img" src="./unpin-for-everyone.png" alt="Zoom chat menu showing Unpin for everyone">
+        </li>
       </ol>
       <p class="closing-note">Hope you find this helpful. And of course, take what you need and leave the rest.</p>
     </section>

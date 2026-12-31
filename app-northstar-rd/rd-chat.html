@@ -37,6 +37,11 @@
   <style>
     /* 1. Root Tokens & fluidCymatics Dark Palette */
     :root {
+      /* Quick Banner Tower Controls */
+      --tower-opacity: 0.72;
+      --tower-saturate: 0.75;
+      --tower-brightness: 0.88;
+
       --bright-white: #fcfcfc;
       --link-silver: #d9d9d9;
       --silver: #acacac;
@@ -136,11 +141,37 @@
     }
 
     .banner-frame {
+      display: flex;
+      align-items: stretch;
       width: 100%;
       height: 150px;
       overflow: hidden;
       background-color: var(--canvas-black);
       border-bottom: var(--rule-width) solid var(--brown-hz);
+    }
+
+    .banner-tower-cell {
+      flex: 0 0 18px;
+      width: 18px;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--canvas-black);
+    }
+
+    .banner-tower {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
+      opacity: var(--tower-opacity);
+      filter: saturate(var(--tower-saturate)) brightness(var(--tower-brightness));
+    }
+
+    .banner-main {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 100%;
+      overflow: hidden;
     }
 
     .header-banner {
@@ -316,8 +347,9 @@
 
     .link-tip-box {
       position: absolute;
-      bottom: calc(100% + 6px);
+      bottom: 100%;
       left: 0;
+      margin-bottom: 2px;
       width: max-content;
       max-width: min(380px, 86vw);
       padding: 10px 12px;
@@ -331,10 +363,19 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: translateY(4px);
-      transition: opacity 0.18s ease, visibility 0.18s ease, transform 0.18s ease;
+      transform: translateY(2px);
+      transition: opacity 0.16s ease, visibility 0.16s ease, transform 0.16s ease;
       z-index: 900;
       overflow-wrap: anywhere;
+    }
+
+    .link-tip-box::after {
+      content: "";
+      position: absolute;
+      bottom: -10px;
+      left: 0;
+      right: 0;
+      height: 12px;
     }
 
     .link-tip-title {
@@ -362,9 +403,11 @@
     }
 
     .link-tip:hover .link-tip-box,
-    .link-tip:focus-within .link-tip-box {
+    .link-tip:focus-within .link-tip-box,
+    .link-tip-box:hover {
       opacity: 1;
       visibility: visible;
+      pointer-events: auto;
       transform: translateY(0);
     }
 
@@ -544,7 +587,9 @@
     }
 
     .bp-popover-wrap:hover .bp-more-info,
-    .bp-popover-wrap:focus-within .bp-more-info {
+    .bp-popover-wrap:focus-within .bp-more-info,
+    a.bp-more-info:hover,
+    a.bp-more-info:focus-visible {
       color: var(--teal-lightest);
       border-bottom-color: var(--cahier);
     }
@@ -629,6 +674,19 @@
       border-bottom: 1px solid var(--border);
     }
 
+    .bp-cc-badges {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .bp-cc-badges svg {
+      width: 24px;
+      height: 24px;
+      display: block;
+    }
+
     .bp-cc-head .bp-cc-title {
       margin: 0;
       font-size: 12px;
@@ -695,6 +753,11 @@
         height: 110px;
       }
 
+      .banner-tower-cell {
+        flex: 0 0 14px;
+        width: 14px;
+      }
+
       .header-inner {
         padding: 16px 14px 12px;
       }
@@ -742,9 +805,21 @@
   <main class="sheet">
     <header class="header">
       <div class="banner-frame">
-        <img class="header-banner"
-          src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/app-northstar-rd/NorthstarRDBanner89c.gif"
-          alt="Northstar Recovery Dharma pulsating star banner">
+        <div class="banner-tower-cell banner-tower-cell--left">
+          <img class="banner-tower"
+            src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/app-northstar-rd/rd-tower.png" alt=""
+            aria-hidden="true">
+        </div>
+        <div class="banner-main">
+          <img class="header-banner"
+            src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/app-northstar-rd/NorthstarRDBanner89c.gif"
+            alt="Northstar Recovery Dharma pulsating star banner">
+        </div>
+        <div class="banner-tower-cell banner-tower-cell--right">
+          <img class="banner-tower"
+            src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/app-northstar-rd/rd-tower.png" alt=""
+            aria-hidden="true">
+        </div>
       </div>
       <div class="header-inner">
         <h1><span class="lotus-lg">🪷</span> Northstar Recovery Dharma</h1>
@@ -763,19 +838,6 @@
       </div>
       <div class="post-body" id="post-welcome">
         <p>🪷 ⟦ʀᴅ⟧ Welcome to Northstar Recovery Dharma. 🙏<br>We are here 7 nights a week at 8 pm Pacific time.</p>
-      </div>
-    </section>
-
-    <p class="helper-note">Pin at start of tonight's reading. This will replace the first post, as it's one post at a
-      time.</p>
-
-    <section class="post-card">
-      <div class="post-header">
-        <h2 class="post-title">Reading Transition Post</h2>
-        <button type="button" class="copy-btn" data-target="post-transition">Copy post</button>
-      </div>
-      <div class="post-body" id="post-transition">
-        <p>🪷 ⟦ʀᴅ⟧ We are here 7 nights a week at 8 pm Pacific time.<br>🪷 ⟦ʀᴅ⟧ Thank you for holding space. 🙏</p>
       </div>
     </section>
 
@@ -802,30 +864,29 @@
       <div class="post-body" id="post-links">
         <p>🪷 Recovery Dharma Helpful Links: 🙏</p>
         <ul>
-          <li>RD Website: <span class="link-tip"><a href="https://recoverydharma.org/" target="_blank"
+          <li><span class="link-tip"><a href="https://recoverydharma.org/" target="_blank"
                 rel="noopener noreferrer">Recovery Dharma Home</a><span class="link-tip-box" role="tooltip"><span
                   class="link-tip-title">Recovery Dharma Home</span><span class="link-tip-desc">Official Recovery Dharma
                   Global website.</span><span class="link-tip-url">https://recoverydharma.org/</span></span></span></li>
-          <li>RD Meeting List: <span class="link-tip"><a href="https://recoverydharma.org/meetings/" target="_blank"
+          <li><span class="link-tip"><a href="https://recoverydharma.org/meetings/" target="_blank"
                 rel="noopener noreferrer">Find a Meeting</a><span class="link-tip-box" role="tooltip"><span
                   class="link-tip-title">Find a Meeting</span><span class="link-tip-desc">Directory of online and
                   in-person meetings.</span><span
                   class="link-tip-url">https://recoverydharma.org/meetings/</span></span></span></li>
-          <li>RD Book: <span class="link-tip"><a href="https://recoverydharma.org/book/" target="_blank"
+          <li><span class="link-tip"><a href="https://recoverydharma.org/book/" target="_blank"
                 rel="noopener noreferrer">Recovery Dharma Book</a><span class="link-tip-box" role="tooltip"><span
                   class="link-tip-title">Recovery Dharma Book</span><span class="link-tip-desc">Free PDF, audio, and
                   print options for the core book.</span><span
                   class="link-tip-url">https://recoverydharma.org/book/</span></span></span></li>
-          <li>RD Wise Friends and Mentors: <span class="link-tip"><a
-                href="https://recoverydharma.org/resources/friends-mentors/" target="_blank"
+          <li><span class="link-tip"><a href="https://recoverydharma.org/resources/friends-mentors/" target="_blank"
                 rel="noopener noreferrer">Wise Friends &amp; Mentors</a><span class="link-tip-box" role="tooltip"><span
                   class="link-tip-title">Wise Friends &amp; Mentors</span><span class="link-tip-desc">Peer guidance and
                   mentorship resources.</span><span
                   class="link-tip-url">https://recoverydharma.org/resources/friends-mentors/</span></span></span></li>
-          <li>RD Beginners Guide: <span class="link-tip"><a href="https://recoverydharma.org/get-started/beginners/"
-                target="_blank" rel="noopener noreferrer">Beginners Guide</a><span class="link-tip-box"
-                role="tooltip"><span class="link-tip-title">Beginners Guide</span><span class="link-tip-desc">Getting
-                  started with Recovery Dharma meetings and practice.</span><span
+          <li><span class="link-tip"><a href="https://recoverydharma.org/get-started/beginners/" target="_blank"
+                rel="noopener noreferrer">Beginners Guide</a><span class="link-tip-box" role="tooltip"><span
+                  class="link-tip-title">Beginners Guide</span><span class="link-tip-desc">Getting started with Recovery
+                  Dharma meetings and practice.</span><span
                   class="link-tip-url">https://recoverydharma.org/get-started/beginners/</span></span></span></li>
           <li>RD Inquiry Resources:</li>
           <li><span class="link-tip"><a href="https://drive.google.com/file/d/1Ny6H3XwSVYbOvVaX63Lk9zJ2wP4zXzoz/view"
@@ -865,6 +926,19 @@
       </div>
       <div class="post-body" id="post-screenname">
         <p>🪷 ⟦ʀᴅ⟧ If you would like your screen name changed, please DM me your preferred name. 👀</p>
+      </div>
+    </section>
+
+    <p class="helper-note">Pin at start of tonight's reading. This will replace the first post, as it's one post at a
+      time.</p>
+
+    <section class="post-card">
+      <div class="post-header">
+        <h2 class="post-title">Reading Transition Post</h2>
+        <button type="button" class="copy-btn" data-target="post-transition">Copy post</button>
+      </div>
+      <div class="post-body" id="post-transition">
+        <p>🪷 ⟦ʀᴅ⟧ We are here 7 nights a week at 8 pm Pacific time.<br>🪷 ⟦ʀᴅ⟧ Thank you for holding space. 🙏</p>
       </div>
     </section>
 
@@ -951,7 +1025,7 @@
         </li>
         <li>
           The pinned post turns brown, and with new posts, will scroll up <em>and under</em> the pinned version of
-          itself.<br>Pinned posts fold up to display first sentence only.
+          itself.<br>Pinned posts may truncate based on width of chat window.
           <img class="howto-img"
             src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/app-northstar-rd/pinned-chat.jpeg"
             alt="Pinned Zoom chat post turned brown at the top of the chat window">
@@ -974,7 +1048,28 @@
       <div class="footer-center">
         <div class="bp-popover-wrap" tabindex="0">
           <div class="pill">
-            <span class="info-glyph" aria-hidden="true">i</span>
+            <div class="bp-cc-badges" aria-hidden="true">
+              <!-- CC -->
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="29" stroke="#b7a07c" stroke-width="5" />
+                <path d="M29.2 26.8a7.4 7.4 0 1 0 0 10.4M44.2 26.8a7.4 7.4 0 1 0 0 10.4" stroke="#fcfcfc"
+                  stroke-width="4.5" stroke-linecap="round" />
+              </svg>
+              <!-- BY -->
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="29" stroke="#b7a07c" stroke-width="5" />
+                <circle cx="32" cy="19.5" r="5" fill="#fcfcfc" />
+                <path d="M23 30c0-2.5 2-4.5 4.5-4.5h9c2.5 0 4.5 2 4.5 4.5v10h-4v11h-10V40h-4V30z" fill="#fcfcfc" />
+              </svg>
+              <!-- NC -->
+              <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="32" cy="32" r="29" stroke="#b7a07c" stroke-width="5" />
+                <path
+                  d="M32 15v34M38.5 23.5c-1.5-2.2-4-3.3-6.7-3.3-4.3 0-7.3 2.4-7.3 5.8 0 3.3 2.4 4.8 7.5 6 5.2 1.2 7.5 2.7 7.5 6.2 0 3.5-3.1 6-7.7 6-3.1 0-5.9-1.2-7.6-3.7"
+                  stroke="#fcfcfc" stroke-width="4.2" stroke-linecap="round" />
+                <line x1="15" y1="15" x2="49" y2="49" stroke="#b7a07c" stroke-width="5" stroke-linecap="round" />
+              </svg>
+            </div>
             <span class="bp-more-info">Free to share (non-commercial)</span>
           </div>
           <div class="bp-popover bp-popover--cc" role="tooltip">
@@ -988,7 +1083,6 @@
               <li>Share and adapt for Recovery Dharma &amp; non-commercial use.</li>
               <li>Credit Northstar Recovery Dharma when reusing.</li>
               <li>No commercial resale or paid redistribution.</li>
-              <li>Thanks, members of our sangha.</li>
             </ul>
             <p class="bp-cc-link">
               <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">View
@@ -998,7 +1092,60 @@
         </div>
       </div>
       <div class="footer-right">
-        <span>All things flow.</span>
+        <a href="#top" class="bp-more-info">&uarr; Back to top</a>&nbsp;&nbsp;&nbsp;
+        <div class="bp-popover-wrap bp-popover-wrap--right" tabindex="0">
+          <div class="pill">
+            <span class="bp-more-info">All things flow.</span>
+          </div>
+          <div class="bp-popover" role="tooltip">
+            <p class="bp-toad-lead">🪷 The Four Noble Truths - Recovery Dharma</p>
+            <ol>
+              <li><strong>First Noble Truth:</strong> There is suffering.</li>
+              <li><strong>Second Noble Truth:</strong> There is a cause of suffering — craving and clinging.</li>
+              <li><strong>Third Noble Truth:</strong> There is an end to suffering.</li>
+              <li><strong>Fourth Noble Truth:</strong> There is a path to the end of suffering — the Eightfold Path.
+              </li>
+            </ol>
+
+            <p class="bp-toad-lead">🪷 The Eightfold Path - Recovery Dharma</p>
+            <ol>
+              <li><strong>Wise Understanding</strong></li>
+              <li><strong>Wise Intention</strong></li>
+              <li><strong>Wise Speech</strong></li>
+              <li><strong>Wise Action</strong></li>
+              <li><strong>Wise Livelihood</strong></li>
+              <li><strong>Wise Effort</strong></li>
+              <li><strong>Wise Mindfulness</strong></li>
+              <li><strong>Wise Concentration</strong></li>
+            </ol>
+
+            <p class="bp-toad-lead">🪷 The Five Remembrances -
+              Thich Nhat Hanh</p>
+            <ol>
+              <li><strong>Aging:</strong> I am of the nature to grow old.</li>
+              <li><strong>Illness:</strong> I am of the nature to have ill health.</li>
+              <li><strong>Death:</strong> I am of the nature to die.</li>
+              <li><strong>Separation:</strong> All that is dear to me and everyone I love are of the nature to
+                change.</li>
+              <li><strong>Karma:</strong> The consequences of my actions are my only possessions.</li>
+            </ol>
+
+            <p class="bp-toad-lead">🪷 The Five Awarenesses - Thich Nhat Hanh</p>
+            <ol>
+              <li><strong>Lineage &amp; Continuity:</strong> We are aware that all generations of our ancestors and
+                all future generations are present in us.</li>
+              <li><strong>Ancestral &amp; Future Trust:</strong> We are aware of the expectations that our
+                ancestors, our children, and their children have of us.</li>
+              <li><strong>Shared Well-Being:</strong> We are aware that our joy, peace, freedom, and harmony are the
+                joy, peace, freedom, and harmony of our ancestors, our children, and their children.</li>
+              <li><strong>Understanding Over Reactivity:</strong> We are aware that understanding is the very
+                foundation of love.</li>
+              <li><strong>Non-Harm in Conflict:</strong> We are aware that blaming and arguing can never help us and
+                only create a wider gap between us, that only understanding, trust, and love can help us change and
+                grow.</li>
+            </ol>
+          </div>
+        </div>
       </div>
     </footer>
   </main>

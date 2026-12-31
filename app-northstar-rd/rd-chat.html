@@ -27,7 +27,8 @@
       --surface: #171717;
       --border: #1f1f1d;
       --border-hover: #b7a07c;
-      --text: #d9d9d9;
+      --text: #bababa;
+      --helper-text: #7a7a7a;
       --text-dark: #fcfcfc;
       --text-muted: #acacac;
       --rule-width: 1px;
@@ -134,6 +135,13 @@
       line-height: 1.2;
     }
 
+    .lotus-lg {
+      font-size: 1.22em;
+      line-height: 1;
+      vertical-align: -0.05em;
+      display: inline-block;
+    }
+
     .header-sub {
       margin: 0 0 8px;
       font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
@@ -157,18 +165,18 @@
       font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
       font-size: 13px;
       font-style: normal;
-      color: var(--silver);
+      color: var(--helper-text);
     }
 
     .howto-link {
-      color: var(--orange);
+      color: var(--teal-soft);
       text-decoration: none;
-      border-bottom: 1px dotted var(--orange);
+      border-bottom: 1px dotted var(--teal-soft);
     }
 
     .howto-link:hover {
-      color: var(--orange-hover);
-      border-bottom-color: var(--orange-hover);
+      color: var(--teal-lightest);
+      border-bottom-color: var(--teal-lightest);
     }
 
     .post-card {
@@ -271,30 +279,81 @@
       border-bottom-color: var(--cahier);
     }
 
-    /* 4. How-To Section */
+    /* 4. How-To Section (Jan Tschichold rhythm & breathing room) */
     .howto-section {
-      margin-top: 26px;
-      padding-top: 18px;
-      border-top: var(--rule-width) solid var(--cahier);
+      margin: 48px -28px 0;
+      padding: 36px 28px 32px;
+      background-color: var(--canvas-black);
+      border-top: 2px solid var(--cahier);
     }
 
     .howto-section h2 {
-      margin: 0 0 12px;
+      margin: 0 0 8px;
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
       font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
-      font-size: 18px;
       font-weight: 400;
       color: var(--cahier);
     }
 
+    .howto-section h2 .info-glyph {
+      width: 20px;
+      height: 20px;
+      font-size: 12px;
+      align-self: center;
+    }
+
+    .howto-lead {
+      font-size: 26px;
+      color: var(--cahier);
+      border-bottom: 1px dotted transparent;
+      transition: color 0.15s ease, border-bottom-color 0.15s ease;
+    }
+
+    .howto-section h2:hover .howto-lead {
+      color: var(--theme-btx);
+      border-bottom-color: var(--cahier);
+    }
+
+    .howto-rest {
+      font-size: 16px;
+      color: var(--cahier);
+    }
+
+    .howto-aside {
+      margin: 0 0 32px 28px;
+      font-size: 13px;
+      color: var(--helper-text);
+    }
+
     .howto-section ol {
-      margin: 0 0 16px;
-      padding-left: 20px;
+      margin: 0;
+      padding-left: 28px;
       color: var(--text);
       font-size: 15px;
+      line-height: 1.65;
     }
 
     .howto-section li {
-      margin-bottom: 16px;
+      margin-bottom: 44px;
+      padding-top: 24px;
+      border-top: 1px solid var(--brown-hz);
+    }
+
+    .howto-section li:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .howto-section li:last-child {
+      margin-bottom: 0;
+    }
+
+    .howto-section li::marker {
+      color: var(--cahier);
+      font-size: 16px;
     }
 
     .howto-img {
@@ -302,20 +361,22 @@
       max-width: 560px;
       height: auto;
       display: block;
-      margin: 10px 0 4px;
+      margin: 18px 0 8px;
       border: 1px solid var(--cahier);
     }
 
     .closing-note {
-      margin: 14px 0 0;
+      margin: 36px 0 0;
+      padding-top: 18px;
+      border-top: 1px solid var(--brown-hz);
       font-style: normal;
       font-size: 14px;
-      color: var(--text-muted);
+      color: var(--helper-text);
     }
 
     /* 5. Footer Bar & Swiped Info Button / Popover Styles (from stamp-automat_2.css) */
     .footer-bar {
-      margin: 24px -28px -24px;
+      margin: 0 -28px -24px;
       padding: 12px 28px;
       background-color: var(--canvas-black);
       border-top: var(--rule-width) solid var(--cahier);
@@ -340,7 +401,7 @@
     }
 
     .footer-right {
-      color: var(--theme-btx);
+      color: #666666;
     }
 
     .bp-popover-wrap {
@@ -366,7 +427,7 @@
       animation: subtleGlow 4s ease-in-out infinite;
     }
 
-    .pill .info-glyph {
+    .info-glyph {
       width: 13px;
       height: 13px;
       border-radius: 50%;
@@ -383,12 +444,14 @@
       line-height: 1;
       flex-shrink: 0;
       user-select: none;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
 
     .bp-popover-wrap:hover .pill .info-glyph,
     .bp-popover-wrap:focus-within .pill .info-glyph {
+      background-color: var(--teal-hover);
       border-color: var(--cahier);
-      color: var(--teal-hover);
+      color: var(--bright-white);
     }
 
     .bp-more-info {
@@ -402,15 +465,15 @@
 
     .bp-popover-wrap:hover .bp-more-info,
     .bp-popover-wrap:focus-within .bp-more-info {
-      color: #9ebec0;
-      border-bottom-color: #e38328;
+      color: var(--teal-lightest);
+      border-bottom-color: var(--cahier);
     }
 
     .bp-popover {
       position: absolute;
-      bottom: calc(100% + 10px);
+      bottom: calc(100% + 6px);
       left: 50%;
-      transform: translateX(-50%) translateY(6px);
+      transform: translateX(-50%) translateY(4px);
       width: min(360px, 90vw);
       max-height: min(420px, 70vh);
       overflow-y: auto;
@@ -426,17 +489,17 @@
       visibility: hidden;
       pointer-events: none;
       font-weight: 400;
-      transition: opacity 0.35s ease, visibility 0.35s ease, transform 0.25s ease;
+      transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.2s ease;
       z-index: 1200;
     }
 
     .bp-popover::after {
       content: "";
       position: absolute;
-      bottom: -14px;
+      bottom: -16px;
       left: 0;
       right: 0;
-      height: 14px;
+      height: 16px;
     }
 
     .bp-popover-wrap:hover .bp-popover,
@@ -463,8 +526,8 @@
     }
 
     .bp-popover a:hover {
-      color: #9ebec0;
-      border-bottom-color: #e38328;
+      color: var(--teal-lightest);
+      border-bottom-color: var(--cahier);
     }
 
     .bp-popover--cc ul {
@@ -566,8 +629,27 @@
         width: 100%;
       }
 
+      .howto-section {
+        margin: 36px -14px 0;
+        padding: 26px 14px 24px;
+      }
+
+      .howto-aside {
+        margin-left: 0;
+        margin-bottom: 24px;
+      }
+
+      .howto-section ol {
+        padding-left: 22px;
+      }
+
+      .howto-section li {
+        margin-bottom: 32px;
+        padding-top: 20px;
+      }
+
       .footer-bar {
-        margin: 20px -14px -20px;
+        margin: 0 -14px -20px;
         padding: 12px 14px;
         flex-direction: column;
         align-items: center;
@@ -586,14 +668,14 @@
           alt="Northstar Recovery Dharma pulsating star banner">
       </div>
       <div class="header-inner">
-        <h1>🪷 Northstar Recovery Dharma</h1>
+        <h1><span class="lotus-lg">🪷</span> Northstar Recovery Dharma</h1>
         <p class="header-sub">⟦ʀᴅ⟧ Co-Host Chat Posts</p>
         <p class="subtitle">Ready for copy/paste into Zoom's chat window with formatting intact.</p>
       </div>
     </header>
 
-    <p class="helper-note">Welcome Post: Post at the start, and PIN to the top of chat box. <a class="howto-link"
-        href="#howto">[HOW-TO below]</a></p>
+    <p class="helper-note">Post at the start, and <em>pin it</em> to the top of the chat box. <a class="howto-link"
+        href="#howto">[Show me how]</a></p>
 
     <section class="post-card">
       <div class="post-header">
@@ -605,7 +687,8 @@
       </div>
     </section>
 
-    <p class="helper-note">I post during the reading, then pin to replace the initial pinned post. (1 max)</p>
+    <p class="helper-note">Pin at start of tonight's reading. This will replace the first post, as it's one post at a
+      time.</p>
 
     <section class="post-card">
       <div class="post-header">
@@ -617,7 +700,7 @@
       </div>
     </section>
 
-    <p class="helper-note">I post Resources and Links one after the other.</p>
+    <p class="helper-note">Resources and Links; one, then the other.</p>
 
     <section class="post-card">
       <div class="post-header">
@@ -626,7 +709,8 @@
       </div>
       <div class="post-body" id="post-community">
         <p>🪷 ⟦ʀᴅ⟧ A collection of resources that members of our community find helpful.<br>🙏 <a
-            href="https://linktr.ee/northstar.recovery.dharma?utm_source=linktree_profile_share&amp;ltsid=5017e7a7-9710-4153-b61c-98afcf399149">@northstar.recovery.dharma
+            href="https://linktr.ee/northstar.recovery.dharma?utm_source=linktree_profile_share&amp;ltsid=5017e7a7-9710-4153-b61c-98afcf399149"
+            target="_blank" rel="noopener noreferrer">@northstar.recovery.dharma
             | Linktree</a></p>
       </div>
     </section>
@@ -637,29 +721,34 @@
         <button type="button" class="copy-btn" data-target="post-links">Copy post</button>
       </div>
       <div class="post-body" id="post-links">
-        <p>🪷 ⟦ʀᴅ⟧ Helpful Links: 🙏</p>
+        <p>🪷 ⟦ʀᴅ⟧ Recovery Dharma Helpful Links: 🙏</p>
         <ul>
-          <li>RD Website: <a href="https://recoverydharma.org/">https://recoverydharma.org/</a></li>
-          <li>RD Meeting List: <a href="https://recoverydharma.org/meetings/">https://recoverydharma.org/meetings/</a>
+          <li>RD Website: <a href="https://recoverydharma.org/" target="_blank"
+              rel="noopener noreferrer">https://recoverydharma.org/</a></li>
+          <li>RD Meeting List: <a href="https://recoverydharma.org/meetings/" target="_blank"
+              rel="noopener noreferrer">https://recoverydharma.org/meetings/</a>
           </li>
-          <li>RD Book: <a href="https://recoverydharma.org/book/">https://recoverydharma.org/book/</a></li>
-          <li>RD Wise Friends and Mentors: <a
-              href="https://recoverydharma.org/resources/friends-mentors/">https://recoverydharma.org/resources/friends-mentors/</a>
+          <li>RD Book: <a href="https://recoverydharma.org/book/" target="_blank"
+              rel="noopener noreferrer">https://recoverydharma.org/book/</a></li>
+          <li>RD Wise Friends and Mentors: <a href="https://recoverydharma.org/resources/friends-mentors/"
+              target="_blank" rel="noopener noreferrer">https://recoverydharma.org/resources/friends-mentors/</a>
           </li>
-          <li>RD Beginners Guide: <a
-              href="https://recoverydharma.org/get-started/beginners/">https://recoverydharma.org/get-started/beginners/</a>
+          <li>RD Beginners Guide: <a href="https://recoverydharma.org/get-started/beginners/" target="_blank"
+              rel="noopener noreferrer">https://recoverydharma.org/get-started/beginners/</a>
           </li>
           <li>RD Inquiry Resources:</li>
-          <li><a
-              href="https://drive.google.com/file/d/1Ny6H3XwSVYbOvVaX63Lk9zJ2wP4zXzoz/view">https://drive.google.com/file/d/1Ny6H3XwSVYbOvVaX63Lk9zJ2wP4zXzoz/view</a>
+          <li><a href="https://drive.google.com/file/d/1Ny6H3XwSVYbOvVaX63Lk9zJ2wP4zXzoz/view" target="_blank"
+              rel="noopener noreferrer">https://drive.google.com/file/d/1Ny6H3XwSVYbOvVaX63Lk9zJ2wP4zXzoz/view</a>
             (RD.Rocks)</li>
           <li><a
-              href="https://recoverydharma.org/wp-content/uploads/2025/11/ReorderedInquiries_with_Grounding_Exercises.pdf">https://recoverydharma.org/wp-content/uploads/2025/11/ReorderedInquiries_with_Grounding_Exercises.pdf</a>
+              href="https://recoverydharma.org/wp-content/uploads/2025/11/ReorderedInquiries_with_Grounding_Exercises.pdf"
+              target="_blank"
+              rel="noopener noreferrer">https://recoverydharma.org/wp-content/uploads/2025/11/ReorderedInquiries_with_Grounding_Exercises.pdf</a>
           </li>
         </ul>
       </div>
     </section>
-
+    <p class="helper-note"> Nice to post more than once; seems appreciated.</p>
     <section class="post-card">
       <div class="post-header">
         <h2 class="post-title">Safety &amp; Outreach Notice</h2>
@@ -668,7 +757,8 @@
       <div class="post-body" id="post-safety">
         <p>🪷 ⟦ʀᴅ⟧ We are here to support each other and may reach out to each other outside the sangha. 🙏 However, if
           someone makes you feel uncomfortable or is being unskillful with communication, please let a facilitator know
-          or email northstar.recovery.dharma@gmail.com</p>
+          or email <a href="northstar.recovery.dharma@gmail.com" target="_blank"
+            rel="noopener noreferrer">northstar.recovery.dharma@gmail.com</a></p>
       </div>
     </section>
 
@@ -688,12 +778,14 @@
         <button type="button" class="copy-btn" data-target="post-zoomguide">Copy post</button>
       </div>
       <div class="post-body" id="post-zoomguide">
-        <p>🪷 ⟦ʀᴅ⟧ One of our Sangha members has created a short zoom guide to using the chat and raising your virtual
-          hand:<br>📔 <a
-            href="https://drive.google.com/file/d/1w6-pBaU_LzPFD0R65R1XiGV2Ah6ewjw7/view?usp=sharing">Zoom-Quick-How-To.pdf</a>
+        <p>🪷 ⟦ʀᴅ⟧ One of our Sangha members has created a short Zoom guide to using the chat and raising your virtual
+          hand:<br>📔 <a href="https://drive.google.com/file/d/1w6-pBaU_LzPFD0R65R1XiGV2Ah6ewjw7/view?usp=sharing"
+            target="_blank" rel="noopener noreferrer">Zoom-Quick-How-To.pdf</a>
         </p>
       </div>
     </section>
+
+    <p class="helper-note">Post and pin at the start of sharing.</p>
 
     <section class="post-card">
       <div class="post-header">
@@ -734,10 +826,10 @@
       </div>
       <div class="post-body" id="post-summit">
         <p>🪷 ⟦ʀᴅ⟧ Recovery Dharma Global 2027 Summit: <em>Rooted in Refuge</em></p>
-        <p>⦿ July 22nd thru July 25th, 2027, Oakland, California.</p>
+        <p>⦿ July 22nd through July 25th, 2027, Oakland, California.</p>
         <p>⦿ Early bird tickets available now ($125 in-person or online; $150 hybrid ticket).</p>
-        <p>⦿ More information: <a
-            href="https://recoverydharma.org/2027summit/">https://recoverydharma.org/2027summit/</a></p>
+        <p>⦿ More information: <a href="https://recoverydharma.org/2027summit/" target="_blank"
+            rel="noopener noreferrer">https://recoverydharma.org/2027summit/</a></p>
         <p>⦿ An opportunity to gather in-person, share experiences, hear each other’s stories, and deepen recovery. It
           is a weekend full of bringing together members, facilitators, mentors, and friends from all walks of life to
           share in the joy that is Recovery Dharma.</p>
@@ -746,7 +838,13 @@
     </section>
 
     <section class="howto-section" id="howto">
-      <h2>ℹ️ HOW-TO: Pinning your chat post to the top of the chat window</h2>
+      <h2>
+        <span class="info-glyph" aria-hidden="true">i</span>
+        <span class="howto-lead">Show me how:</span>
+        <span class="howto-rest">Pinning your chat post to the top of the chat window</span>
+      </h2>
+      <p class="howto-aside">Obviously this isn't critical, but it does allow an adjustable prioritizing of messages.
+      </p>
       <ol>
         <li>
           Select the 3-dot menu on the post you are pinning and choose “Pin for everyone”. <br>Chat copy self-selects
@@ -757,30 +855,30 @@
         </li>
         <li>
           The pinned post turns brown, and with new posts, will scroll up <em>and under</em> the pinned version of
-          itself.<BR>Pinned posts fold up to display first sentance only.
+          itself.<br>Pinned posts fold up to display first sentance only.
           <img class="howto-img"
             src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/app-northstar-rd/pinned-example.png"
             alt="Pinned Zoom chat post turned brown at the top of the chat window">
         </li>
         <li>
-          Unpinning a post is the same process with a different button name, “Unpin for everyone”.
+          Unpinning a post is the same process with a different menu name, “Unpin for everyone”.
           <img class="howto-img"
             src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/app-northstar-rd/unpin-for-everyone.png"
             alt="Zoom chat menu showing Unpin for everyone">
         </li>
       </ol>
-      <p class="closing-note">Hope you find this helpful. And of course, take what you need and leave the rest.</p>
+      <p class="closing-note">The fourth awareness: We are aware that understanding is the very foundation of love.</p>
     </section>
 
     <footer class="footer-bar">
       <div class="footer-left">
-        <span>🪷 Northstar Recovery Dharma</span>
+        <span><span class="lotus-lg">🪷</span> Northstar Recovery Dharma</span>
       </div>
       <div class="footer-center">
         <div class="bp-popover-wrap" tabindex="0">
           <div class="pill">
             <span class="info-glyph" aria-hidden="true">i</span>
-            <span class="bp-more-info">CC BY-NC 4.0</span>
+            <span class="bp-more-info">Free to share (non-commercial)</span>
           </div>
           <div class="bp-popover bp-popover--cc" role="tooltip">
             <div class="bp-cc-head">
@@ -793,6 +891,7 @@
               <li>Share and adapt for Recovery Dharma &amp; non-commercial use.</li>
               <li>Credit Northstar Recovery Dharma when reusing.</li>
               <li>No commercial resale or paid redistribution.</li>
+              <li>A sangha member.</li>
             </ul>
             <p class="bp-cc-link">
               <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">View
@@ -826,51 +925,3 @@
       }
 
       async function copyRichContent(element, button) {
-        const html = element.innerHTML.trim();
-        const text = element.innerText.trim();
-        const originalLabel = button.textContent;
-
-        try {
-          if (navigator.clipboard && window.ClipboardItem) {
-            const item = new ClipboardItem({
-              'text/html': new Blob([html], { type: 'text/html' }),
-              'text/plain': new Blob([text], { type: 'text/plain' })
-            });
-            await navigator.clipboard.write([item]);
-          } else {
-            throw new Error('ClipboardItem not supported');
-          }
-        } catch (err) {
-          const range = document.createRange();
-          range.selectNodeContents(element);
-          const selection = window.getSelection();
-          selection.removeAllRanges();
-          selection.addRange(range);
-          document.execCommand('copy');
-          selection.removeAllRanges();
-        }
-
-        button.textContent = 'Copied';
-        button.classList.add('copied');
-        showToast('Copied post to clipboard.');
-
-        setTimeout(function () {
-          button.textContent = originalLabel;
-          button.classList.remove('copied');
-        }, 1600);
-      }
-
-      document.querySelectorAll('.copy-btn').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          const targetId = btn.getAttribute('data-target');
-          const targetEl = document.getElementById(targetId);
-          if (targetEl) {
-            copyRichContent(targetEl, btn);
-          }
-        });
-      });
-    })();
-  </script>
-</body>
-
-</html>

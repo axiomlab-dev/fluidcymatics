@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Northstar Recovery Dharma — Co-Host Chat Posts</title>
   <style>
-    /* 1. Root Tokens & fluidCymatics Dark Palette (Tan-dominant, no orange) */
+    /* 1. Root Tokens & fluidCymatics Dark Palette */
     :root {
       --bright-white: #fcfcfc;
       --link-silver: #d9d9d9;
@@ -20,6 +20,8 @@
       --brown-hz: #1f1f1d;
       --alt-bg: #171717;
       --canvas-black: #080808;
+      --orange: #e38328;
+      --orange-hover: #c96f1b;
 
       --bg: #080808;
       --surface: #171717;
@@ -37,11 +39,26 @@
       box-sizing: border-box;
     }
 
+    @keyframes subtleGlow {
+
+      0%,
+      100% {
+        text-shadow: 0 0 0 #c3976e00;
+        opacity: 0.9;
+      }
+
+      50% {
+        text-shadow: 0 0 7px #c3976e8c;
+        opacity: 1;
+      }
+    }
+
     html {
       overflow-y: scroll;
       scrollbar-gutter: stable;
       scrollbar-color: #b7a07c #080808;
       scrollbar-width: thin;
+      scroll-behavior: smooth;
     }
 
     ::-webkit-scrollbar {
@@ -68,7 +85,8 @@
       padding: 20px 16px 72px;
       background-color: var(--bg);
       color: var(--text);
-      font-family: Georgia, 'Times New Roman', serif;
+      font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
+      font-weight: 400;
       line-height: 1.5;
     }
 
@@ -87,50 +105,70 @@
       border-bottom: var(--rule-width) solid var(--cahier);
     }
 
-    .header-banner {
+    .banner-frame {
       width: 100%;
-      height: auto;
-      display: block;
+      height: 150px;
+      overflow: hidden;
+      background-color: var(--canvas-black);
       border-bottom: var(--rule-width) solid var(--brown-hz);
     }
 
+    .header-banner {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
     .header-inner {
-      padding: 20px 28px 18px;
+      padding: 22px 28px 18px;
     }
 
     .header h1 {
-      margin: 0 0 4px;
+      margin: 0 0 6px;
       font-family: Georgia, 'Times New Roman', serif;
-      font-size: 26px;
-      font-weight: 600;
+      font-size: 30px;
+      font-weight: 400;
       color: var(--cahier);
-      line-height: 1.25;
+      line-height: 1.2;
     }
 
     .header-sub {
       margin: 0 0 8px;
       font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
-      font-size: 14px;
-      font-weight: 600;
+      font-size: 18px;
+      font-weight: 400;
       letter-spacing: 0.3px;
-      color: var(--teal-lightest);
+      color: var(--teal-soft);
       line-height: 1.3;
     }
 
     .subtitle {
       margin: 0;
-      font-size: 13px;
-      font-style: italic;
+      font-size: 14px;
+      font-style: normal;
       color: var(--text-muted);
     }
 
     /* 3. Helper Notes & Post Cards */
     .helper-note {
-      margin: 16px 0 6px;
+      margin: 18px 0 6px;
       font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
-      font-size: 12px;
-      font-style: italic;
-      color: var(--theme-btx);
+      font-size: 13px;
+      font-style: normal;
+      color: var(--silver);
+    }
+
+    .howto-link {
+      color: var(--orange);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--orange);
+    }
+
+    .howto-link:hover {
+      color: var(--orange-hover);
+      border-bottom-color: var(--orange-hover);
     }
 
     .post-card {
@@ -149,7 +187,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 8px 14px;
+      padding: 10px 14px;
       background-color: var(--surface);
       border-bottom: 1px solid var(--border);
     }
@@ -157,8 +195,8 @@
     .post-title {
       margin: 0;
       font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 16px;
+      font-weight: 400;
       letter-spacing: 0.2px;
       color: var(--cahier);
     }
@@ -167,13 +205,13 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 5px 12px;
+      padding: 6px 14px;
       background-color: var(--teal);
       border: 1px solid var(--teal-soft);
       color: var(--bright-white);
       font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
-      font-size: 11px;
-      font-weight: 700;
+      font-size: 13px;
+      font-weight: 400;
       letter-spacing: 0.2px;
       cursor: pointer;
       white-space: nowrap;
@@ -196,9 +234,10 @@
     }
 
     .post-body {
-      padding: 12px 16px;
-      font-family: Georgia, 'Times New Roman', serif;
-      font-size: 14px;
+      padding: 14px 16px;
+      font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      font-weight: 400;
       color: var(--text);
       line-height: 1.5;
       overflow-wrap: break-word;
@@ -232,18 +271,18 @@
       border-bottom-color: var(--cahier);
     }
 
-    /* 4. How-To Section & Footer */
+    /* 4. How-To Section */
     .howto-section {
-      margin-top: 24px;
-      padding-top: 16px;
+      margin-top: 26px;
+      padding-top: 18px;
       border-top: var(--rule-width) solid var(--cahier);
     }
 
     .howto-section h2 {
       margin: 0 0 12px;
       font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 18px;
+      font-weight: 400;
       color: var(--cahier);
     }
 
@@ -251,7 +290,7 @@
       margin: 0 0 16px;
       padding-left: 20px;
       color: var(--text);
-      font-size: 14px;
+      font-size: 15px;
     }
 
     .howto-section li {
@@ -269,11 +308,12 @@
 
     .closing-note {
       margin: 14px 0 0;
-      font-style: italic;
-      font-size: 13px;
+      font-style: normal;
+      font-size: 14px;
       color: var(--text-muted);
     }
 
+    /* 5. Footer Bar & Swiped Info Button / Popover Styles (from stamp-automat_2.css) */
     .footer-bar {
       margin: 24px -28px -24px;
       padding: 12px 28px;
@@ -283,17 +323,193 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 10px;
-      font-family: 'Courier New', Courier, monospace;
-      font-size: 11px;
+      gap: 12px;
+      font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
+      font-size: 12px;
       color: var(--text-muted);
+      position: relative;
+      z-index: 20;
     }
 
-    .footer-bar span.sep {
+    .footer-left,
+    .footer-center,
+    .footer-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .footer-right {
       color: var(--theme-btx);
     }
 
-    /* 5. Toast */
+    .bp-popover-wrap {
+      position: relative;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: transparent;
+      border: none;
+      padding: 2px 0;
+      font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      color: #5b8d8e;
+      cursor: pointer;
+      animation: subtleGlow 4s ease-in-out infinite;
+    }
+
+    .pill .info-glyph {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      background-color: var(--teal-soft);
+      border: 1.8px solid var(--bright-white);
+      color: var(--bright-white);
+      font-family: "Courier New", serif;
+      font-size: 9px;
+      font-weight: 500;
+      line-height: 1;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .bp-popover-wrap:hover .pill .info-glyph,
+    .bp-popover-wrap:focus-within .pill .info-glyph {
+      border-color: var(--cahier);
+      color: var(--teal-hover);
+    }
+
+    .bp-more-info {
+      font-size: 11px;
+      line-height: 1.2;
+      color: #5b8d8e;
+      border-bottom: 1px dotted #5b8d8e;
+      padding-bottom: 1px;
+      text-decoration: none;
+    }
+
+    .bp-popover-wrap:hover .bp-more-info,
+    .bp-popover-wrap:focus-within .bp-more-info {
+      color: #9ebec0;
+      border-bottom-color: #e38328;
+    }
+
+    .bp-popover {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(6px);
+      width: min(360px, 90vw);
+      max-height: min(420px, 70vh);
+      overflow-y: auto;
+      padding: 16px 18px;
+      background: #171717;
+      color: var(--silver);
+      border: 1px solid #b7a07c;
+      box-shadow: 0 12px 32px #080808;
+      font-size: 12px;
+      line-height: 1.55;
+      text-align: left;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      font-weight: 400;
+      transition: opacity 0.35s ease, visibility 0.35s ease, transform 0.25s ease;
+      z-index: 1200;
+    }
+
+    .bp-popover::after {
+      content: "";
+      position: absolute;
+      bottom: -14px;
+      left: 0;
+      right: 0;
+      height: 14px;
+    }
+
+    .bp-popover-wrap:hover .bp-popover,
+    .bp-popover-wrap:focus-within .bp-popover,
+    .bp-popover:hover {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .bp-popover p {
+      margin: 0 0 10px;
+    }
+
+    .bp-popover p:last-child {
+      margin-bottom: 0;
+    }
+
+    .bp-popover a {
+      color: var(--teal-soft);
+      text-decoration: none;
+      border-bottom: 1px dotted var(--teal-soft);
+    }
+
+    .bp-popover a:hover {
+      color: #9ebec0;
+      border-bottom-color: #e38328;
+    }
+
+    .bp-popover--cc ul {
+      margin: 4px 0 8px;
+      padding-left: 16px;
+    }
+
+    .bp-popover--cc li {
+      margin-bottom: 3px;
+      font-size: 11px;
+      line-height: 1.38;
+    }
+
+    .bp-cc-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bp-cc-head .bp-cc-title {
+      margin: 0;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+
+    .bp-cc-head .bp-cc-sub {
+      margin: 2px 0 0;
+      font-size: 10px;
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    .bp-popover .bp-cc-link {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+    }
+
+    /* 6. Toast */
     .toast {
       position: fixed;
       bottom: 24px;
@@ -305,7 +521,7 @@
       border: 1px solid var(--cahier);
       box-shadow: 0 8px 24px #080808;
       font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
-      font-size: 12px;
+      font-size: 13px;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
@@ -319,7 +535,7 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    /* 6. Responsive Breakpoints */
+    /* 7. Responsive Breakpoints */
     @media (max-width: 600px) {
       body {
         padding: 12px 8px 64px;
@@ -331,6 +547,10 @@
 
       .header {
         margin: 0 -14px 16px;
+      }
+
+      .banner-frame {
+        height: 110px;
       }
 
       .header-inner {
@@ -349,6 +569,9 @@
       .footer-bar {
         margin: 20px -14px -20px;
         padding: 12px 14px;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
       }
     }
   </style>
@@ -357,9 +580,11 @@
 <body>
   <main class="sheet">
     <header class="header">
-      <img class="header-banner"
-        src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/app-northstar-rd/NorthstarRDBanner89c.gif"
-        alt="Northstar Recovery Dharma pulsating star banner">
+      <div class="banner-frame">
+        <img class="header-banner"
+          src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/app-northstar-rd/NorthstarRDBanner89c.gif"
+          alt="Northstar Recovery Dharma pulsating star banner">
+      </div>
       <div class="header-inner">
         <h1>🪷 Northstar Recovery Dharma</h1>
         <p class="header-sub">⟦ʀᴅ⟧ Co-Host Chat Posts</p>
@@ -367,7 +592,8 @@
       </div>
     </header>
 
-    <p class="helper-note">Welcome Post: Post at the start, and PIN to the top of chat box. [HOW-TO below]</p>
+    <p class="helper-note">Welcome Post: Post at the start, and PIN to the top of chat box. <a class="howto-link"
+        href="#howto">[HOW-TO below]</a></p>
 
     <section class="post-card">
       <div class="post-header">
@@ -519,7 +745,7 @@
       </div>
     </section>
 
-    <section class="howto-section">
+    <section class="howto-section" id="howto">
       <h2>ℹ️ HOW-TO: Pinning your chat post to the top of the chat window</h2>
       <ol>
         <li>
@@ -547,9 +773,37 @@
     </section>
 
     <footer class="footer-bar">
-      <span>Northstar Recovery Dharma</span>
-      <span class="sep">◆</span>
-      <span>Zoom Co-Host Chat Tool</span>
+      <div class="footer-left">
+        <span>🪷 Northstar Recovery Dharma</span>
+      </div>
+      <div class="footer-center">
+        <div class="bp-popover-wrap" tabindex="0">
+          <div class="pill">
+            <span class="info-glyph" aria-hidden="true">i</span>
+            <span class="bp-more-info">CC BY-NC 4.0</span>
+          </div>
+          <div class="bp-popover bp-popover--cc" role="tooltip">
+            <div class="bp-cc-head">
+              <div>
+                <p class="bp-cc-title">Creative Commons Attribution-NonCommercial 4.0</p>
+                <p class="bp-cc-sub">Free to share &amp; adapt for non-commercial sangha use</p>
+              </div>
+            </div>
+            <ul>
+              <li>Share and adapt for Recovery Dharma &amp; non-commercial use.</li>
+              <li>Credit Northstar Recovery Dharma when reusing.</li>
+              <li>No commercial resale or paid redistribution.</li>
+            </ul>
+            <p class="bp-cc-link">
+              <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">View
+                full CC BY-NC 4.0 license</a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="footer-right">
+        <span>All things flow.</span>
+      </div>
     </footer>
   </main>
 

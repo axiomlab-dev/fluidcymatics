@@ -294,7 +294,7 @@
     }
 
     .post-body li {
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
     .post-body a {
@@ -306,6 +306,66 @@
     .post-body a:hover {
       color: var(--teal-lightest);
       border-bottom-color: var(--cahier);
+    }
+
+    /* 3b. Link Hover Preview Popups */
+    .link-tip {
+      position: relative;
+      display: inline-block;
+    }
+
+    .link-tip-box {
+      position: absolute;
+      bottom: calc(100% + 6px);
+      left: 0;
+      width: max-content;
+      max-width: min(380px, 86vw);
+      padding: 10px 12px;
+      background-color: var(--surface);
+      color: var(--silver);
+      border: 1px solid var(--cahier);
+      box-shadow: 0 10px 26px #080808;
+      font-size: 12px;
+      line-height: 1.45;
+      text-align: left;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(4px);
+      transition: opacity 0.18s ease, visibility 0.18s ease, transform 0.18s ease;
+      z-index: 900;
+      overflow-wrap: anywhere;
+    }
+
+    .link-tip-title {
+      display: block;
+      color: var(--text-dark);
+      font-size: 12px;
+      margin-bottom: 2px;
+    }
+
+    .link-tip-desc {
+      display: block;
+      color: var(--silver);
+      font-size: 11px;
+      margin-bottom: 5px;
+    }
+
+    .link-tip-url {
+      display: block;
+      color: var(--teal-lightest);
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      line-height: 1.35;
+      border-top: 1px solid var(--border);
+      padding-top: 5px;
+    }
+
+    .link-tip:hover .link-tip-box,
+    .link-tip:focus-within .link-tip-box {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
     }
 
     /* 4. How-To Section (Jan Tschichold rhythm & breathing room) */
@@ -394,15 +454,6 @@
       border: 1px solid var(--cahier);
     }
 
-    .closing-note {
-      margin: 36px 0 0;
-      padding-top: 18px;
-      border-top: 1px solid var(--brown-hz);
-      font-style: normal;
-      font-size: 14px;
-      color: var(--helper-text);
-    }
-
     /* 5. Footer Bar & Swiped Info Button / Popover Styles (from stamp-automat_2.css) */
     .footer-bar {
       margin: 0 -28px -24px;
@@ -430,7 +481,7 @@
     }
 
     .footer-right {
-      color: #666666;
+      color: #3f3f3f;
     }
 
     .bp-popover-wrap {
@@ -500,12 +551,11 @@
 
     .bp-popover {
       position: absolute;
-      bottom: calc(100% + 6px);
+      bottom: calc(100% + 8px);
       left: 50%;
       transform: translateX(-50%) translateY(4px);
-      width: min(360px, 90vw);
-      max-height: min(420px, 70vh);
-      overflow-y: auto;
+      width: max-content;
+      max-width: min(380px, 90vw);
       padding: 16px 18px;
       background: #171717;
       color: var(--silver);
@@ -525,10 +575,10 @@
     .bp-popover::after {
       content: "";
       position: absolute;
-      bottom: -16px;
+      bottom: -20px;
       left: 0;
       right: 0;
-      height: 16px;
+      height: 22px;
     }
 
     .bp-popover-wrap:hover .bp-popover,
@@ -750,29 +800,47 @@
         <button type="button" class="copy-btn" data-target="post-links">Copy post</button>
       </div>
       <div class="post-body" id="post-links">
-        <p>🪷 ⟦ʀᴅ⟧ Recovery Dharma Helpful Links: 🙏</p>
+        <p>🪷 Recovery Dharma Helpful Links: 🙏</p>
         <ul>
-          <li>RD Website: <a href="https://recoverydharma.org/" target="_blank"
-              rel="noopener noreferrer">https://recoverydharma.org/</a></li>
-          <li>RD Meeting List: <a href="https://recoverydharma.org/meetings/" target="_blank"
-              rel="noopener noreferrer">https://recoverydharma.org/meetings/</a>
-          </li>
-          <li>RD Book: <a href="https://recoverydharma.org/book/" target="_blank"
-              rel="noopener noreferrer">https://recoverydharma.org/book/</a></li>
-          <li>RD Wise Friends and Mentors: <a href="https://recoverydharma.org/resources/friends-mentors/"
-              target="_blank" rel="noopener noreferrer">https://recoverydharma.org/resources/friends-mentors/</a>
-          </li>
-          <li>RD Beginners Guide: <a href="https://recoverydharma.org/get-started/beginners/" target="_blank"
-              rel="noopener noreferrer">https://recoverydharma.org/get-started/beginners/</a>
-          </li>
+          <li>RD Website: <span class="link-tip"><a href="https://recoverydharma.org/" target="_blank"
+                rel="noopener noreferrer">Recovery Dharma Home</a><span class="link-tip-box" role="tooltip"><span
+                  class="link-tip-title">Recovery Dharma Home</span><span class="link-tip-desc">Official Recovery Dharma
+                  Global website.</span><span class="link-tip-url">https://recoverydharma.org/</span></span></span></li>
+          <li>RD Meeting List: <span class="link-tip"><a href="https://recoverydharma.org/meetings/" target="_blank"
+                rel="noopener noreferrer">Find a Meeting</a><span class="link-tip-box" role="tooltip"><span
+                  class="link-tip-title">Find a Meeting</span><span class="link-tip-desc">Directory of online and
+                  in-person meetings.</span><span
+                  class="link-tip-url">https://recoverydharma.org/meetings/</span></span></span></li>
+          <li>RD Book: <span class="link-tip"><a href="https://recoverydharma.org/book/" target="_blank"
+                rel="noopener noreferrer">Recovery Dharma Book</a><span class="link-tip-box" role="tooltip"><span
+                  class="link-tip-title">Recovery Dharma Book</span><span class="link-tip-desc">Free PDF, audio, and
+                  print options for the core book.</span><span
+                  class="link-tip-url">https://recoverydharma.org/book/</span></span></span></li>
+          <li>RD Wise Friends and Mentors: <span class="link-tip"><a
+                href="https://recoverydharma.org/resources/friends-mentors/" target="_blank"
+                rel="noopener noreferrer">Wise Friends &amp; Mentors</a><span class="link-tip-box" role="tooltip"><span
+                  class="link-tip-title">Wise Friends &amp; Mentors</span><span class="link-tip-desc">Peer guidance and
+                  mentorship resources.</span><span
+                  class="link-tip-url">https://recoverydharma.org/resources/friends-mentors/</span></span></span></li>
+          <li>RD Beginners Guide: <span class="link-tip"><a href="https://recoverydharma.org/get-started/beginners/"
+                target="_blank" rel="noopener noreferrer">Beginners Guide</a><span class="link-tip-box"
+                role="tooltip"><span class="link-tip-title">Beginners Guide</span><span class="link-tip-desc">Getting
+                  started with Recovery Dharma meetings and practice.</span><span
+                  class="link-tip-url">https://recoverydharma.org/get-started/beginners/</span></span></span></li>
           <li>RD Inquiry Resources:</li>
-          <li><a href="https://drive.google.com/file/d/1Ny6H3XwSVYbOvVaX63Lk9zJ2wP4zXzoz/view" target="_blank"
-              rel="noopener noreferrer">https://drive.google.com/file/d/1Ny6H3XwSVYbOvVaX63Lk9zJ2wP4zXzoz/view</a>
-            (RD.Rocks)</li>
-          <li><a
-              href="https://recoverydharma.org/wp-content/uploads/2025/11/ReorderedInquiries_with_Grounding_Exercises.pdf"
-              target="_blank"
-              rel="noopener noreferrer">https://recoverydharma.org/wp-content/uploads/2025/11/ReorderedInquiries_with_Grounding_Exercises.pdf</a>
+          <li><span class="link-tip"><a href="https://drive.google.com/file/d/1Ny6H3XwSVYbOvVaX63Lk9zJ2wP4zXzoz/view"
+                target="_blank" rel="noopener noreferrer">Reordered Inquiries Set (2026) — RD.Rocks</a><span
+                class="link-tip-box" role="tooltip"><span class="link-tip-title">Reordered Inquiries Set
+                  (2026)</span><span class="link-tip-desc">Google Drive PDF (14 pp.) — RD.Rocks.</span><span
+                  class="link-tip-url">https://drive.google.com/file/d/1Ny6H3XwSVYbOvVaX63Lk9zJ2wP4zXzoz/view</span></span></span>
+          </li>
+          <li><span class="link-tip"><a
+                href="https://recoverydharma.org/wp-content/uploads/2025/11/ReorderedInquiries_with_Grounding_Exercises.pdf"
+                target="_blank" rel="noopener noreferrer">Recovery Dharma Inquiries Reordered (PDF)</a><span
+                class="link-tip-box" role="tooltip"><span class="link-tip-title">Recovery Dharma Inquiries Reordered
+                  (with Grounding)</span><span class="link-tip-desc">Direct PDF (27 pp.) — Eugene, OR Sangha &amp; RD
+                  True Intimacy Sangha.</span><span
+                  class="link-tip-url">https://recoverydharma.org/wp-content/uploads/2025/11/ReorderedInquiries_with_Grounding_Exercises.pdf</span></span></span>
           </li>
         </ul>
       </div>
@@ -897,7 +965,6 @@
 
 
       </ol>
-      <p class="closing-note">🪬</p>
     </section>
 
     <footer class="footer-bar">
@@ -955,8 +1022,12 @@
       }
 
       async function copyRichContent(element, button) {
-        const html = element.innerHTML.trim();
-        const text = element.innerText.trim();
+        const clone = element.cloneNode(true);
+        clone.querySelectorAll('.link-tip-box').forEach(function (tip) {
+          tip.remove();
+        });
+        const html = clone.innerHTML.trim();
+        const text = clone.innerText.trim();
         const originalLabel = button.textContent;
 
         try {

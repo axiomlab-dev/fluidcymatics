@@ -9,7 +9,7 @@
   <!--
   ==========================================================================
   Northstar Recovery Dharma — Co-Host Chat Posts (rd-chat.html)
-  Created by: Eric Truelson (fluidCymatics Studio)
+  Created by: Sangha members
   Community:  Northstar Recovery Dharma
   License:    Creative Commons Attribution-NonCommercial 4.0 (CC BY-NC 4.0)
               https://creativecommons.org/licenses/by-nc/4.0/
@@ -19,7 +19,7 @@
 
   <meta name="description"
     content="Copy/paste Zoom chat posts with formatting intact for Northstar Recovery Dharma co-hosts, including a quick guide to pinning messages.">
-  <meta name="author" content="Eric Truelson">
+  <meta name="author" content="Sangha members">
   <meta name="copyright" content="Northstar Recovery Dharma — CC BY-NC 4.0">
   <meta name="license" content="https://creativecommons.org/licenses/by-nc/4.0/">
   <meta name="project" content="Northstar Recovery Dharma — Co-Host Chat Posts (rd-chat.html)">
@@ -38,8 +38,8 @@
     /* 1. Root Tokens & fluidCymatics Dark Palette */
     :root {
       /* Quick Banner Tower Controls */
-      --tower-opacity: 0.72;
-      --tower-saturate: 0.75;
+      --tower-opacity: 0.76;
+      --tower-saturate: 0.78;
       --tower-brightness: 0.88;
 
       --bright-white: #fcfcfc;
@@ -228,6 +228,11 @@
       color: var(--helper-text);
     }
 
+    .pin-it {
+      color: var(--link-silver);
+      font-style: italic;
+    }
+
     .howto-link {
       color: var(--teal-soft);
       text-decoration: none;
@@ -275,7 +280,7 @@
       justify-content: center;
       padding: 6px 14px;
       background-color: var(--teal);
-      border: 1px solid var(--teal-soft);
+      border: 1px solid var(--cahier);
       color: var(--bright-white);
       font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
       font-size: 13px;
@@ -283,12 +288,13 @@
       letter-spacing: 0.2px;
       cursor: pointer;
       white-space: nowrap;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
     }
 
     .copy-btn:hover {
       background-color: var(--teal-hover);
-      border-color: var(--cahier);
+      border-color: var(--theme-btx);
+      transform: translateY(-1px);
     }
 
     .copy-btn:active {
@@ -828,8 +834,8 @@
       </div>
     </header>
 
-    <p class="helper-note">Post at the start, and <em>pin it</em> to the top of the chat box. <a class="howto-link"
-        href="#howto">[Show me how]</a></p>
+    <p class="helper-note">Post at the start, and <span class="pin-it">pin it</span> 📍 to the top of the chat box. <a
+        class="howto-link" href="#howto">[Show me how]</a></p>
 
     <section class="post-card">
       <div class="post-header">
@@ -841,7 +847,7 @@
       </div>
     </section>
 
-    <p class="helper-note">Resources and Links; one, then the other.</p>
+    <p class="helper-note">Resources and Links Posts; one after the other.</p>
 
     <section class="post-card">
       <div class="post-header">
@@ -858,7 +864,7 @@
 
     <section class="post-card">
       <div class="post-header">
-        <h2 class="post-title">Recovery Dharma Web Links</h2>
+        <h2 class="post-title">Recovery Dharma Helpful Links</h2>
         <button type="button" class="copy-btn" data-target="post-links">Copy post</button>
       </div>
       <div class="post-body" id="post-links">
@@ -906,7 +912,7 @@
         </ul>
       </div>
     </section>
-    <p class="helper-note"> Nice to post more than once; seems appreciated.</p>
+    <p class="helper-note">Post to chat, and again later on, is appreciated.</p>
     <section class="post-card">
       <div class="post-header">
         <h2 class="post-title">Safety &amp; Outreach Notice</h2>
@@ -929,8 +935,8 @@
       </div>
     </section>
 
-    <p class="helper-note">Pin at start of tonight's reading. This will replace the first post, as it's one post at a
-      time.</p>
+    <p class="helper-note">Pin at the start of tonight's reading. This will replace the Welcome post, as it is
+      one post pinned at a time.</p>
 
     <section class="post-card">
       <div class="post-header">

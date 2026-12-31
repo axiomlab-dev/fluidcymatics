@@ -5,6 +5,35 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Northstar Recovery Dharma — Co-Host Chat Posts</title>
+
+  <!--
+  ==========================================================================
+  Northstar Recovery Dharma — Co-Host Chat Posts (rd-chat.html)
+  Created by: Eric Truelson (fluidCymatics Studio)
+  Community:  Northstar Recovery Dharma
+  License:    Creative Commons Attribution-NonCommercial 4.0 (CC BY-NC 4.0)
+              https://creativecommons.org/licenses/by-nc/4.0/
+  Updated:    2026-12-31
+  ==========================================================================
+-->
+
+  <meta name="description"
+    content="Copy/paste Zoom chat posts with formatting intact for Northstar Recovery Dharma co-hosts, including a quick guide to pinning messages.">
+  <meta name="author" content="Eric Truelson">
+  <meta name="copyright" content="Northstar Recovery Dharma — CC BY-NC 4.0">
+  <meta name="license" content="https://creativecommons.org/licenses/by-nc/4.0/">
+  <meta name="project" content="Northstar Recovery Dharma — Co-Host Chat Posts (rd-chat.html)">
+  <meta name="keywords"
+    content="Northstar Recovery Dharma, Recovery Dharma, Zoom chat, co-host, meeting posts, CC BY-NC 4.0">
+
+  <!-- Open Graph / link preview -->
+  <meta property="og:title" content="Northstar Recovery Dharma — Co-Host Chat Posts">
+  <meta property="og:description" content="Ready for copy/paste into Zoom's chat window with formatting intact.">
+  <meta property="og:type" content="website">
+  <meta property="og:image"
+    content="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/app-northstar-rd/NorthstarRDBanner89c.gif">
+  <meta name="theme-color" content="#080808">
+
   <style>
     /* 1. Root Tokens & fluidCymatics Dark Palette */
     :root {
@@ -757,8 +786,7 @@
       <div class="post-body" id="post-safety">
         <p>🪷 ⟦ʀᴅ⟧ We are here to support each other and may reach out to each other outside the sangha. 🙏 However, if
           someone makes you feel uncomfortable or is being unskillful with communication, please let a facilitator know
-          or email <a href="northstar.recovery.dharma@gmail.com" target="_blank"
-            rel="noopener noreferrer">northstar.recovery.dharma@gmail.com</a></p>
+          or email <a href="mailto:northstar.recovery.dharma@gmail.com">northstar.recovery.dharma@gmail.com</a></p>
       </div>
     </section>
 
@@ -850,24 +878,26 @@
           Select the 3-dot menu on the post you are pinning and choose “Pin for everyone”. <br>Chat copy self-selects
           during process.
           <img class="howto-img"
-            src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/app-northstar-rd/pin-for-everyone.png"
+            src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/app-northstar-rd/pinning-a-chat.jpeg"
             alt="Zoom chat 3-dot menu showing Pin for everyone">
         </li>
         <li>
           The pinned post turns brown, and with new posts, will scroll up <em>and under</em> the pinned version of
-          itself.<br>Pinned posts fold up to display first sentance only.
+          itself.<br>Pinned posts fold up to display first sentence only.
           <img class="howto-img"
-            src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/app-northstar-rd/pinned-example.png"
+            src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/app-northstar-rd/pinned-chat.jpeg"
             alt="Pinned Zoom chat post turned brown at the top of the chat window">
         </li>
         <li>
           Unpinning a post is the same process with a different menu name, “Unpin for everyone”.
           <img class="howto-img"
-            src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/app-northstar-rd/unpin-for-everyone.png"
+            src="https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/app-northstar-rd/unpinning-a-chat.jpeg"
             alt="Zoom chat menu showing Unpin for everyone">
         </li>
+
+
       </ol>
-      <p class="closing-note">The fourth awareness: We are aware that understanding is the very foundation of love.</p>
+      <p class="closing-note">🪬</p>
     </section>
 
     <footer class="footer-bar">
@@ -891,7 +921,7 @@
               <li>Share and adapt for Recovery Dharma &amp; non-commercial use.</li>
               <li>Credit Northstar Recovery Dharma when reusing.</li>
               <li>No commercial resale or paid redistribution.</li>
-              <li>A sangha member.</li>
+              <li>Thanks, members of our sangha.</li>
             </ul>
             <p class="bp-cc-link">
               <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener noreferrer">View
@@ -925,3 +955,51 @@
       }
 
       async function copyRichContent(element, button) {
+        const html = element.innerHTML.trim();
+        const text = element.innerText.trim();
+        const originalLabel = button.textContent;
+
+        try {
+          if (navigator.clipboard && window.ClipboardItem) {
+            const item = new ClipboardItem({
+              'text/html': new Blob([html], { type: 'text/html' }),
+              'text/plain': new Blob([text], { type: 'text/plain' })
+            });
+            await navigator.clipboard.write([item]);
+          } else {
+            throw new Error('ClipboardItem not supported');
+          }
+        } catch (err) {
+          const range = document.createRange();
+          range.selectNodeContents(element);
+          const selection = window.getSelection();
+          selection.removeAllRanges();
+          selection.addRange(range);
+          document.execCommand('copy');
+          selection.removeAllRanges();
+        }
+
+        button.textContent = 'Copied';
+        button.classList.add('copied');
+        showToast('Copied post to clipboard.');
+
+        setTimeout(function () {
+          button.textContent = originalLabel;
+          button.classList.remove('copied');
+        }, 1600);
+      }
+
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const targetId = btn.getAttribute('data-target');
+          const targetEl = document.getElementById(targetId);
+          if (targetEl) {
+            copyRichContent(targetEl, btn);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+
+</html>

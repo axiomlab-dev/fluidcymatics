@@ -2,9 +2,9 @@
    stamp-automat.css — Ordered CSS Control Center
    1. Root Tokens & Theme Variables
    2. Base Reset, Keyframes & Scrollbar
-   3. Page Sheet & Header Shell
+   3. Page Sheet & Sticky Scroll-Scrubbed Row 1 Shell
    4. Header Row 1: Wings, Center Tan & White Frog Cell
-   5. Header Row 2: Dark Strip (Wordmark & Seal)
+   5. Header Row 2: Scrolling Dark Strip (Wordmark & Seal)
    6. Title Block & Kicker
    7. Info Links & Popover Windows
    8. Controls, Search, Filters & Buttons
@@ -60,20 +60,37 @@
 
   /* Wallport layout tokens */
   --wallport-width: 72px;
-  /* Width and height of the circular header toad porthole. */
+  /* Width and height of the circular header toad porthole at scroll top. */
   --wallport-cc0-gap: 18px;
   /* Vertical space between the toad porthole and the CC BY-NC 4.0 link below it. */
 
-  /* Control booth: angles, frame crops, zoom & move offsets */
+  /* Row 1 sticky scroll-linked shrink dials (--scroll-p goes 0 -> 1 via JS) */
+  --scroll-p: 0;
+  /* Live scroll progress (0 = top/expanded, 1 = scrolled/shrunk). Updated by JS. */
+  --r1-height-max: 168px;
+  /* Row 1 height at scroll top. */
+  --r1-height-min: 76px;
+  /* Row 1 height when pinned and shrunk. */
+  --r1-pad-y-max: 16px;
+  /* Center panel top/bottom padding at scroll top. */
+  --r1-pad-y-min: 8px;
+  /* Center panel top/bottom padding when pinned and shrunk. */
+  --r1-toad-min: 44px;
+  /* Toad porthole diameter when pinned and shrunk. */
+  --r1-fade: max(0, calc(1 - var(--scroll-p) * 2.2));
+  /* Fades out the more-info pills and CC link early in the scroll. */
+
+  /* Control booth: angles, frame crops, zoom, move offsets & speeds */
   /* Positive X = right, negative X = left */
   /* Positive Y = down,  negative Y = up */
   /* Positive angle (deg) = clockwise, negative = counter-clockwise */
+  /* Higher speed (seconds) = slower movement */
 
   /* Left wing: newt in glass (automat-left.png) */
   --left-wing-width: 320px;
   /* Width of the left glass compartment (right wing stays locked at 140px). */
   --left-wing-pos-x: 50%;
-  /* Crop anchor left-to-right BEFORE zoom (0% = left edge, 50% = center, 100% = right edge). Also sets the spin pivot. */
+  /* Crop anchor left-to-right BEFORE zoom (0% = left edge, 50% = center, 100% = right edge). */
   --left-wing-pos-y: 67%;
   /* Crop anchor top-to-bottom BEFORE zoom (0% = top edge, 50% = center, 100% = bottom edge). */
   --left-wing-zoom: 1.06;
@@ -84,30 +101,46 @@
   /* Slides the already-zoomed image left/right (negative = left, positive = right). */
   --left-wing-y: 0px;
   /* Slides the already-zoomed image up/down (negative = up, positive = down). */
+  --left-wing-speed: 14s;
+  /* Loop speed for the 2px glide (higher = slower). */
+
+  /* Right wing: Automat hall (automat-right.png) */
+  --right-wing-zoom-max: 1.05;
+  /* Peak zoom-in scale for the right wing breathing loop (1.03 = subtle, 1.05 = more visible). */
+  --right-wing-speed: 16s;
+  /* Loop speed for the zoom in/out (higher = slower). */
 
   /* Header porthole: toad (wallport-toad-1.jpeg) */
   --header-toad-x: 2px;
   /* Nudges the header toad + CC link lockup left/right. */
   --header-toad-y: 6px;
   /* Nudges the header toad + CC link lockup up/down. */
+  --header-toad-speed: 6s;
+  /* Loop speed for the header toad drift (higher = slower). */
 
   /* Footer cell 2 porthole: newt (wallport-newt-1.png) */
   --footer-newt-x: 3px;
   /* Nudges the footer newt porthole left/right inside Cell 2. */
   --footer-newt-y: 4px;
   /* Nudges the footer newt porthole up/down inside Cell 2. */
+  --footer-newt-speed: 6s;
+  /* Loop speed for the footer newt drift (higher = slower). */
 
   /* Footer cell 3 badge: just this (a3-just-this-badge.png) */
   --footer-badge-x: 1px;
   /* Nudges the Just This badge left/right inside Cell 3. */
   --footer-badge-y: 4px;
   /* Nudges the Just This badge up/down inside Cell 3. */
+  --footer-badge-speed: 6s;
+  /* Loop speed for the Just This badge drift (higher = slower). */
 
   /* Footer cell 4 porthole: hedgehog (wallport-hedgehog-1.png) */
   --footer-hedgehog-x: 4px;
   /* Nudges the footer hedgehog porthole left/right inside Cell 4. */
   --footer-hedgehog-y: 3px;
   /* Nudges the footer hedgehog porthole up/down inside Cell 4. */
+  --footer-hedgehog-speed: 6s;
+  /* Loop speed for the footer hedgehog drift (higher = slower). */
 
   /* Paper dial (Row 1, Cell 2) */
   --r1-paper-bg: url("https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/Paper5.jpeg");
@@ -181,6 +214,38 @@
   }
 }
 
+@keyframes leftWingDrift {
+
+  0%,
+  100% {
+    transform: translate(calc(var(--left-wing-x) + 0px), calc(var(--left-wing-y) + 0px)) rotate(var(--left-wing-angle)) scale(var(--left-wing-zoom));
+  }
+
+  25% {
+    transform: translate(calc(var(--left-wing-x) + 2px), calc(var(--left-wing-y) - 2px)) rotate(var(--left-wing-angle)) scale(var(--left-wing-zoom));
+  }
+
+  50% {
+    transform: translate(calc(var(--left-wing-x) + 0px), calc(var(--left-wing-y) + 2px)) rotate(var(--left-wing-angle)) scale(var(--left-wing-zoom));
+  }
+
+  75% {
+    transform: translate(calc(var(--left-wing-x) - 2px), calc(var(--left-wing-y) + 0px)) rotate(var(--left-wing-angle)) scale(var(--left-wing-zoom));
+  }
+}
+
+@keyframes rightWingZoom {
+
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(var(--right-wing-zoom-max));
+  }
+}
+
 html {
   overflow-y: scroll;
   scrollbar-gutter: stable;
@@ -217,7 +282,7 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   3. Page Sheet & Header Shell
+   3. Page Sheet & Sticky Scroll-Scrubbed Row 1 Shell
    -------------------------------------------------------------------------- */
 .sheet {
   max-width: 1120px;
@@ -228,10 +293,12 @@ body {
 }
 
 .header {
-  margin: 0 -28px 20px;
+  position: sticky;
+  top: 0;
+  margin: 0 -28px 0;
   border-bottom: 1px solid #b7a07c;
-  position: relative;
-  z-index: 20;
+  box-shadow: 0 4px 18px rgba(8, 8, 8, calc(var(--scroll-p) * 0.65));
+  z-index: 40;
 }
 
 /* --------------------------------------------------------------------------
@@ -242,7 +309,7 @@ body {
   align-items: stretch;
   background-color: #ffffff;
   color: #1f1f1d;
-  height: 168px;
+  height: calc(var(--r1-height-max) + (var(--r1-height-min) - var(--r1-height-max)) * var(--scroll-p));
   overflow: visible;
   position: relative;
   z-index: 20;
@@ -251,7 +318,7 @@ body {
 .header-automat-wing {
   flex: 0 0 140px;
   width: 140px;
-  height: 168px;
+  height: 100%;
   background-color: #ffffff;
   overflow: hidden;
   display: flex;
@@ -285,7 +352,21 @@ body {
   transform-origin: var(--left-wing-pos-x) var(--left-wing-pos-y);
   transform:
     translate(var(--left-wing-x), var(--left-wing-y)) rotate(var(--left-wing-angle)) scale(var(--left-wing-zoom));
+  animation: leftWingDrift var(--left-wing-speed) ease-in-out infinite;
   display: block;
+}
+
+.header-automat-wing--left img:hover {
+  animation-play-state: paused;
+}
+
+.header-automat-wing--right img {
+  transform-origin: center;
+  animation: rightWingZoom var(--right-wing-speed) ease-in-out infinite;
+}
+
+.header-automat-wing--right img:hover {
+  animation-play-state: paused;
 }
 
 .header-center-white {
@@ -306,8 +387,8 @@ body {
   flex-direction: column;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 10px;
-  padding: 16px 18px 16px 22px;
+  gap: calc(10px * var(--r1-fade));
+  padding: calc(var(--r1-pad-y-max) + (var(--r1-pad-y-min) - var(--r1-pad-y-max)) * var(--scroll-p)) 18px calc(var(--r1-pad-y-max) + (var(--r1-pad-y-min) - var(--r1-pad-y-max)) * var(--scroll-p)) 22px;
   background-color: var(--panel-tan);
   border-right: var(--rule-width) solid #b7a07c;
   overflow: visible;
@@ -338,6 +419,13 @@ body {
   flex-wrap: nowrap;
   position: relative;
   z-index: 30;
+  opacity: var(--r1-fade);
+  max-height: calc(44px * (1 - var(--scroll-p)));
+  overflow: visible;
+}
+
+.header-pills-row.is-faded {
+  pointer-events: none;
 }
 
 .header-cypher-cell {
@@ -347,8 +435,8 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--wallport-cc0-gap);
-  padding: 8px 12px;
+  gap: calc(var(--wallport-cc0-gap) * (1 - var(--scroll-p)));
+  padding: 6px 12px;
   background-color: #ffffff;
 }
 
@@ -357,16 +445,16 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--wallport-cc0-gap);
+  gap: calc(var(--wallport-cc0-gap) * (1 - var(--scroll-p)));
 }
 
 .header-cypher-cell .wallport-lockup {
-  translate: var(--header-toad-x) var(--header-toad-y);
+  translate: calc(var(--header-toad-x) * (1 - var(--scroll-p))) calc(var(--header-toad-y) * (1 - var(--scroll-p)));
 }
 
 .header-watermark {
-  width: var(--wallport-width);
-  height: var(--wallport-width);
+  width: calc(var(--wallport-width) + (var(--r1-toad-min) - var(--wallport-width)) * var(--scroll-p));
+  height: calc(var(--wallport-width) + (var(--r1-toad-min) - var(--wallport-width)) * var(--scroll-p));
   aspect-ratio: 1 / 1;
   object-fit: cover;
   background-color: #ffffff;
@@ -375,7 +463,7 @@ body {
   padding: 0;
   object-position: center;
   border-radius: 50%;
-  animation: toadDrift 06s ease-in-out infinite;
+  animation: toadDrift var(--header-toad-speed) ease-in-out infinite;
   transition: box-shadow 180ms ease, filter 180ms ease;
   display: block;
 }
@@ -383,6 +471,11 @@ body {
 .header-watermark:hover {
   animation-play-state: paused;
   box-shadow: 0 0 0 3px #F5F5F5;
+}
+
+.header-cypher-cell .bp-popover-wrap--cc-head,
+.header-cypher-cell .flourish-cc {
+  opacity: var(--r1-fade);
 }
 
 .flourish-cc {
@@ -403,18 +496,19 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   5. Header Row 2: Dark Strip (Wordmark & Seal)
+   5. Header Row 2: Scrolling Dark Strip (Wordmark & Seal)
    -------------------------------------------------------------------------- */
 .header-bottom {
+  position: relative;
+  z-index: 10;
+  margin: 0 -28px 20px;
   display: flex;
   justify-content: flex-end;
   align-items: center;
   gap: 12px;
   padding: 12px 26px;
   background-color: #171717;
-  border-top: var(--rule-width) solid #b7a07c;
-  position: relative;
-  z-index: 1;
+  border-bottom: 1px solid #b7a07c;
 }
 
 .header-seal {
@@ -487,7 +581,7 @@ body {
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.4px;
-  margin-bottom: 6px;
+  margin-bottom: calc(6px * (1 - var(--scroll-p) * 0.5));
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -1158,17 +1252,17 @@ body {
 
 .footer-bar img[src*="wallport-newt-1"] {
   translate: var(--footer-newt-x) var(--footer-newt-y);
-  animation: toadDrift 6s ease-in-out infinite;
+  animation: toadDrift var(--footer-newt-speed) ease-in-out infinite;
 }
 
 .footer-bar img[src*="a3-just-this-badge"] {
   translate: var(--footer-badge-x) var(--footer-badge-y);
-  animation: toadDrift 6s ease-in-out infinite;
+  animation: toadDrift var(--footer-badge-speed) ease-in-out infinite;
 }
 
 .footer-bar img[src*="wallport-hedgehog-1"] {
   translate: var(--footer-hedgehog-x) var(--footer-hedgehog-y);
-  animation: toadDrift 6s ease-in-out infinite;
+  animation: toadDrift var(--footer-hedgehog-speed) ease-in-out infinite;
 }
 
 .footer-bar img[src*="wallport-newt-1"]:hover,
@@ -1517,6 +1611,10 @@ body {
   }
 
   .header {
+    margin: 0 -16px 0;
+  }
+
+  .header-bottom {
     margin: 0 -16px 16px;
   }
 
@@ -1530,7 +1628,7 @@ body {
 
   .header-top {
     height: auto;
-    min-height: 168px;
+    min-height: var(--r1-height-min);
   }
 }
 
@@ -1551,7 +1649,7 @@ body {
   .header-cypher-cell {
     flex: 0 0 auto;
     width: 100%;
-    padding: 12px 16px;
+    padding: 10px 16px;
   }
 
   .header-bottom {

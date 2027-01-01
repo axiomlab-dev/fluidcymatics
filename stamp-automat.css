@@ -85,13 +85,13 @@
   /* Slides the already-zoomed image left/right (negative = left, positive = right). */
   --left-wing-y: 0px;
   /* Slides the already-zoomed image up/down (negative = up, positive = down). */
-  --left-wing-speed: 14s;
+  --left-wing-speed: 34s;
   /* Loop speed for the 2px glide (higher = slower). */
 
   /* Right wing: Automat hall (automat-right.png) */
   --right-wing-zoom-max: 1.05;
   /* Peak zoom-in scale for the right wing breathing loop (1.03 = subtle, 1.05 = more visible). */
-  --right-wing-speed: 16s;
+  --right-wing-speed: 14s;
   /* Loop speed for the zoom in/out (higher = slower). */
 
   /* Header porthole: toad (wallport-toad-1.jpeg) */
@@ -99,7 +99,7 @@
   /* Nudges the header toad + CC link lockup left/right. */
   --header-toad-y: 6px;
   /* Nudges the header toad + CC link lockup up/down. */
-  --header-toad-speed: 6s;
+  --header-toad-speed: 36s;
   /* Loop speed for the header toad drift (higher = slower). */
 
   /* Footer cell 2 porthole: newt (wallport-newt-1.png) */
@@ -107,7 +107,7 @@
   /* Nudges the footer newt porthole left/right inside Cell 2. */
   --footer-newt-y: 4px;
   /* Nudges the footer newt porthole up/down inside Cell 2. */
-  --footer-newt-speed: 6s;
+  --footer-newt-speed: 38s;
   /* Loop speed for the footer newt drift (higher = slower). */
 
   /* Footer cell 3 badge: just this (a3-just-this-badge.png) */
@@ -115,7 +115,7 @@
   /* Nudges the Just This badge left/right inside Cell 3. */
   --footer-badge-y: 4px;
   /* Nudges the Just This badge up/down inside Cell 3. */
-  --footer-badge-speed: 6s;
+  --footer-badge-speed: 26s;
   /* Loop speed for the Just This badge drift (higher = slower). */
 
   /* Footer cell 4 porthole: hedgehog (wallport-hedgehog-1.png) */
@@ -123,7 +123,7 @@
   /* Nudges the footer hedgehog porthole left/right inside Cell 4. */
   --footer-hedgehog-y: 3px;
   /* Nudges the footer hedgehog porthole up/down inside Cell 4. */
-  --footer-hedgehog-speed: 6s;
+  --footer-hedgehog-speed: 36s;
   /* Loop speed for the footer hedgehog drift (higher = slower). */
 
   /* Paper dial (Row 1, Cell 2) */
@@ -1649,7 +1649,7 @@ body {
 .bp-popover img[src*="monotropic-mind"]:hover {
   transform: scale(1.015);
   outline: 1px solid #b7a07c;
-  outline-offset: 2px;
+  outline-offset: 2px
 }
 
 /* Click-to-zoom lightbox overlay */
@@ -1660,8 +1660,7 @@ body {
   z-index: 9999;
   background-color: #080808;
   align-items: center;
-  justify-content: center;
-  padding: 24px;
+  justify-content: center padding: 24px;
   cursor: zoom-out;
 }
 

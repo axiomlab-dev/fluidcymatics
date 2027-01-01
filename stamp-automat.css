@@ -56,18 +56,70 @@
 
   /* Divider rule width (change to 2px to widen hz & vert lines together) */
   --rule-width: 1px;
+  /* Thickness of the #b7a07c gold border lines dividing header and footer cells. */
 
   /* Wallport layout tokens */
   --wallport-width: 72px;
+  /* Width and height of the circular header toad porthole. */
   --wallport-cc0-gap: 18px;
+  /* Vertical space between the toad porthole and the CC BY-NC 4.0 link below it. */
+
+  /* Control booth: angles, frame crops, zoom & move offsets */
+  /* Positive X = right, negative X = left */
+  /* Positive Y = down,  negative Y = up */
+  /* Positive angle (deg) = clockwise, negative = counter-clockwise */
+
+  /* Left wing: newt in glass (automat-left.png) */
+  --left-wing-width: 320px;
+  /* Width of the left glass compartment (right wing stays locked at 140px). */
+  --left-wing-pos-x: 50%;
+  /* Crop anchor left-to-right BEFORE zoom (0% = left edge, 50% = center, 100% = right edge). Also sets the spin pivot. */
+  --left-wing-pos-y: 67%;
+  /* Crop anchor top-to-bottom BEFORE zoom (0% = top edge, 50% = center, 100% = bottom edge). */
+  --left-wing-zoom: 1.06;
+  /* Magnification multiplier (1 = natural full fit, higher = zoomed in). */
+  --left-wing-angle: 0deg;
+  /* Static tilt angle (0deg = straight, -2deg = slight left lean, 2deg = slight right lean). */
+  --left-wing-x: 0px;
+  /* Slides the already-zoomed image left/right (negative = left, positive = right). */
+  --left-wing-y: 0px;
+  /* Slides the already-zoomed image up/down (negative = up, positive = down). */
+
+  /* Header porthole: toad (wallport-toad-1.jpeg) */
+  --header-toad-x: 2px;
+  /* Nudges the header toad + CC link lockup left/right. */
+  --header-toad-y: 6px;
+  /* Nudges the header toad + CC link lockup up/down. */
+
+  /* Footer cell 2 porthole: newt (wallport-newt-1.png) */
+  --footer-newt-x: 3px;
+  /* Nudges the footer newt porthole left/right inside Cell 2. */
+  --footer-newt-y: 4px;
+  /* Nudges the footer newt porthole up/down inside Cell 2. */
+
+  /* Footer cell 3 badge: just this (a3-just-this-badge.png) */
+  --footer-badge-x: 1px;
+  /* Nudges the Just This badge left/right inside Cell 3. */
+  --footer-badge-y: 4px;
+  /* Nudges the Just This badge up/down inside Cell 3. */
+
+  /* Footer cell 4 porthole: hedgehog (wallport-hedgehog-1.png) */
+  --footer-hedgehog-x: 4px;
+  /* Nudges the footer hedgehog porthole left/right inside Cell 4. */
+  --footer-hedgehog-y: 3px;
+  /* Nudges the footer hedgehog porthole up/down inside Cell 4. */
 
   /* Paper dial (Row 1, Cell 2) */
   --r1-paper-bg: url("https://raw.githubusercontent.com/axiomlab-dev/fluidcymatics/main/assets/assets-email/Paper5.jpeg");
+  /* Background paper texture image behind the title block. */
   --r1-paper-opacity: 0.48;
+  /* Transparency of the paper texture (0 = invisible, 1 = full strength). */
 
   /* Automat ceiling-lamp gradient tokens */
   --automat-deep: #b85414;
+  /* Darker burnt-orange tone (stored for ceiling-lamp styling; not currently active on the box). */
   --automat-bright: #f5b55c;
+  /* Lighter warm-amber tone (stored for ceiling-lamp styling; not currently active on the box). */
 }
 
 /* --------------------------------------------------------------------------
@@ -104,6 +156,28 @@
 
   100% {
     transform: scale(1);
+  }
+}
+
+@keyframes toadDrift {
+  0% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+
+  25% {
+    transform: translate(2px, -2px) rotate(0.8deg);
+  }
+
+  50% {
+    transform: translate(0px, 2px) rotate(0deg);
+  }
+
+  75% {
+    transform: translate(-1px, -1px) rotate(-0.8deg);
+  }
+
+  100% {
+    transform: translate(0px, 0px) rotate(0deg);
   }
 }
 
@@ -184,6 +258,8 @@ body {
 }
 
 .header-automat-wing--left {
+  flex: 0 0 var(--left-wing-width);
+  width: var(--left-wing-width);
   border-right: none;
   border-bottom: none;
 }
@@ -205,9 +281,10 @@ body {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 62%;
-  transform: scale(1.22);
-  transform-origin: center 62%;
+  object-position: var(--left-wing-pos-x) var(--left-wing-pos-y);
+  transform-origin: var(--left-wing-pos-x) var(--left-wing-pos-y);
+  transform:
+    translate(var(--left-wing-x), var(--left-wing-y)) rotate(var(--left-wing-angle)) scale(var(--left-wing-zoom));
   display: block;
 }
 
@@ -283,6 +360,10 @@ body {
   gap: var(--wallport-cc0-gap);
 }
 
+.header-cypher-cell .wallport-lockup {
+  translate: var(--header-toad-x) var(--header-toad-y);
+}
+
 .header-watermark {
   width: var(--wallport-width);
   height: var(--wallport-width);
@@ -294,12 +375,14 @@ body {
   padding: 0;
   object-position: center;
   border-radius: 50%;
+  animation: toadDrift 06s ease-in-out infinite;
   transition: box-shadow 180ms ease, filter 180ms ease;
   display: block;
 }
 
 .header-watermark:hover {
-  box-shadow: 0 0 0 3px var(--link-silver);
+  animation-play-state: paused;
+  box-shadow: 0 0 0 3px #F5F5F5;
 }
 
 .flourish-cc {
@@ -346,7 +429,7 @@ body {
 }
 
 .header-seal:hover {
-  box-shadow: 0 0 0 2px var(--silver);
+  box-shadow: 0 0 0 2px #2A2A27;
 }
 
 .header-wordmark {
@@ -1073,6 +1156,27 @@ body {
   background-color: #171717;
 }
 
+.footer-bar img[src*="wallport-newt-1"] {
+  translate: var(--footer-newt-x) var(--footer-newt-y);
+  animation: toadDrift 6s ease-in-out infinite;
+}
+
+.footer-bar img[src*="a3-just-this-badge"] {
+  translate: var(--footer-badge-x) var(--footer-badge-y);
+  animation: toadDrift 6s ease-in-out infinite;
+}
+
+.footer-bar img[src*="wallport-hedgehog-1"] {
+  translate: var(--footer-hedgehog-x) var(--footer-hedgehog-y);
+  animation: toadDrift 6s ease-in-out infinite;
+}
+
+.footer-bar img[src*="wallport-newt-1"]:hover,
+.footer-bar img[src*="a3-just-this-badge"]:hover,
+.footer-bar img[src*="wallport-hedgehog-1"]:hover {
+  animation-play-state: paused;
+}
+
 .footer-meta-row {
   display: flex;
   align-items: center;
@@ -1085,9 +1189,12 @@ body {
   font-family: 'Courier New', Courier, monospace;
   font-size: 10px;
   color: #acacac;
+  position: relative;
+  z-index: 20;
 }
 
 .footer-left,
+.footer-center,
 .footer-right {
   display: inline-flex;
   align-items: center;
@@ -1109,6 +1216,122 @@ body {
 .footer-meta-row a:hover {
   color: #9ebec0;
   border-bottom-color: #e38328;
+}
+
+/* Target only the wordmark inside the footer bottom bar */
+.footer-meta-row .header-wordmark {
+  width: auto;
+  height: 22px;
+  display: block;
+}
+
+/* Remove the dotted link underline underneath the footer wordmark image */
+.footer-meta-row a:has(.header-wordmark) {
+  border-bottom: none;
+  padding-bottom: 0;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Footer bottom-row popovers (formatted from rd-chat.html, opening upward) */
+.footer-meta-row .bp-popover-wrap {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding-bottom: 0;
+  cursor: pointer;
+}
+
+.footer-meta-row .pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  padding: 2px 0;
+  font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
+  font-size: 11px;
+  color: #5b8d8e;
+  cursor: pointer;
+  animation: none;
+}
+
+.footer-meta-row .bp-more-info {
+  font-size: 11px;
+  font-weight: 400;
+  /* Use 400 (normal) or 700 (bold) for Trebuchet MS */
+  line-height: 1.2;
+  color: #5b8d8e;
+  border-bottom: 1px dotted #5b8d8e;
+  padding-bottom: 1px;
+  margin-left: 0;
+  text-decoration: none;
+}
+
+.footer-meta-row .bp-popover-wrap:hover .bp-more-info,
+.footer-meta-row .bp-popover-wrap:focus-within .bp-more-info {
+  color: var(--teal-lightest);
+  border-bottom-color: var(--cahier);
+}
+
+.footer-meta-row .bp-popover {
+  top: auto;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%) translateY(4px);
+  width: max-content;
+  max-width: min(380px, 90vw);
+  font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
+}
+
+.footer-meta-row .bp-popover-wrap--right .bp-popover {
+  left: auto;
+  right: 0;
+  transform: translateY(4px);
+}
+
+.footer-meta-row .bp-popover::before {
+  display: none;
+}
+
+.footer-meta-row .bp-popover::after {
+  content: "";
+  position: absolute;
+  bottom: -20px;
+  left: 0;
+  right: 0;
+  height: 22px;
+}
+
+.footer-meta-row .bp-popover-wrap:hover .bp-popover,
+.footer-meta-row .bp-popover-wrap:focus-within .bp-popover,
+.footer-meta-row .bp-popover:hover {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.footer-meta-row .bp-popover-wrap--right:hover .bp-popover,
+.footer-meta-row .bp-popover-wrap--right:focus-within .bp-popover,
+.footer-meta-row .bp-popover-wrap--right .bp-popover:hover {
+  transform: translateY(0);
+}
+
+.bp-cc-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.bp-cc-badges svg {
+  width: 22px;
+  height: 22px;
+  display: block;
 }
 
 /* --------------------------------------------------------------------------
@@ -1334,6 +1557,12 @@ body {
   .header-bottom {
     justify-content: center;
     padding: 10px 16px;
+  }
+
+  .footer-meta-row {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
   }
 
   .grid {

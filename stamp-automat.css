@@ -2,9 +2,9 @@
    stamp-automat.css — Ordered CSS Control Center
    1. Root Tokens & Theme Variables
    2. Base Reset, Keyframes & Scrollbar
-   3. Page Sheet & Sticky Scroll-Scrubbed Row 1 Shell
+   3. Page Sheet & Header Shell
    4. Header Row 1: Wings, Center Tan & White Frog Cell
-   5. Header Row 2: Scrolling Dark Strip (Wordmark & Seal)
+   5. Header Row 2: Dark Strip (Wordmark & Seal)
    6. Title Block & Kicker
    7. Info Links & Popover Windows
    8. Controls, Search, Filters & Buttons
@@ -60,25 +60,9 @@
 
   /* Wallport layout tokens */
   --wallport-width: 72px;
-  /* Width and height of the circular header toad porthole at scroll top. */
+  /* Width and height of the circular header toad porthole. */
   --wallport-cc0-gap: 18px;
   /* Vertical space between the toad porthole and the CC BY-NC 4.0 link below it. */
-
-  /* Row 1 sticky scroll-linked shrink dials (--scroll-p goes 0 -> 1 via JS) */
-  --scroll-p: 0;
-  /* Live scroll progress (0 = top/expanded, 1 = scrolled/shrunk). Updated by JS. */
-  --r1-height-max: 168px;
-  /* Row 1 height at scroll top. */
-  --r1-height-min: 76px;
-  /* Row 1 height when pinned and shrunk. */
-  --r1-pad-y-max: 16px;
-  /* Center panel top/bottom padding at scroll top. */
-  --r1-pad-y-min: 8px;
-  /* Center panel top/bottom padding when pinned and shrunk. */
-  --r1-toad-min: 44px;
-  /* Toad porthole diameter when pinned and shrunk. */
-  --r1-fade: max(0, calc(1 - var(--scroll-p) * 2.2));
-  /* Fades out the more-info pills and CC link early in the scroll. */
 
   /* Control booth: angles, frame crops, zoom, move offsets & speeds */
   /* Positive X = right, negative X = left */
@@ -282,7 +266,7 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   3. Page Sheet & Sticky Scroll-Scrubbed Row 1 Shell
+   3. Page Sheet & Header Shell
    -------------------------------------------------------------------------- */
 .sheet {
   max-width: 1120px;
@@ -293,12 +277,10 @@ body {
 }
 
 .header {
-  position: sticky;
-  top: 0;
-  margin: 0 -28px 0;
+  margin: 0 -28px 20px;
   border-bottom: 1px solid #b7a07c;
-  box-shadow: 0 4px 18px rgba(8, 8, 8, calc(var(--scroll-p) * 0.65));
-  z-index: 40;
+  position: relative;
+  z-index: 20;
 }
 
 /* --------------------------------------------------------------------------
@@ -309,7 +291,7 @@ body {
   align-items: stretch;
   background-color: #ffffff;
   color: #1f1f1d;
-  height: calc(var(--r1-height-max) + (var(--r1-height-min) - var(--r1-height-max)) * var(--scroll-p));
+  height: 168px;
   overflow: visible;
   position: relative;
   z-index: 20;
@@ -318,7 +300,7 @@ body {
 .header-automat-wing {
   flex: 0 0 140px;
   width: 140px;
-  height: 100%;
+  height: 168px;
   background-color: #ffffff;
   overflow: hidden;
   display: flex;
@@ -387,8 +369,8 @@ body {
   flex-direction: column;
   justify-content: space-between;
   align-items: flex-start;
-  gap: calc(10px * var(--r1-fade));
-  padding: calc(var(--r1-pad-y-max) + (var(--r1-pad-y-min) - var(--r1-pad-y-max)) * var(--scroll-p)) 18px calc(var(--r1-pad-y-max) + (var(--r1-pad-y-min) - var(--r1-pad-y-max)) * var(--scroll-p)) 22px;
+  gap: 10px;
+  padding: 16px 18px 16px 22px;
   background-color: var(--panel-tan);
   border-right: var(--rule-width) solid #b7a07c;
   overflow: visible;
@@ -419,13 +401,6 @@ body {
   flex-wrap: nowrap;
   position: relative;
   z-index: 30;
-  opacity: var(--r1-fade);
-  max-height: calc(44px * (1 - var(--scroll-p)));
-  overflow: visible;
-}
-
-.header-pills-row.is-faded {
-  pointer-events: none;
 }
 
 .header-cypher-cell {
@@ -435,9 +410,12 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: calc(var(--wallport-cc0-gap) * (1 - var(--scroll-p)));
-  padding: 6px 12px;
+  gap: var(--wallport-cc0-gap);
+  padding: 8px 12px;
   background-color: #ffffff;
+  position: relative;
+  z-index: 40;
+  /* Sits in front of .header-top-main (pills-row is 30) */
 }
 
 .wallport-lockup {
@@ -445,16 +423,16 @@ body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: calc(var(--wallport-cc0-gap) * (1 - var(--scroll-p)));
+  gap: var(--wallport-cc0-gap);
 }
 
 .header-cypher-cell .wallport-lockup {
-  translate: calc(var(--header-toad-x) * (1 - var(--scroll-p))) calc(var(--header-toad-y) * (1 - var(--scroll-p)));
+  translate: var(--header-toad-x) var(--header-toad-y);
 }
 
 .header-watermark {
-  width: calc(var(--wallport-width) + (var(--r1-toad-min) - var(--wallport-width)) * var(--scroll-p));
-  height: calc(var(--wallport-width) + (var(--r1-toad-min) - var(--wallport-width)) * var(--scroll-p));
+  width: var(--wallport-width);
+  height: var(--wallport-width);
   aspect-ratio: 1 / 1;
   object-fit: cover;
   background-color: #ffffff;
@@ -471,11 +449,6 @@ body {
 .header-watermark:hover {
   animation-play-state: paused;
   box-shadow: 0 0 0 3px #F5F5F5;
-}
-
-.header-cypher-cell .bp-popover-wrap--cc-head,
-.header-cypher-cell .flourish-cc {
-  opacity: var(--r1-fade);
 }
 
 .flourish-cc {
@@ -496,19 +469,18 @@ body {
 }
 
 /* --------------------------------------------------------------------------
-   5. Header Row 2: Scrolling Dark Strip (Wordmark & Seal)
+   5. Header Row 2: Dark Strip (Wordmark & Seal)
    -------------------------------------------------------------------------- */
 .header-bottom {
-  position: relative;
-  z-index: 10;
-  margin: 0 -28px 20px;
   display: flex;
   justify-content: flex-end;
   align-items: center;
   gap: 12px;
   padding: 12px 26px;
   background-color: #171717;
-  border-bottom: 1px solid #b7a07c;
+  border-top: var(--rule-width) solid #b7a07c;
+  position: relative;
+  z-index: 1;
 }
 
 .header-seal {
@@ -581,7 +553,7 @@ body {
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.4px;
-  margin-bottom: calc(6px * (1 - var(--scroll-p) * 0.5));
+  margin-bottom: 6px;
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -1611,10 +1583,6 @@ body {
   }
 
   .header {
-    margin: 0 -16px 0;
-  }
-
-  .header-bottom {
     margin: 0 -16px 16px;
   }
 
@@ -1628,7 +1596,7 @@ body {
 
   .header-top {
     height: auto;
-    min-height: var(--r1-height-min);
+    min-height: 168px;
   }
 }
 
@@ -1649,7 +1617,7 @@ body {
   .header-cypher-cell {
     flex: 0 0 auto;
     width: 100%;
-    padding: 10px 16px;
+    padding: 12px 16px;
   }
 
   .header-bottom {

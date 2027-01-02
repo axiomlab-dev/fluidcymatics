@@ -225,10 +225,11 @@
       top: 0;
       left: 0;
       right: 0;
-      display: flex;
-      justify-content: center;
-      padding: 0 16px;
-      background-color: transparent;
+      width: 100%;
+      padding: env(safe-area-inset-top, 0px) 0 0;
+      background-color: var(--canvas-black);
+      border-bottom: var(--rule-width) solid var(--cahier);
+      box-shadow: 0 6px 20px #080808;
       z-index: 1000;
       transform: translate3d(0, -100%, 0);
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
@@ -246,12 +247,7 @@
       display: flex;
       align-items: center;
       width: 100%;
-      max-width: 820px;
       background-color: var(--canvas-black);
-      border-left: var(--rule-width) solid var(--cahier);
-      border-right: var(--rule-width) solid var(--cahier);
-      border-bottom: 1px solid var(--cahier);
-      box-shadow: 0 6px 20px #080808;
       font-family: Georgia, 'Times New Roman', serif;
       font-size: 19px;
       font-weight: 400;
@@ -848,7 +844,7 @@
       }
 
       .mini-nav {
-        padding: env(safe-area-inset-top, 0px) 8px 0;
+        padding: env(safe-area-inset-top, 0px) 0 0;
       }
 
       .mini-nav-title {
@@ -1348,3 +1344,16 @@
 </body>
 
 </html>
+```[cite: 6]
+
+Verification (Eric Truelson / Android browser at `390px`/`412px` and desktop at `1280px`, `rd-chat_2.html`):
+* Browser: PASS if `#mini-nav` spans edge-to-edge across the top with `1px solid var(--cahier)` bottom border and zero
+right-edge gap or overhang; FAIL if any side margin or offset remains.
+* Git-level (if in repo): dry-run diff shows only `.mini-nav` and `.mini-nav-title` width/padding rules in
+`rd-chat_2.html`; rollback is restoring the prior `rd-chat_2.html` copy. Email-client: N/A.
+
+<FollowUp label="Want the full-width top bar to keep its left/right side borders too?"
+  query="Update .mini-nav in rd-chat_2.html so the 100% width bar also keeps vertical var(--cahier) edge lines on both sides." />
+
+**Next Action:** Save the updated `rd-chat_2.html` using your editor's File menu, upload or reload it in your Android
+browser via the Reload button, scroll past the banner, and verify the bar spans straight across with no right bump.

@@ -848,7 +848,7 @@
       }
 
       .mini-nav {
-        padding: 0 8px;
+        padding: env(safe-area-inset-top, 0px) 8px 0;
       }
 
       .mini-nav-title {
@@ -1348,17 +1348,3 @@
 </body>
 
 </html>
-```[cite: 6]
-
-Verification (Eric Truelson / browser at `1280px` and `390px`/`412px`, `rd-chat_2.html`):
-* Browser: PASS if `.mini-nav-title` left and right borders match `.sheet` with your `var(--cahier)` borders intact;
-FAIL if either edge overhangs.
-* Git-level (if in repo): dry-run diff shows only `.mini-nav` / `.mini-nav-title` / `.mini-nav-marks` alignment changes;
-rollback is restoring the prior `rd-chat_2.html` copy. Email-client: N/A.
-
-<FollowUp label="Want the mini nav right edge checked with DevTools open at 1280px?"
-  query="Check if .mini-nav still shifts when Chrome DevTools is docked on the right at 1280px in rd-chat_2.html." />
-
-**Next Action:** Save the file above over `rd-chat_2.html` using the editor's File menu, reload it in your browser via
-the Reload button, scroll past the banner, and verify the left and right edges of `.mini-nav-title` line up with
-`.sheet`.

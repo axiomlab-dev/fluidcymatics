@@ -223,24 +223,21 @@
     .mini-nav {
       position: fixed;
       top: 0;
-      left: 50%;
-      width: calc(100% - 32px);
-      max-width: 820px;
-      padding: 0;
-      background-color: var(--canvas-black);
-      border-left: var(--rule-width) solid var(--cahier);
-      border-right: var(--rule-width) solid var(--cahier);
-      border-bottom: 1px solid var(--cahier);
-      box-shadow: 0 6px 20px #080808;
+      left: 0;
+      right: 0;
+      display: flex;
+      justify-content: center;
+      padding: 0 16px;
+      background-color: transparent;
       z-index: 1000;
-      transform: translate3d(-50%, -100%, 0);
+      transform: translate3d(0, -100%, 0);
       transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
       pointer-events: none;
     }
 
     .mini-nav.is-visible {
-      transform: translate3d(-50%, 0, 0);
+      transform: translate3d(0, 0, 0);
       pointer-events: auto;
     }
 
@@ -249,6 +246,12 @@
       display: flex;
       align-items: center;
       width: 100%;
+      max-width: 820px;
+      background-color: var(--canvas-black);
+      border-left: var(--rule-width) solid var(--cahier);
+      border-right: var(--rule-width) solid var(--cahier);
+      border-bottom: 1px solid var(--cahier);
+      box-shadow: 0 6px 20px #080808;
       font-family: Georgia, 'Times New Roman', serif;
       font-size: 19px;
       font-weight: 400;
@@ -281,7 +284,6 @@
     }
 
     .mini-nav-marks {
-      float: right;
       display: inline-flex;
       align-items: center;
       margin-left: auto;
@@ -846,8 +848,7 @@
       }
 
       .mini-nav {
-        width: calc(100% - 16px);
-        padding: 0;
+        padding: 0 8px;
       }
 
       .mini-nav-title {
@@ -1347,3 +1348,17 @@
 </body>
 
 </html>
+```[cite: 6]
+
+Verification (Eric Truelson / browser at `1280px` and `390px`/`412px`, `rd-chat_2.html`):
+* Browser: PASS if `.mini-nav-title` left and right borders match `.sheet` with your `var(--cahier)` borders intact;
+FAIL if either edge overhangs.
+* Git-level (if in repo): dry-run diff shows only `.mini-nav` / `.mini-nav-title` / `.mini-nav-marks` alignment changes;
+rollback is restoring the prior `rd-chat_2.html` copy. Email-client: N/A.
+
+<FollowUp label="Want the mini nav right edge checked with DevTools open at 1280px?"
+  query="Check if .mini-nav still shifts when Chrome DevTools is docked on the right at 1280px in rd-chat_2.html." />
+
+**Next Action:** Save the file above over `rd-chat_2.html` using the editor's File menu, reload it in your browser via
+the Reload button, scroll past the banner, and verify the left and right edges of `.mini-nav-title` line up with
+`.sheet`.

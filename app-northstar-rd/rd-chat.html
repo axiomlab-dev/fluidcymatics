@@ -226,33 +226,74 @@
       left: 50%;
       width: calc(100% - 32px);
       max-width: 820px;
-      padding: 10px 28px;
+      padding: 0;
       background-color: var(--canvas-black);
       border-left: var(--rule-width) solid var(--cahier);
       border-right: var(--rule-width) solid var(--cahier);
-      border-bottom: var(--rule-width) solid var(--cahier);
+      border-bottom: 1px solid var(--cahier);
+      box-shadow: 0 6px 20px #080808;
       z-index: 1000;
-      transform: translateX(-50%) translateY(-100%);
-      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translate3d(-50%, -100%, 0);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
       pointer-events: none;
     }
 
     .mini-nav.is-visible {
-      transform: translateX(-50%) translateY(0);
+      transform: translate3d(-50%, 0, 0);
       pointer-events: auto;
     }
 
     .mini-nav-title {
       margin: 0;
+      display: flex;
+      align-items: center;
+      width: 100%;
       font-family: Georgia, 'Times New Roman', serif;
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 400;
       color: var(--cahier);
       line-height: 1.2;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+
+    .mini-nav-id {
+      background-color: var(--brown-hz);
+      color: var(--cahier);
+      padding: 11px 36px 11px 28px;
+      flex-shrink: 0;
+      border-right: var(--rule-width) solid var(--cahier);
+    }
+
+    .mini-nav-tag {
+      flex: 1 1 auto;
+      min-width: 0;
+      background-color: var(--canvas-black);
+      color: var(--teal-lightest);
+      font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
+      font-size: 15px;
+      letter-spacing: 0.3px;
+      padding: 12px 14px 12px 20px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-nav-marks {
+      float: right;
+      display: inline-flex;
+      align-items: center;
+      margin-left: auto;
+      padding: 0 22px 0 10px;
+      flex-shrink: 0;
+      background-color: var(--canvas-black);
+    }
+
+    .mini-nav-marks svg {
+      width: 24px;
+      height: 24px;
+      display: block;
     }
 
     /* 3. Helper Notes & Post Cards */
@@ -806,7 +847,29 @@
 
       .mini-nav {
         width: calc(100% - 16px);
-        padding: 10px 14px;
+        padding: 0;
+      }
+
+      .mini-nav-title {
+        font-size: 16px;
+      }
+
+      .mini-nav-id {
+        padding: 10px 16px 10px 14px;
+      }
+
+      .mini-nav-tag {
+        font-size: 12px;
+        padding: 11px 8px 11px 10px;
+      }
+
+      .mini-nav-marks {
+        padding: 0 12px 0 6px;
+      }
+
+      .mini-nav-marks svg {
+        width: 20px;
+        height: 20px;
       }
 
       .post-header {
@@ -850,7 +913,8 @@
 
 <body>
   <div class="mini-nav" id="mini-nav" aria-hidden="true">
-    <p class="mini-nav-title"><span class="lotus-lg">🪷</span> Northstar RD Co-Host Chat Posts</p>
+    <p class="mini-nav-title"><span class="mini-nav-id"><span class="lotus-lg">🪷</span> Northstar RD</span><span
+        class="mini-nav-tag">Co-Host Chat Posts</span><span class="mini-nav-marks" aria-hidden="true"></span></p>
   </div>
 
   <main class="sheet">
@@ -1243,8 +1307,7 @@
 
       const miniNav = document.getElementById('mini-nav');
       const headerEl = document.querySelector('.header');
-      let lastScrollY = Math.max(window.scrollY || window.pageYOffset || 0, 0);
-      let ticking = false;
+      let rafId = null;
 
       function setMiniNavVisible(visible) {
         if (!miniNav) {
@@ -1254,29 +1317,31 @@
         miniNav.setAttribute('aria-hidden', visible ? 'false' : 'true');
       }
 
-      function updateMiniNav() {
-        const currentY = Math.max(window.scrollY || window.pageYOffset || 0, 0);
-        const delta = currentY - lastScrollY;
-        const threshold = headerEl ? Math.min(headerEl.offsetHeight, 260) : 220;
-
-        if (currentY <= threshold) {
-          setMiniNavVisible(false);
-        } else if (delta < -4) {
-          setMiniNavVisible(true);
-        } else if (delta > 4) {
-          setMiniNavVisible(false);
+      function syncMiniNavLock() {
+        if (!headerEl) {
+          setMiniNavVisible((window.scrollY || window.pageYOffset || 0) > 0);
+          return;
         }
-
-        lastScrollY = currentY;
-        ticking = false;
+        const rect = headerEl.getBoundingClientRect();
+        setMiniNavVisible(rect.bottom <= 0);
       }
 
-      window.addEventListener('scroll', function () {
-        if (!ticking) {
-          window.requestAnimationFrame(updateMiniNav);
-          ticking = true;
+      function scheduleSync() {
+        if (rafId !== null) {
+          return;
         }
-      }, { passive: true });
+        rafId = window.requestAnimationFrame(function () {
+          rafId = null;
+          syncMiniNavLock();
+        });
+      }
+
+      window.addEventListener('scroll', scheduleSync, { passive: true });
+      window.addEventListener('touchmove', scheduleSync, { passive: true });
+      window.addEventListener('resize', scheduleSync, { passive: true });
+      window.addEventListener('hashchange', scheduleSync);
+      window.addEventListener('pageshow', syncMiniNavLock);
+      syncMiniNavLock();
     })();
   </script>
 </body>

@@ -279,19 +279,18 @@
       text-overflow: ellipsis;
     }
 
-    .mini-nav-marks {
+    .mini-nav-note {
       display: inline-flex;
       align-items: center;
       margin-left: auto;
-      padding: 0 22px 0 10px;
+      padding: 0 24px 0 16px;
       flex-shrink: 0;
       background-color: var(--canvas-black);
-    }
-
-    .mini-nav-marks svg {
-      width: 24px;
-      height: 24px;
-      display: block;
+      color: var(--helper-text);
+      font-family: 'Trebuchet MS', Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      font-style: italic;
+      letter-spacing: 0.2px;
     }
 
     /* 3. Helper Notes & Post Cards */
@@ -578,7 +577,7 @@
       border: 1px solid var(--cahier);
     }
 
-    /* 5. Footer Bar & Swiped Info Button / Popover Styles (from stamp-automat_2.css) */
+    /* 5. Footer Bar & Swiped Info Button / Popover Styles  */
     .footer-bar {
       margin: 0 -28px -24px;
       padding: 12px 28px;
@@ -601,11 +600,11 @@
     .footer-right {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
     }
 
     .footer-right {
-      color: #3f3f3f;
+      color: var(--cahier);
     }
 
     .bp-popover-wrap {
@@ -860,13 +859,8 @@
         padding: 11px 8px 11px 10px;
       }
 
-      .mini-nav-marks {
-        padding: 0 12px 0 6px;
-      }
-
-      .mini-nav-marks svg {
-        width: 20px;
-        height: 20px;
+      .mini-nav-note {
+        display: none;
       }
 
       .post-header {
@@ -911,7 +905,8 @@
 <body>
   <div class="mini-nav" id="mini-nav" aria-hidden="true">
     <p class="mini-nav-title"><span class="mini-nav-id"><span class="lotus-lg">🪷</span> Northstar RD</span><span
-        class="mini-nav-tag">Co-Host Chat Posts</span><span class="mini-nav-marks" aria-hidden="true"></span></p>
+        class="mini-nav-tag">Co-Host Chat Posts</span><span class="mini-nav-note">The sangha is the soil and we are the
+        seed.</span></p>
   </div>
 
   <main class="sheet">
@@ -1119,6 +1114,18 @@
       </div>
     </section>
 
+    <section class="post-card">
+      <div class="post-header">
+        <h2 class="post-title">Empty Post Card</h2>
+        <button type="button" class="copy-btn" data-target="post-summit">Copy post</button>
+      </div>
+      <div class="post-body" id="post-summit">
+        <p>🪷 ⟦ʀᴅ⟧ Recovery Dharma Event: <em>Example</em></p>
+        <p>⦿ Link example: <a href="https://wikipedia.org/" target="_blank" rel="noopener noreferrer">Wikipedia</a></p>
+        <p>⦿ More info:</p>
+      </div>
+    </section>
+
     <section class="howto-section" id="howto">
       <h2>
         <span class="info-glyph" aria-hidden="true">i</span>
@@ -1155,9 +1162,6 @@
 
     <footer class="footer-bar">
       <div class="footer-left">
-        <span><span class="lotus-lg">🪷</span> Northstar Recovery Dharma</span>
-      </div>
-      <div class="footer-center">
         <div class="bp-popover-wrap" tabindex="0">
           <div class="pill">
             <div class="bp-cc-badges" aria-hidden="true">
@@ -1182,7 +1186,7 @@
                 <line x1="15" y1="15" x2="49" y2="49" stroke="#b7a07c" stroke-width="5" stroke-linecap="round" />
               </svg>
             </div>
-            <span class="bp-more-info">Free to share (non-commercial)</span>
+            <span class="bp-more-info">Free non-commerce</span>
           </div>
           <div class="bp-popover bp-popover--cc" role="tooltip">
             <div class="bp-cc-head">
@@ -1203,11 +1207,10 @@
           </div>
         </div>
       </div>
-      <div class="footer-right">
-        <a href="#top" class="bp-more-info">&uarr; Back to top</a>&nbsp;&nbsp;&nbsp;
+      <div class="footer-center">
         <div class="bp-popover-wrap bp-popover-wrap--right" tabindex="0">
           <div class="pill">
-            <span class="bp-more-info">All things flow</span>
+            <span class="bp-more-info">4 Truths 1 Path</span>
           </div>
           <div class="bp-popover" role="tooltip">
             <p class="bp-toad-lead">🪷 ⟦ʀᴅ⟧ The Four Noble Truths</p>
@@ -1231,6 +1234,10 @@
             </ol>
           </div>
         </div>
+        🔸 <a href="#top" class="bp-more-info">&uarr; Back to top</a>
+      </div>
+      <div class="footer-right">
+        <span><span class="lotus-lg">🪷 </span> Northstar Recovery Dharma</span>
       </div>
     </footer>
   </main>
@@ -1344,16 +1351,3 @@
 </body>
 
 </html>
-```[cite: 6]
-
-Verification (Eric Truelson / Android browser at `390px`/`412px` and desktop at `1280px`, `rd-chat_2.html`):
-* Browser: PASS if `#mini-nav` spans edge-to-edge across the top with `1px solid var(--cahier)` bottom border and zero
-right-edge gap or overhang; FAIL if any side margin or offset remains.
-* Git-level (if in repo): dry-run diff shows only `.mini-nav` and `.mini-nav-title` width/padding rules in
-`rd-chat_2.html`; rollback is restoring the prior `rd-chat_2.html` copy. Email-client: N/A.
-
-<FollowUp label="Want the full-width top bar to keep its left/right side borders too?"
-  query="Update .mini-nav in rd-chat_2.html so the 100% width bar also keeps vertical var(--cahier) edge lines on both sides." />
-
-**Next Action:** Save the updated `rd-chat_2.html` using your editor's File menu, upload or reload it in your Android
-browser via the Reload button, scroll past the banner, and verify the bar spans straight across with no right bump.
